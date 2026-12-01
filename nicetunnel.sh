@@ -286,11 +286,10 @@ load_slot() {
 
 rust_available() { [ -x "$APP_DIR/nicetunnel-rs" ]; }
 
-write_slot() { # slot role bridge ports server_ip target_host token engine udp_ports   (reverse TCP tunnel)
+write_slot() { # slot role bridge ports server_ip target_host token engine   (reverse TCP tunnel)
   local args
   if [ "$2" = server ]; then
     args="server --bridge $3 --ports $4"
-    [ -n "${9:-}" ] && args="$args --udp-ports $9"
   else
     args="client --server $5 --bridge $3 --target-host $6"
   fi
@@ -307,7 +306,38 @@ SERVER_IP=$5
 TARGET_HOST=$6
 NICETUNNEL_TOKEN=$7
 ENGINE=${8:-python}
-UDP_PORTS=${9:-}
+RT_ARGS="$args"
+EOF
+  )
+}
+
+# slot role bridge ports udp_ports server_ip target_host token  (gaming tunnel - always Rust)
+#   role server = Iran side (exposes the ports publicly)
+#   role client = foreign side (forwards to target_host, same as a reverse-tunnel client)
+# ports and udp_ports are each optional but at least one must be non-empty (checked by the wizard).
+write_gaming_slot() {
+  local args
+  if [ "$2" = server ]; then
+    args="server --bridge $3"
+    [ -n "$4" ] && args="$args --ports $4"
+    [ -n "$5" ] && args="$args --udp-ports $5"
+  else
+    args="client --server $6 --bridge $3 --target-host $7"
+  fi
+  args="$args --slot $1 --stats-dir $CONF_DIR/stats"
+  mkdir -p "$CONF_DIR" && chmod 700 "$CONF_DIR" || return 1
+  (
+    umask 077
+    cat >"$(slot_file "$1")" <<EOF
+TYPE=gaming
+ROLE=$2
+BRIDGE=$3
+PORTS=$4
+SERVER_IP=$6
+TARGET_HOST=$7
+NICETUNNEL_TOKEN=$8
+ENGINE=rust
+UDP_PORTS=$5
 RT_ARGS="$args"
 EOF
   )
@@ -345,7 +375,7 @@ EOF
 }
 
 role_name() { if [ "$1" = server ]; then echo "Iran"; else echo "Foreign"; fi; }
-type_name() { if [ "$1" = spoof ]; then echo "Spoof"; else echo "TCP"; fi; }
+type_name() { case "$1" in spoof) echo "Spoof" ;; gaming) echo "Gaming" ;; *) echo "TCP" ;; esac; }
 
 print_slots() {
   local n what found=0 st col
@@ -355,6 +385,14 @@ print_slots() {
     load_slot "$n"
     if [ "$TYPE" = spoof ]; then
       if [ "$ROLE" = server ]; then what="$TRANSPORT:$TPORT, apps -> :$LISTEN_PORT"; else what="$TRANSPORT:$TPORT, to $FORWARD"; fi
+    elif [ "$TYPE" = gaming ]; then
+      if [ "$ROLE" = server ]; then
+        what="bridge $BRIDGE"
+        [ -n "$PORTS" ] && what="$what, tcp $PORTS"
+        [ -n "$UDP_PORTS" ] && what="$what, udp $UDP_PORTS"
+      else
+        what="to $SERVER_IP:$BRIDGE"
+      fi
     elif [ "$ROLE" = server ]; then
       what="bridge $BRIDGE, ports $PORTS"
     else
@@ -384,11 +422,19 @@ show_settings() {
     else
       kv "Forwards to" "UDP $FORWARD"
     fi
+  elif [ "$TYPE" = gaming ]; then
+    kv "Bridge port" "$BRIDGE"
+    if [ "$ROLE" = server ]; then
+      [ -n "$PORTS" ] && kv "TCP ports" "$PORTS"
+      [ -n "$UDP_PORTS" ] && kv "UDP ports" "$UDP_PORTS"
+    else
+      kv "Iran server" "$SERVER_IP"
+      kv "Forwards to" "$TARGET_HOST"
+    fi
   else
     kv "Bridge port" "$BRIDGE"
     if [ "$ROLE" = server ]; then
       kv "Public ports" "$PORTS"
-      [ -n "$UDP_PORTS" ] && kv "Gaming UDP ports" "$UDP_PORTS"
     else
       kv "Iran server" "$SERVER_IP"
       kv "Forwards to" "$TARGET_HOST"
@@ -399,6 +445,10 @@ show_settings() {
   if [ "$TYPE" = tcp ] && [ "$ROLE" = server ]; then
     echo
     printf '  %sOn the foreign server open "nicetunnel" > Create tunnel > TCP tunnel >%s\n' "$DM" "$NC"
+    printf '  %sForeign server, then enter this server'"'"'s IP, bridge port %s and the token.%s\n' "$DM" "$BRIDGE" "$NC"
+  elif [ "$TYPE" = gaming ] && [ "$ROLE" = server ]; then
+    echo
+    printf '  %sOn the foreign server open "nicetunnel" > Create tunnel > Gaming tunnel >%s\n' "$DM" "$NC"
     printf '  %sForeign server, then enter this server'"'"'s IP, bridge port %s and the token.%s\n' "$DM" "$BRIDGE" "$NC"
   elif [ "$TYPE" = spoof ]; then
     echo
@@ -418,6 +468,19 @@ maybe_open_ufw() {
   if yesno "Open them now?" y; then
     for p in "$@"; do
       ufw allow "$p/tcp" >/dev/null 2>&1 && ok "  ufw: allowed $p/tcp"
+    done
+  fi
+}
+
+maybe_open_ufw_udp() {
+  command -v ufw >/dev/null 2>&1 || return 0
+  ufw status 2>/dev/null | grep -q '^Status: active' || return 0
+  local p
+  echo
+  warn "  ufw is active. These UDP ports must be open: $*"
+  if yesno "Open them now?" y; then
+    for p in "$@"; do
+      ufw allow "$p/udp" >/dev/null 2>&1 && ok "  ufw: allowed $p/udp"
     done
   fi
 }
@@ -462,14 +525,19 @@ create_tunnel() {
       steps+=(spoofs)
       if [ "$role" = client ]; then steps+=(forward); else steps+=(lport); fi
       steps+=(token confirm)
+    elif [ "$type" = gaming ]; then
+      steps=(type role slot bridge)
+      if [ "$role" = client ]; then
+        steps+=(serverip token target confirm)
+      else
+        steps+=(gports udpports token confirm)
+      fi
     else
       steps=(type role slot engine bridge)
       if [ "$role" = client ]; then
         steps+=(serverip token target confirm)
       else
-        steps+=(ports)
-        [ "$engine" = rust ] && steps+=(udpports)
-        steps+=(token confirm)
+        steps+=(ports token confirm)
       fi
     fi
   }
@@ -494,8 +562,18 @@ create_tunnel() {
       type)
         select_menu "Which kind of tunnel?" \
           "1|TCP tunnel|for VLESS, Trojan, SSH and any other TCP traffic" \
-          "2|Spoof tunnel|UDP only (WireGuard); packets carry other source IPs" || return 1
-        if [ "$SEL" = 1 ]; then type=tcp; else type=spoof; fi
+          "2|Spoof tunnel|UDP only (WireGuard); packets carry other source IPs" \
+          "3|Gaming tunnel|low-latency UDP/TCP forward for games (needs Rust)" || return 1
+        case "$SEL" in
+          1) type=tcp ;;
+          2) type=spoof ;;
+          3)
+            if ! rust_available; then
+              msg="Gaming tunnels need the Rust engine, which is not installed on this server yet. Install it from the main menu, then try again."
+              continue
+            fi
+            type=gaming; engine=rust ;;
+        esac
         hist_add "Which kind of tunnel?" "$SEL_LABEL"; wiz_next ;;
 
       role)
@@ -523,7 +601,7 @@ create_tunnel() {
           select_menu "Which engine should run this tunnel?" \
             "1|Python (stable)|the original, fully tested engine" \
             "2|Rust (experimental)|newer, faster - help test it; same wire protocol" || { wiz_back; continue; }
-          if [ "$SEL" = 1 ]; then engine=python; udp_ports=""; else engine=rust; fi
+          if [ "$SEL" = 1 ]; then engine=python; else engine=rust; fi
         else
           engine=python
         fi
@@ -539,15 +617,25 @@ create_tunnel() {
         valid_ports "$REPLY" || { msg="Invalid ports. Use numbers like 443 or 8443:8080, separated by commas."; continue; }
         ports="$REPLY"; hist_add "Public ports" "$ports"; wiz_next ;;
 
+      gports)
+        ask "Game ports to forward over TCP (optional - leave blank if your game is UDP-only)" "$ports" || { wiz_back; continue; }
+        if [ -n "$REPLY" ]; then
+          valid_ports "$REPLY" || { msg="Invalid ports. Use numbers like 443 or 8443:8080, separated by commas."; continue; }
+        fi
+        ports="$REPLY"; hist_add "TCP ports" "${ports:-none}"; wiz_next ;;
+
       udpports)
-        printf '  %sFor gaming/low-latency UDP traffic (no IP spoofing, no censorship-evasion -%s\n' "$DM" "$NC"
-        printf '  %sjust a fast forward). Needs the Rust engine on both servers. Leave blank for none.%s\n\n' "$DM" "$NC"
-        ask "Also forward UDP ports (e.g. 19132 or 27015:27016)" "$udp_ports" || { wiz_back; continue; }
+        printf '  %sLow-latency UDP forward for games - no IP spoofing, no censorship-evasion,%s\n' "$DM" "$NC"
+        printf '  %sjust a fast relay. Needs the Rust engine on both servers.%s\n\n' "$DM" "$NC"
+        ask "Game UDP ports (e.g. 19132 or 27015:27016)" "$udp_ports" || { wiz_back; continue; }
+        if [ -z "$REPLY" ] && [ -z "$ports" ]; then
+          msg="Set at least a TCP or a UDP port (go back if you need to add a TCP port)."; continue
+        fi
         if [ -n "$REPLY" ]; then
           valid_ports "$REPLY" || { msg="Invalid ports. Use numbers like 19132 or 27015:27016, separated by commas."; continue; }
         fi
         udp_ports="$REPLY"
-        hist_add "Gaming UDP ports" "${udp_ports:-none}"; wiz_next ;;
+        hist_add "UDP ports" "${udp_ports:-none}"; wiz_next ;;
 
       serverip)
         ask "IP address or hostname of the Iran server" "$server_ip" || { wiz_back; continue; }
@@ -629,6 +717,19 @@ create_tunnel() {
           else
             kv "Forwards to" "UDP $forward"
           fi
+        elif [ "$type" = gaming ]; then
+          kv "Type" "Gaming tunnel"
+          kv "Side" "$(role_name "$role") server"
+          kv "Slot" "$slot"
+          kv "Engine" "Rust (required)"
+          kv "Bridge port" "$bridge"
+          if [ "$role" = server ]; then
+            [ -n "$ports" ] && kv "TCP ports" "$ports"
+            [ -n "$udp_ports" ] && kv "UDP ports" "$udp_ports"
+          else
+            kv "Iran server" "$server_ip:$bridge"
+            kv "Forwards to" "${target:-127.0.0.1}"
+          fi
         else
           kv "Type" "TCP tunnel"
           kv "Side" "$(role_name "$role") server"
@@ -637,7 +738,6 @@ create_tunnel() {
           kv "Bridge port" "$bridge"
           if [ "$role" = server ]; then
             kv "Public ports" "$ports"
-            [ -n "$udp_ports" ] && kv "Gaming UDP ports" "$udp_ports"
           else
             kv "Iran server" "$server_ip:$bridge"
             kv "Forwards to" "${target:-127.0.0.1}"
@@ -654,12 +754,12 @@ create_tunnel() {
         if slot_exists "$slot"; then
           warn "  Slot $slot already exists and will be replaced."
           echo
-        elif [ "$type" = tcp ] && [ "$role" = server ]; then
+        elif { [ "$type" = tcp ] || [ "$type" = gaming ]; } && [ "$role" = server ]; then
           collect_open_ports
           for p in "${open_ports[@]}"; do
             if port_in_use "$p"; then warn "  Port $p is already in use by another program."; fi
           done
-          if [ -n "$udp_ports" ]; then
+          if [ "$type" = gaming ] && [ -n "$udp_ports" ]; then
             IFS=',' read -ra items <<<"$udp_ports"
             for item in "${items[@]}"; do
               p="${item%%:*}"
@@ -681,9 +781,12 @@ create_tunnel() {
   slot_exists "$slot" && systemctl stop "nicetunnel@$slot" >/dev/null 2>&1
   if [ "$type" = spoof ]; then
     write_spoof_slot "$slot" "$role" "$transport" "$tport" "$peer" "$spoofs" "$lport" "$forward" "$token" "$engine" && saved=1
+  elif [ "$type" = gaming ]; then
+    [ -n "$target" ] || target=127.0.0.1
+    write_gaming_slot "$slot" "$role" "$bridge" "$ports" "$udp_ports" "$server_ip" "$target" "$token" && saved=1
   else
     [ -n "$target" ] || target=127.0.0.1
-    write_slot "$slot" "$role" "$bridge" "$ports" "$server_ip" "$target" "$token" "$engine" "$udp_ports" && saved=1
+    write_slot "$slot" "$role" "$bridge" "$ports" "$server_ip" "$target" "$token" "$engine" && saved=1
   fi
   if [ "$saved" != 1 ]; then
     header
@@ -701,6 +804,17 @@ create_tunnel() {
   if [ "$type" = tcp ] && [ "$role" = server ]; then
     collect_open_ports
     maybe_open_ufw "${open_ports[@]}"
+    echo
+    warn "  Also open these ports in your hosting provider's firewall panel, if it has one."
+  elif [ "$type" = gaming ] && [ "$role" = server ]; then
+    collect_open_ports
+    maybe_open_ufw "${open_ports[@]}"
+    if [ -n "$udp_ports" ]; then
+      local -a udp_open=()
+      IFS=',' read -ra items <<<"$udp_ports"
+      for item in "${items[@]}"; do udp_open+=("${item%%:*}"); done
+      maybe_open_ufw_udp "${udp_open[@]}"
+    fi
     echo
     warn "  Also open these ports in your hosting provider's firewall panel, if it has one."
   elif [ "$type" = spoof ]; then
@@ -768,7 +882,7 @@ manage_tunnel() {
       if [ "$TYPE" = spoof ]; then
         opts+=("$n|Tunnel $n|$(role_name "$ROLE") - spoof $TRANSPORT - $(slot_state "$n")")
       else
-        opts+=("$n|Tunnel $n|$(role_name "$ROLE") - bridge $BRIDGE - $(slot_state "$n")")
+        opts+=("$n|Tunnel $n|$(role_name "$ROLE") - $(type_name "$TYPE") bridge $BRIDGE - $(slot_state "$n")")
       fi
     done
     if [ "${#opts[@]}" -eq 0 ]; then

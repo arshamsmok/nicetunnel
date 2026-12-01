@@ -194,6 +194,19 @@ def list_slots(spoof_only=False):
                 "engine": env.get("ENGINE", "python"),
                 "state": state,
             })
+        elif kind == "gaming":
+            out.append({
+                "slot": n, "kind": "gaming",
+                "role": env.get("ROLE", ""),
+                "side": "Iran (server)" if env.get("ROLE") == "server" else "Foreign (client)",
+                "bridge": env.get("BRIDGE", ""),
+                "ports": env.get("PORTS", ""),
+                "udp_ports": env.get("UDP_PORTS", ""),
+                "server_ip": env.get("SERVER_IP", ""),
+                "target_host": env.get("TARGET_HOST", ""),
+                "engine": "rust",
+                "state": state,
+            })
         else:
             out.append({
                 "slot": n, "kind": "reverse",
@@ -204,7 +217,6 @@ def list_slots(spoof_only=False):
                 "server_ip": env.get("SERVER_IP", ""),
                 "target_host": env.get("TARGET_HOST", ""),
                 "engine": env.get("ENGINE", "python"),
-                "udp_ports": env.get("UDP_PORTS", ""),
                 "state": state,
             })
     return out
@@ -249,8 +261,6 @@ def write_reverse_slot(n, p):
     """Same file format as nicetunnel.sh write_slot(), so the menu understands it."""
     if p["role"] == "server":
         args = "server --bridge %s --ports %s" % (p["bridge"], p["ports"])
-        if p.get("udp_ports"):
-            args += " --udp-ports %s" % p["udp_ports"]
     else:
         args = "client --server %s --bridge %s --target-host %s" % (
             p["server_ip"], p["bridge"], p["target_host"])
@@ -258,8 +268,34 @@ def write_reverse_slot(n, p):
         "TYPE=tcp\n"
         "ROLE=%(role)s\nBRIDGE=%(bridge)s\nPORTS=%(ports)s\n"
         "SERVER_IP=%(server_ip)s\nTARGET_HOST=%(target_host)s\n"
-        "NICETUNNEL_TOKEN=%(token)s\nENGINE=%(engine)s\nUDP_PORTS=%(udp_ports)s\nRT_ARGS=\"%(args)s\"\n"
-    ) % dict(p, args=args, engine=p.get("engine") or "python", udp_ports=p.get("udp_ports") or "")
+        "NICETUNNEL_TOKEN=%(token)s\nENGINE=%(engine)s\nRT_ARGS=\"%(args)s\"\n"
+    ) % dict(p, args=args, engine=p.get("engine") or "python")
+    os.makedirs(CONF_DIR, mode=0o700, exist_ok=True)
+    fd = os.open(slot_file(n), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as fh:
+        fh.write(body)
+
+
+def write_gaming_slot(n, p):
+    """Same file format as nicetunnel.sh write_gaming_slot() - always the Rust engine.
+    ports (TCP) and udp_ports (UDP) are each optional but validate_gaming requires at
+    least one for role=server; role=client needs neither (it always runs the UDP relay)."""
+    if p["role"] == "server":
+        args = "server --bridge %s" % p["bridge"]
+        if p.get("ports"):
+            args += " --ports %s" % p["ports"]
+        if p.get("udp_ports"):
+            args += " --udp-ports %s" % p["udp_ports"]
+    else:
+        args = "client --server %s --bridge %s --target-host %s" % (
+            p["server_ip"], p["bridge"], p["target_host"])
+    body = (
+        "TYPE=gaming\n"
+        "ROLE=%(role)s\nBRIDGE=%(bridge)s\nPORTS=%(ports)s\n"
+        "SERVER_IP=%(server_ip)s\nTARGET_HOST=%(target_host)s\n"
+        "NICETUNNEL_TOKEN=%(token)s\nENGINE=rust\nUDP_PORTS=%(udp_ports)s\nRT_ARGS=\"%(args)s\"\n"
+    ) % dict(p, args=args, ports=p.get("ports") or "", udp_ports=p.get("udp_ports") or "",
+             server_ip=p.get("server_ip") or "", target_host=p.get("target_host") or "")
     os.makedirs(CONF_DIR, mode=0o700, exist_ok=True)
     fd = os.open(slot_file(n), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as fh:
@@ -359,6 +395,23 @@ def valid_ports_list(text):
     return True
 
 
+def valid_rust_ports_list(text):
+    """Comma list of ports for the Rust engine: bare 'N' or 'PUBLIC:TARGET' pairs -
+    exactly what cli.rs's parse_ports() and nicetunnel.sh's valid_ports() accept.
+    No hyphen ranges here (unlike valid_ports_list, which is a different, wider
+    syntax used only by the older reverse/spoof ports field)."""
+    items = [x for x in text.split(",") if x]
+    if not items or len(items) > 100:
+        return False
+    for it in items:
+        a, _, b = it.partition(":")
+        if not a.isdigit() or (b and not b.isdigit()):
+            return False
+        if not valid_port(int(a)) or (b and not valid_port(int(b))):
+            return False
+    return True
+
+
 def validate_reverse(d):
     """Returns (clean_dict, error) for a reverse TCP tunnel."""
     role = d.get("role")
@@ -377,18 +430,52 @@ def validate_reverse(d):
     if engine not in ("python", "rust"):
         engine = "python"
     clean = {"role": role, "bridge": bridge, "ports": "", "server_ip": "",
-             "target_host": "", "token": token, "engine": engine, "udp_ports": ""}
+             "target_host": "", "token": token, "engine": engine}
     if role == "server":
         ports = re.sub(r"\s+", "", str(d.get("ports", "")))
         if not valid_ports_list(ports):
             return None, "ports must look like 80,443,2000-2010"
         clean["ports"] = ports
+    else:
+        sip = str(d.get("server_ip", "")).strip()
+        if not valid_ipv4(sip):
+            return None, "Iran server must be an IPv4 address"
+        th = str(d.get("target_host", "127.0.0.1")).strip() or "127.0.0.1"
+        if not valid_host(th):
+            return None, "target host is not valid"
+        clean["server_ip"] = sip
+        clean["target_host"] = th
+    return clean, None
+
+
+def validate_gaming(d):
+    """Returns (clean_dict, error) for a gaming tunnel: low-latency UDP (and optional
+    TCP) forward, always on the Rust engine. role=server needs at least one of ports
+    (TCP) / udp_ports; role=client needs neither (it always runs the UDP relay)."""
+    role = d.get("role")
+    if role not in ("server", "client"):
+        return None, "role must be Iran (server) or Foreign (client)"
+    try:
+        bridge = int(d.get("bridge", 7001))
+    except (TypeError, ValueError):
+        return None, "bridge port must be a number"
+    if not valid_port(bridge):
+        return None, "bridge port must be 1-65535"
+    token = str(d.get("token", "")).strip() or secrets.token_hex(16)
+    if len(token) < 16 or not re.fullmatch(r"[A-Za-z0-9._~+=-]+", token):
+        return None, "token must be at least 16 characters (letters, digits, . _ ~ + = -)"
+    clean = {"role": role, "bridge": bridge, "ports": "", "udp_ports": "",
+             "server_ip": "", "target_host": "", "token": token, "engine": "rust"}
+    if role == "server":
+        ports = re.sub(r"\s+", "", str(d.get("ports", "")))
+        if ports and not valid_rust_ports_list(ports):
+            return None, "TCP ports must look like 443 or 8443:8080"
         udp_ports = re.sub(r"\s+", "", str(d.get("udp_ports", "")))
-        if udp_ports:
-            if not valid_ports_list(udp_ports):
-                return None, "UDP (gaming) ports must look like 80,443,2000-2010"
-            if engine != "rust":
-                return None, "UDP gaming ports need the Rust engine - pick Rust, or clear the UDP ports field"
+        if udp_ports and not valid_rust_ports_list(udp_ports):
+            return None, "UDP ports must look like 19132 or 27015:27016"
+        if not ports and not udp_ports:
+            return None, "set at least a TCP or a UDP port"
+        clean["ports"] = ports
         clean["udp_ports"] = udp_ports
     else:
         sip = str(d.get("server_ip", "")).strip()
@@ -1245,7 +1332,7 @@ function shell(){
     </div>
   </div>
   <div class="page" id="p-tun">
-  <div class="seg-bar"><button class="seg" data-s="rev">Reverse</button><button class="seg" data-s="spoof">Spoof</button></div>
+  <div class="seg-bar"><button class="seg" data-s="rev">Reverse</button><button class="seg" data-s="spoof">Spoof</button><button class="seg" data-s="gaming">${L("Gaming","گیمینگ")}</button></div>
   <div class="tsec" id="t-rev">
     <div class="sec glass"><h2>Reverse TCP tunnels on this server</h2><div id="revtbl"></div></div>
     <div class="sec glass"><h2>Create reverse tunnel</h2><div class="row">
@@ -1254,7 +1341,6 @@ function shell(){
         <option value="client">Foreign (client: connects to Iran)</option></select></div>
       <div><label>Bridge port (both sides)</label><input id="rbridge" value="7000"></div>
       <div id="rports"><label>Ports to forward</label><input id="rport" placeholder="80,443,2000-2010"></div>
-      <div id="rudp" class="hide"><label>${L("Gaming UDP ports (optional, Rust only)","پورت‌های UDP گیمینگ (اختیاری، فقط Rust)")}</label><input id="rudpports" placeholder="19132,27015:27016"></div>
       <div id="rsip" class="hide"><label>Iran server real IP</label><input id="rserver" placeholder="203.0.113.5"></div>
       <div id="rth" class="hide"><label>Forward to HOST:PORT</label><input id="rtarget" value="127.0.0.1:80" placeholder="127.0.0.1:80"></div>
       <div><label>${L("Engine","موتور")}</label><select id="rengine">
@@ -1263,6 +1349,24 @@ function shell(){
       <div><label>${L("Create on","ساخت روی")}</label><select id="rpair"><option value="">${L("This server only","فقط این سرور")}</option></select></div>
       <div><label>Token (empty = generate)</label><input id="rtoken" placeholder="min 16 chars"></div>
     </div><p><button class="ok" id="rcreate">Create and connect</button></p><div id="rnew"></div></div>
+  </div>
+  <div class="tsec" id="t-gaming">
+    <div class="sec glass"><h2>${L("Gaming tunnels on this server","تانل‌های گیمینگ روی این سرور")}</h2><div id="gamingtbl"></div></div>
+    <div class="sec glass"><h2>${L("Create gaming tunnel","ساخت تانل گیمینگ")}</h2>
+    <p style="color:#b8c2ee;font-size:14px">${L("Low-latency UDP (and optional TCP) forward for games - no IP spoofing, just a fast relay. Always uses the Rust engine.","فوروارد کم‌تأخیر UDP (و اختیاری TCP) برای بازی‌ها - بدون جعل آی‌پی، فقط یک رله سریع. همیشه با موتور Rust.")}</p>
+    <div class="row">
+      <div><label>${L("This server is","این سرور")}</label><select id="grole">
+        <option value="server">${L("Iran (server: exposes the game ports)","ایران (سرور: پورت‌های بازی را باز می‌کند)")}</option>
+        <option value="client">${L("Foreign (client: connects to Iran)","خارج (کلاینت: به ایران وصل می‌شود)")}</option></select></div>
+      <div><label>${L("Bridge port (both sides)","پورت پل (هر دو سمت)")}</label><input id="gbridge" value="7001"></div>
+      <div id="gports"><label>${L("Game TCP ports (optional)","پورت‌های TCP بازی (اختیاری)")}</label><input id="gport" placeholder="25565"></div>
+      <div id="gudp"><label>${L("Game UDP ports","پورت‌های UDP بازی")}</label><input id="gudpports" placeholder="19132 یا 27015:27016"></div>
+      <div id="gsip" class="hide"><label>${L("Iran server real IP","آی‌پی واقعی سرور ایران")}</label><input id="gserver" placeholder="203.0.113.5"></div>
+      <div id="gth" class="hide"><label>${L("Target host (no port)","آی‌پی/هاست مقصد (بدون پورت)")}</label><input id="gtarget" value="127.0.0.1" placeholder="127.0.0.1"></div>
+      <div><label>${L("Engine","موتور")}</label><div class="dnote" style="padding-top:8px">${L("Rust (always, required for gaming)","Rust (همیشه، لازم برای گیمینگ)")}</div><small id="gengine_hint" class="dnote"></small></div>
+      <div><label>${L("Create on","ساخت روی")}</label><select id="gpair"><option value="">${L("This server only","فقط این سرور")}</option></select></div>
+      <div><label>${L("Token (empty = generate)","توکن (خالی = تولید خودکار)")}</label><input id="gtoken" placeholder="min 16 chars"></div>
+    </div><p><button class="ok" id="gcreate">${L("Create and connect","ساخت و اتصال")}</button></p><div id="gnew"></div></div>
   </div>
   <div class="tsec" id="t-spoof">
     <div class="tabs">
@@ -1419,10 +1523,13 @@ function shell(){
   $('#lo').onclick = logout;
   $('#role').onchange = () => { const s=$('#role').value==='server'; $('#lp').classList.toggle('hide',!s); $('#fw').classList.toggle('hide',s); };
   const rrVis = () => { const s=$('#rrole').value==='server';
-    $('#rports').classList.toggle('hide',!s); $('#rsip').classList.toggle('hide',s); $('#rth').classList.toggle('hide',s);
-    $('#rudp').classList.toggle('hide', !(s && $('#rengine').value==='rust')); };
-  $('#rrole').onchange = rrVis; $('#rengine').onchange = rrVis;
-  $('#create').onclick = create; $('#rcreate').onclick = createRev; $('#ssave').onclick = saveAccount;
+    $('#rports').classList.toggle('hide',!s); $('#rsip').classList.toggle('hide',s); $('#rth').classList.toggle('hide',s); };
+  $('#rrole').onchange = rrVis;
+  const grVis = () => { const s=$('#grole').value==='server';
+    $('#gports').classList.toggle('hide',!s); $('#gudp').classList.toggle('hide',!s);
+    $('#gsip').classList.toggle('hide',s); $('#gth').classList.toggle('hide',s); };
+  $('#grole').onchange = grVis;
+  $('#create').onclick = create; $('#rcreate').onclick = createRev; $('#gcreate').onclick = createGaming; $('#ssave').onclick = saveAccount;
   $('#sinfo').textContent = location.origin + (BASE||'/');
   const segSet=(id,cur,fn)=>{ const g=$(id); g.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.v===cur); b.onclick=()=>{ fn(b.dataset.v); g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); }; }); };
   segSet('#sglang',lang,v=>{ if(v!==lang){ localStorage.setItem('nt_lang',v); location.reload(); } });
@@ -1490,13 +1597,13 @@ function sub(t){
   if(t==='logs' && logSlot) logs(logSlot);
 }
 function go(p){
-  if(p==='rev'||p==='spoof'){ tsel = p; p = 'tun'; }
+  if(p==='rev'||p==='spoof'||p==='gaming'){ tsel = p; p = 'tun'; }
   page = p; if(p!=='tun'&&p!=='set') closeFly(); if(p==='set') tfaExtras(); if(p==='srv') srvInit();
   document.querySelectorAll('.tsec').forEach(e=>e.classList.toggle('on', e.id==='t-'+tsel));
   document.querySelectorAll('.seg').forEach(e=>e.classList.toggle('on', e.dataset.s===tsel));
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on', e.id==='p-'+p));
   document.querySelectorAll('.nav[data-p]').forEach(e=>e.classList.toggle('on', e.dataset.p===p));
-  $('#ttl').textContent = (p==='tun' ? L('Tunnels','تونل‌ها')+' · '+(tsel==='rev'?L('Reverse','معکوس'):L('Spoof','اسپوف')) : PAGES.filter(x=>x[0]===p)[0][2]);
+  $('#ttl').textContent = (p==='tun' ? L('Tunnels','تونل‌ها')+' · '+(tsel==='rev'?L('Reverse','معکوس'):tsel==='gaming'?L('Gaming','گیمینگ'):L('Spoof','اسپوف')) : PAGES.filter(x=>x[0]===p)[0][2]);
   refresh();
 }
 function spark(id, arr, color){
@@ -1511,7 +1618,7 @@ function push(a,v){ a.push(v); if(a.length>60) a.shift(); }
 function bar(id,p){ $(id).style.width=Math.max(0,Math.min(100,p))+'%'; }
 function renderMap(st, slots){
   const el=$('#map'); if(!el) return;
-  const peers={}; slots.forEach(s=>{ const ip=s.kind==='reverse'?s.server_ip:s.peer; if(!ip) return; (peers[ip]=peers[ip]||[]).push(s); });
+  const peers={}; slots.forEach(s=>{ const ip=(s.kind==='reverse'||s.kind==='gaming')?s.server_ip:s.peer; if(!ip) return; (peers[ip]=peers[ip]||[]).push(s); });
   const keys=Object.keys(peers), W=800, H=260, X0=150, X1=650, mid=(X0+X1)/2;
   let g=`<svg viewBox="0 0 ${W} ${H}" class="mapsvg">`;
   if(!keys.length) g+=`<text x="${W/2}" y="${H/2+5}" text-anchor="middle" class="mt">No tunnel yet</text>`;
@@ -1533,12 +1640,14 @@ const rateTxt=b=>b==null?'—':fmtR(b).join(' ');
 const ago=t=>{ if(!t) return '—'; const d=Math.max(0,Math.floor(Date.now()/1000-t)); if(d<60) return L('just now','هم‌اکنون'); if(d<3600) return Math.floor(d/60)+' '+L('min ago','دقیقه پیش'); if(d<86400) return Math.floor(d/3600)+' '+L('h ago','ساعت پیش'); return Math.floor(d/86400)+' '+L('d ago','روز پیش'); };
 const ICA='<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>', ICT2='<svg viewBox="0 0 24 24"><path d="M3 19V11a9 9 0 0 1 18 0v8M7 19v-8a5 5 0 0 1 10 0v8"/></svg>', ICS2='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>', ICC2='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>', ICX2='<svg viewBox="0 0 24 24"><path d="M4 8h14m0 0l-3-3m3 3l-3 3M20 16H6m0 0l3-3m-3 3l3 3"/></svg>', ICL2='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 function fmtR(b){ const x=(+b||0)*8; if(x>=1e9) return [(x/1e9).toFixed(2),'Gbps']; if(x>=1e6) return [(x/1e6).toFixed(x>=1e8?0:1),'Mbps']; if(x>=1e3) return [(x/1e3).toFixed(0),'Kbps']; return [Math.round(x),'bps']; }
-function peerOf(s){ return s.peer_ip || (s.kind==='reverse' ? (s.server_ip||s.target_host) : s.peer) || 'remote'; }
+function peerOf(s){ return s.peer_ip || ((s.kind==='reverse'||s.kind==='gaming') ? (s.server_ip||s.target_host) : s.peer) || 'remote'; }
 function stCls(s){ return s==='active'?'active':s==='failed'?'failed':'off'; }
 function stTxt(s){ return s==='active'?L('Flowing','جاری'):s==='failed'?L('Broken','قطع'):(s==='inactive'||s==='unknown')?L('Stopped','خاموش'):esc(s); }
-function slotProto(s){ return s.kind==='reverse' ? 'tcp:'+(s.bridge||'') : (s.transport||'spoof')+':'+(s.port||''); }
+function slotProto(s){ return (s.kind==='reverse'||s.kind==='gaming') ? 'tcp:'+(s.bridge||'') : (s.transport||'spoof')+':'+(s.port||''); }
+function gamingPorts(s){ const p=[]; if(s.ports) p.push('tcp '+s.ports); if(s.udp_ports) p.push('udp '+s.udp_ports); return p.join(' · ')||'-'; }
 function slotDetail(s){
-  if(s.kind==='reverse') return 'reverse '+slotProto(s)+' · '+(s.role==='server' ? 'listen '+(s.ports||'-') : 'forward '+(s.target_host||'-'))+(s.udp_ports?' · '+L('gaming UDP','گیمینگ UDP')+' '+s.udp_ports:'');
+  if(s.kind==='gaming') return 'gaming '+slotProto(s)+' · '+(s.role==='server' ? gamingPorts(s) : 'forward '+(s.target_host||'-'));
+  if(s.kind==='reverse') return 'reverse '+slotProto(s)+' · '+(s.role==='server' ? 'listen '+(s.ports||'-') : 'forward '+(s.target_host||'-'));
   return 'spoof '+slotProto(s)+' · '+(s.role==='server' ? 'UDP '+(s.listen_port||'-') : '→ '+(s.forward||'-'))+(s.spoof_ips?' · src '+s.spoof_ips:'');
 }
 const latCls=s=>s.lat==null?'':(s.loss>=20||s.lat>300)?'bad':(s.lat>150?'warn':'good');
@@ -1574,7 +1683,7 @@ function dashRender(st, slots){
    <div class="dc"><div class="dk">${ICS2}${L('Servers online','سرورهای آنلاین')}</div><div class="dv">${online}<small>${L('of','از')} ${total}</small></div><div class="dseg">${seg(online,'#34d0c3')}${seg(total-online,'#f0707a')}</div><div class="ds">${fl.filter(f=>!f.ok).map(f=>esc(f.name)).join(', ')||L('all reachable','همه در دسترس')}</div></div>
    <div class="dc"><div class="dk">${ICC2}${L('This server','این سرور')}</div>${mini('CPU',st.cpu)}${mini('RAM',st.mem_pct)}${mini('Disk',st.disk_pct)}<div class="ds">${L('Uptime','آپتایم')} ${fmtUp(st.uptime)}</div></div>`;
   spark('#cth', hist.rx.map((v,i)=>v+(hist.tx[i]||0)), '#34d0c3');
-  const W=[], go2=s=>s.kind==='reverse'?'rev':'spoof', nm=(o)=>o?esc(o)+' · ':'';
+  const W=[], go2=s=>s.kind==='reverse'?'rev':s.kind==='gaming'?'gaming':'spoof', nm=(o)=>o?esc(o)+' · ':'';
   const addW=(cls,ico,txt,btn)=>W.push(`<div class="wr"><i class="${cls}">${ico}</i><span>${txt}</span>${btn||''}</div>`);
   fl.filter(f=>!f.ok).forEach(f=>addW('', '!', `${L('Server','سرور')} ${esc(f.name)} ${L('is offline','آفلاین است')}${f.err?' · '+esc(f.err).slice(0,60):''}`, `<button class="dlink" onclick="go('srv')">${L('Servers','سرورها')}</button>`));
   slots.concat(...fl.map(f=>(f.slots||[]).map(s=>Object.assign({_o:f.name},s)))).forEach(s=>{
@@ -1661,11 +1770,14 @@ function engineHints(){
   const ok = window._st && window._st.rust_available;
   const txt = ok ? '' : L('Rust is not installed on this server - the menu\'s update step installs it, or pick Python.',
                            'موتور Rust روی این سرور نصب نیست - از مرحله آپدیت منو نصبش کن، یا پایتون رو انتخاب کن.');
+  const gtxt = ok ? '' : L('Rust is not installed on this server - gaming tunnels need it. Install it from the menu\'s update step.',
+                           'موتور Rust روی این سرور نصب نیست - تانل گیمینگ به آن نیاز دارد. از مرحله آپدیت منو نصبش کن.');
   ['rengine_hint','engine_hint'].forEach(id=>{ const e=$('#'+id); if(e) e.textContent = txt; });
+  const ge=$('#gengine_hint'); if(ge) ge.textContent = gtxt;
 }
 function slotTable(slots, full){
   if(!slots.length) return `<div class="dempty">${L('No tunnel yet. Open Create to add one.','هنوز تونلی نیست. از بخش ساخت یکی بسازید.')}</div>`;
-  return '<div class="tcards">'+slots.map(s=>`<div class="tcard"><div class="tch"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em>${s.engine==='rust'?'<em class="tg">Rust</em>':''}</b><span>${esc(slotDetail(s))}</span></div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div></div>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}${full?`<div class="tact">${slotBtns(s.slot)}</div>`:''}</div>`).join('')+'</div>';
+  return '<div class="tcards">'+slots.map(s=>`<div class="tcard"><div class="tch"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em>${s.kind==='gaming'?'<em class="tg">Gaming</em>':(s.engine==='rust'?'<em class="tg">Rust</em>':'')}</b><span>${esc(slotDetail(s))}</span></div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div></div>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}${full?`<div class="tact">${slotBtns(s.slot)}</div>`:''}</div>`).join('')+'</div>';
 }
 /* ---- charts ---- */
 function drawLines(cv, series, fmt){
@@ -1684,10 +1796,13 @@ let _dm=null, _dmTimer=null;
 function dmClose(){ clearInterval(_dmTimer); _dmTimer=null; _dm=null; const o=$('#dm'); if(o) o.remove(); }
 function inp(id,label,val,extra){ return `<div class="ef"><label for="${id}">${label}</label><input id="${id}" dir="ltr" value="${esc(val==null?'':String(val))}" ${extra||''}></div>`; }
 function editForm(s){
-  const sp=s.kind==='spoof', srv=s.role==='server';
+  const sp=s.kind==='spoof', gm=s.kind==='gaming', srv=s.role==='server';
   const f= sp ? inp('ed_peer',L('Peer IP','آی‌پی طرف مقابل'),s.peer)+`<div class="ef"><label>${L('Packet type','نوع بسته')}</label><select id="ed_transport">${['udp','tcp','icmp'].map(t=>`<option ${t===s.transport?'selected':''}>${t}</option>`).join('')}</select></div>`+inp('ed_port',L('Tunnel port','پورت تونل'),s.port)+inp('ed_spoof_ips',L('Spoofed IPs','آی‌پی‌های جعلی'),s.spoof_ips)+(srv?inp('ed_listen_port',L('Listen port','پورت شنود'),s.listen_port):inp('ed_forward',L('Forward to (host:port)','فوروارد به (host:port)'),s.forward))
-   : inp('ed_bridge',L('Bridge port','پورت پل'),s.bridge)+(srv?inp('ed_ports',L('Forwarded ports','پورت‌های انتقالی'),s.ports)+inp('ed_udp_ports',L('Gaming UDP ports (Rust only)','پورت‌های UDP گیمینگ (فقط Rust)'),s.udp_ports):inp('ed_server_ip',L('Server IP','آی‌پی سرور'),s.server_ip)+inp('ed_target_host',L('Target host','مقصد'),s.target_host));
-  const eng=`<div class="ef"><label>${L('Engine','موتور')}</label><select id="ed_engine">
+   : gm ? inp('ed_bridge',L('Bridge port','پورت پل'),s.bridge)+(srv?inp('ed_ports',L('Game TCP ports (optional)','پورت‌های TCP بازی (اختیاری)'),s.ports)+inp('ed_udp_ports',L('Game UDP ports','پورت‌های UDP بازی'),s.udp_ports):inp('ed_server_ip',L('Server IP','آی‌پی سرور'),s.server_ip)+inp('ed_target_host',L('Target host (no port)','آی‌پی/هاست مقصد (بدون پورت)'),s.target_host))
+   : inp('ed_bridge',L('Bridge port','پورت پل'),s.bridge)+(srv?inp('ed_ports',L('Forwarded ports','پورت‌های انتقالی'),s.ports):inp('ed_server_ip',L('Server IP','آی‌پی سرور'),s.server_ip)+inp('ed_target_host',L('Target host','مقصد'),s.target_host));
+  const eng = gm
+   ? `<div class="ef"><label>${L('Engine','موتور')}</label><div class="dnote" style="padding-top:8px">${L('Rust (always)','Rust (همیشه)')}</div>${(window._st&&!window._st.rust_available)?`<small class="dnote">${L('Rust is not installed on this server','Rust روی این سرور نصب نیست')}</small>`:''}</div>`
+   : `<div class="ef"><label>${L('Engine','موتور')}</label><select id="ed_engine">
     <option value="python" ${s.engine==='rust'?'':'selected'}>${L('Python (stable)','پایتون (پایدار)')}</option>
     <option value="rust" ${s.engine==='rust'?'selected':''}>${L('Rust (experimental)','راست (آزمایشی)')}</option></select>${(window._st&&!window._st.rust_available)?`<small class="dnote">${L('Rust is not installed on this server','Rust روی این سرور نصب نیست')}</small>`:''}</div>`;
   return f+eng+inp('ed_token',L('Token','توکن'),'', `type="password" placeholder="${L('leave empty to keep','خالی = بدون تغییر')}" autocomplete="new-password"`);
@@ -1705,7 +1820,7 @@ async function dmLoad(){
   const d=r.j, s=d.slot, st=d.stats||{}, h=d.health||{}, n=_dm.n;
   $('#dmt').innerHTML=`#${n} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em>`; $('#dms').className='tp '+stCls(s.state); $('#dms').textContent=stTxt(s.state);
   const cell=(k,v,sub)=>`<div class="dcell"><span>${k}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
-  const stats=`<div class="dgr">${cell(L('Speed','سرعت'),'↓ '+rateTxt(st.rx_rate),'↑ '+rateTxt(st.tx_rate))}${cell(L('Open connections','اتصال‌های باز'),st.acct?st.conns:'—',s.kind==='reverse'?'TCP':L('TCP only','فقط TCP'))}${cell(L('Today','امروز'),'↓ '+fmtB(st.day_rx||0),'↑ '+fmtB(st.day_tx||0))}${cell(L('Total','مجموع'),'↓ '+fmtB(st.rx_total||0),'↑ '+fmtB(st.tx_total||0))}${cell(L('Service uptime','آپتایم سرویس'),st.uptime==null?'—':fmtUp(st.uptime),(st.restarts||0)+' '+L('restarts','ری‌استارت'))}${cell(L('CPU / RAM','پردازنده / رم'),st.cpu==null?'—':st.cpu.toFixed(1)+'%',fmtB(st.mem||0))}</div>`+(st.acct?'':`<p class="dnote">${L('Traffic counters start after this tunnel restarts once.','شمارنده ترافیک بعد از یک بار ری‌استارت این تانل شروع می‌شود.')}</p>`);
+  const stats=`<div class="dgr">${cell(L('Speed','سرعت'),'↓ '+rateTxt(st.rx_rate),'↑ '+rateTxt(st.tx_rate))}${cell(L('Open connections','اتصال‌های باز'),st.acct?st.conns:'—',(s.kind==='reverse'||s.kind==='gaming')?'TCP':L('TCP only','فقط TCP'))}${cell(L('Today','امروز'),'↓ '+fmtB(st.day_rx||0),'↑ '+fmtB(st.day_tx||0))}${cell(L('Total','مجموع'),'↓ '+fmtB(st.rx_total||0),'↑ '+fmtB(st.tx_total||0))}${cell(L('Service uptime','آپتایم سرویس'),st.uptime==null?'—':fmtUp(st.uptime),(st.restarts||0)+' '+L('restarts','ری‌استارت'))}${cell(L('CPU / RAM','پردازنده / رم'),st.cpu==null?'—':st.cpu.toFixed(1)+'%',fmtB(st.mem||0))}</div>`+(st.acct?'':`<p class="dnote">${L('Traffic counters start after this tunnel restarts once.','شمارنده ترافیک بعد از یک بار ری‌استارت این تانل شروع می‌شود.')}</p>`);
   const lat=h.lat==null?'—':h.lat.toFixed(1)+' ms', hl=`<div class="dgr">${cell(L('Ping to peer','پینگ تا مقصد'),lat,h.peer?esc(h.peer):L('peer unknown yet','آدرس مقصد هنوز معلوم نیست'))}${cell(L('Packet loss','افت بسته'),h.loss==null?'—':h.loss.toFixed(0)+'%',h.t?ago(h.t):'')}${cell(L('Uptime 24h','آپتایم ۲۴ ساعت'),d.up24==null?'—':d.up24+'%',L('7 days','۷ روز')+': '+(d.up7==null?'—':d.up7+'%'))}${cell(L('Last reachable','آخرین دسترسی'),h.ok_t?ago(h.ok_t):'—','')}</div>`;
   const evTxt=e=>e.k==='state'||e.k==='seen'?(e.k==='seen'?L('First seen as ','برای اولین بار دیده شد: '):L('Became ','تغییر وضعیت به '))+stTxt(e.s):e.k==='edit'?L('Settings edited','تنظیمات ویرایش شد'):e.k==='loss'?L('Packet loss ','افت بسته ')+(e.v||0).toFixed(0)+'%':e.k==='loss_ok'?L('Connection to peer recovered','ارتباط با مقصد برگشت'):esc(e.k);
   const evs=(d.events||[]).map(e=>`<div class="ev"><i class="tb ${e.s?stCls(e.s):'off'}"></i><span>${evTxt(e)}</span><small>${new Date(e.t*1000).toLocaleString()}</small></div>`).join('')||`<div class="dempty">${L('No events yet.','هنوز رویدادی ثبت نشده.')}</div>`;
@@ -1816,6 +1931,7 @@ async function refresh(){
     $('#host').textContent = st.hostname + ' · ' + st.ip;
     dashRender(st, sl.slots); window._slots=sl.slots; if(page==='logs') logsPage(); if(page==='srv') srvRender();
     $('#revtbl').innerHTML = slotTable(sl.slots.filter(s=>s.kind==='reverse'), true);
+    $('#gamingtbl').innerHTML = slotTable(sl.slots.filter(s=>s.kind==='gaming'), true);
     $('#tbl').innerHTML = slotTable(sl.slots.filter(s=>s.kind==='spoof'), true);
   } catch(e){ const lv=$('#live'); if(lv){lv.classList.add('off'); lv.querySelector('b').textContent=L('Offline','آفلاین');} if(/login|auth|401/i.test(e.message)) load(); else msg(e.message,false); }
 }
@@ -1864,18 +1980,19 @@ async function logs(n){ try { const r = await api(`/api/slot/${n}/logs`); logSlo
 function pairFill(){
   const fl=(window._fleet||[]).filter(f=>f.ok&&f.perm==='full');
   const opts='<option value="">'+L('This server only','فقط این سرور')+'</option>'+fl.map(f=>`<option value="${f.id}">${L('This server + ','این سرور + ')}${esc(f.name)}</option>`).join('');
-  ['rpair','spair'].forEach(id=>{ const e=$('#'+id); if(e&&e.dataset.o!==opts){ const v=e.value; e.innerHTML=opts; e.dataset.o=opts; e.value=[...e.options].some(o=>o.value===v)?v:''; } });
+  ['rpair','spair','gpair'].forEach(id=>{ const e=$('#'+id); if(e&&e.dataset.o!==opts){ const v=e.value; e.innerHTML=opts; e.dataset.o=opts; e.value=[...e.options].some(o=>o.value===v)?v:''; } });
   pairLayout();
 }
 function pairLayout(){
   const hide=(sel,on)=>{ const e=$(sel); if(e) e.classList.toggle('hide',on); };
   if($('#rpair')){ const on=!!$('#rpair').value, srv=$('#rrole').value==='server', portsHidden=on?false:!srv;
-    hide('#rports',portsHidden); hide('#rth',on?false:srv); hide('#rsip',on?true:srv);
-    hide('#rudp', portsHidden || $('#rengine').value!=='rust'); }
+    hide('#rports',portsHidden); hide('#rth',on?false:srv); hide('#rsip',on?true:srv); }
   if($('#spair')){ const on=!!$('#spair').value, srv=$('#role').value==='server', pr=$('#peer')&&$('#peer').parentElement;
     hide('#lp',on?false:!srv); hide('#fw',on?false:srv); if(pr) pr.classList.toggle('hide',on); }
+  if($('#gpair')){ const on=!!$('#gpair').value, srv=$('#grole').value==='server', portsHidden=on?false:!srv;
+    hide('#gports',portsHidden); hide('#gudp',portsHidden); hide('#gth',on?false:srv); hide('#gsip',on?true:srv); }
 }
-document.addEventListener('change',e=>{ if(['rpair','spair','rrole','role','rengine'].includes(e.target.id)) setTimeout(pairLayout,0); });
+document.addEventListener('change',e=>{ if(['rpair','spair','gpair','rrole','role','grole'].includes(e.target.id)) setTimeout(pairLayout,0); });
 async function create(){
   const body={role:$('#role').value, peer:$('#peer').value.trim(), transport:$('#transport').value, port:$('#port').value, spoof_ips:$('#spoof_ips').value, listen_port:$('#listen_port').value, forward:$('#forward').value, token:$('#token').value.trim(), engine:$('#engine').value}, pair=$('#spair').value;
   try{
@@ -1883,10 +2000,16 @@ async function create(){
     else { const r=await api('/api/spoof',body); $('#newtoken').innerHTML=`<div class="msg good">Tunnel ${r.slot} created. Token (copy it to the other server):<br><code>${esc(r.token)}</code></div>`; }
     refresh(); _dsig=''; } catch(e){ msg(e.message,false); } }
 async function createRev(){
-  const body={role:$('#rrole').value, bridge:$('#rbridge').value, ports:$('#rport').value, udp_ports:$('#rudpports').value.trim(), server_ip:$('#rserver').value.trim(), target_host:$('#rtarget').value.trim(), token:$('#rtoken').value.trim(), engine:$('#rengine').value}, pair=$('#rpair').value;
+  const body={role:$('#rrole').value, bridge:$('#rbridge').value, ports:$('#rport').value, server_ip:$('#rserver').value.trim(), target_host:$('#rtarget').value.trim(), token:$('#rtoken').value.trim(), engine:$('#rengine').value}, pair=$('#rpair').value;
   try{
     if(pair){ const r=await api('/api/pair/create',Object.assign({kind:'reverse',server_id:pair},body)); $('#rnew').innerHTML=`<div class="msg good">${L('Created on both servers','روی هر دو سرور ساخته شد')}: #${r.local_slot} ⇄ ${esc(r.server)} #${r.remote_slot}</div>`; }
     else { const r=await api('/api/reverse',body); $('#rnew').innerHTML=`<div class="msg good">Tunnel ${r.slot} created. Token (copy it to the other server):<br><code>${esc(r.token)}</code></div>`; }
+    refresh(); _dsig=''; } catch(e){ msg(e.message,false); } }
+async function createGaming(){
+  const body={role:$('#grole').value, bridge:$('#gbridge').value, ports:$('#gport').value.trim(), udp_ports:$('#gudpports').value.trim(), server_ip:$('#gserver').value.trim(), target_host:$('#gtarget').value.trim(), token:$('#gtoken').value.trim()}, pair=$('#gpair').value;
+  try{
+    if(pair){ const r=await api('/api/pair/create',Object.assign({kind:'gaming',server_id:pair},body)); $('#gnew').innerHTML=`<div class="msg good">${L('Created on both servers','روی هر دو سرور ساخته شد')}: #${r.local_slot} ⇄ ${esc(r.server)} #${r.remote_slot}</div>`; }
+    else { const r=await api('/api/gaming',body); $('#gnew').innerHTML=`<div class="msg good">Tunnel ${r.slot} created. Token (copy it to the other server):<br><code>${esc(r.token)}</code></div>`; }
     refresh(); _dsig=''; } catch(e){ msg(e.message,false); } }
 /* limits & history in the details modal */
 function limChips(s){
@@ -2700,7 +2823,7 @@ def slot_peer(sl):
     ip = sl.get("peer") if sl["kind"] == "spoof" else sl.get("server_ip")
     if ip and valid_ipv4(ip):
         return ip
-    if sl["kind"] == "reverse" and sl.get("role") == "server":
+    if sl["kind"] in ("reverse", "gaming") and sl.get("role") == "server":
         return reverse_server_peer(sl.get("bridge"))
     return ""
 
@@ -2951,11 +3074,15 @@ def slot_edit(n, d):
                 "listen_port": env.get("LISTEN_PORT", "0"), "forward": env.get("FORWARD", ""),
                 "token": env.get("NICETUNNEL_TOKEN", ""), "engine": env.get("ENGINE", "python")}
         check, writer = validate_spoof, write_spoof_slot
+    elif kind == "gaming":
+        base = {"role": role, "bridge": env.get("BRIDGE", "7001"), "ports": env.get("PORTS", ""),
+                "udp_ports": env.get("UDP_PORTS", ""), "server_ip": env.get("SERVER_IP", ""),
+                "target_host": env.get("TARGET_HOST", ""), "token": env.get("NICETUNNEL_TOKEN", "")}
+        check, writer = validate_gaming, write_gaming_slot
     else:
         base = {"role": role, "bridge": env.get("BRIDGE", "7000"), "ports": env.get("PORTS", ""),
                 "server_ip": env.get("SERVER_IP", ""), "target_host": env.get("TARGET_HOST", ""),
-                "token": env.get("NICETUNNEL_TOKEN", ""), "engine": env.get("ENGINE", "python"),
-                "udp_ports": env.get("UDP_PORTS", "")}
+                "token": env.get("NICETUNNEL_TOKEN", ""), "engine": env.get("ENGINE", "python")}
         check, writer = validate_reverse, write_reverse_slot
     for k, v in d.items():
         if k in base and k != "role" and v is not None and str(v).strip() != "":
@@ -3385,7 +3512,8 @@ def create_local(kind, clean):
     n = first_free_slot()
     if n is None:
         return None, "no free slot (max %d)" % max_slots()
-    (write_spoof_slot if kind == "spoof" else write_reverse_slot)(n, clean)
+    writer = write_spoof_slot if kind == "spoof" else write_gaming_slot if kind == "gaming" else write_reverse_slot
+    writer(n, clean)
     run(["systemctl", "daemon-reload"])
     run(["systemctl", "enable", "nicetunnel@%d" % n])
     code, out = run(["systemctl", "restart", "nicetunnel@%d" % n])
@@ -3409,7 +3537,7 @@ def pair_create(d):
     if not valid_ipv4(remote_ip) or not valid_ipv4(local_ip):
         raise ValueError("could not work out the public IP of both servers")
     kind, role = d.get("kind"), d.get("role")
-    if kind not in ("spoof", "reverse") or role not in ("server", "client"):
+    if kind not in ("spoof", "reverse", "gaming") or role not in ("server", "client"):
         raise ValueError("bad request")
     other = "client" if role == "server" else "server"
     if kind == "spoof":
@@ -3418,10 +3546,17 @@ def pair_create(d):
                 "token": str(d.get("token", "")).strip(), "engine": d.get("engine", "python")}
         loc, rem = dict(base, role=role, peer=remote_ip), dict(base, role=other, peer=local_ip)
         check, route = validate_spoof, "/api/spoof"
+    elif kind == "gaming":
+        srv_ip = local_ip if role == "server" else remote_ip
+        base = {"bridge": d.get("bridge", 7001), "token": str(d.get("token", "")).strip()}
+        side = {"server": {"role": "server", "ports": d.get("ports", ""), "udp_ports": d.get("udp_ports", "")},
+                "client": {"role": "client", "server_ip": srv_ip, "target_host": d.get("target_host") or "127.0.0.1"}}
+        loc, rem = dict(base, **side[role]), dict(base, **side[other])
+        check, route = validate_gaming, "/api/gaming"
     else:
         srv_ip = local_ip if role == "server" else remote_ip
         base = {"bridge": d.get("bridge", 7000), "token": str(d.get("token", "")).strip(), "engine": d.get("engine", "python")}
-        side = {"server": {"role": "server", "ports": d.get("ports", ""), "udp_ports": d.get("udp_ports", "")},
+        side = {"server": {"role": "server", "ports": d.get("ports", "")},
                 "client": {"role": "client", "server_ip": srv_ip, "target_host": d.get("target_host") or "127.0.0.1"}}
         loc, rem = dict(base, **side[role]), dict(base, **side[other])
         check, route = validate_reverse, "/api/reverse"
@@ -5214,6 +5349,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if n is None:
                 return self.send_json({"error": "no free slot (max %d)" % max_slots()}, 400)
             write_reverse_slot(n, clean)
+            run(["systemctl", "daemon-reload"])
+            run(["systemctl", "enable", "nicetunnel@%d" % n])
+            code, out = run(["systemctl", "restart", "nicetunnel@%d" % n])
+            if code != 0:
+                return self.send_json({"error": "saved but could not start: " + out.strip()[-300:],
+                                       "slot": n, "token": clean["token"]}, 500)
+            return self.send_json({"ok": True, "slot": n, "token": clean["token"]})
+
+        if path == "/api/gaming":
+            clean, err = validate_gaming(body)
+            if err:
+                return self.send_json({"error": err}, 400)
+            err = engine_missing_binary(clean)
+            if err:
+                return self.send_json({"error": err}, 400)
+            n = first_free_slot()
+            if n is None:
+                return self.send_json({"error": "no free slot (max %d)" % max_slots()}, 400)
+            write_gaming_slot(n, clean)
             run(["systemctl", "daemon-reload"])
             run(["systemctl", "enable", "nicetunnel@%d" % n])
             code, out = run(["systemctl", "restart", "nicetunnel@%d" % n])
