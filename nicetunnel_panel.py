@@ -565,6 +565,7 @@ PAGE = r"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NiceTunnel Panel</title>
 <style>
+@layer acrylic,depth,controls;
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:system-ui,Segoe UI,sans-serif;color:#e8ecff;background:#070b1a;overflow-x:hidden}
@@ -832,11 +833,6 @@ td,th{border-bottom:1px solid #16304f!important}tr:hover td{background:rgba(52,2
  #login .lsub{text-align:center;color:#9aa6d6;font-size:13px;margin-bottom:18px}
 
  /* v5: settings */
- .sset{padding:6px 20px}.sset h2{padding:14px 0 6px;margin:0}
- .srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
- .srow .st{flex:1 1 220px;min-width:0}.srow .st b{display:block;font-size:14px;margin-bottom:3px}
- .srow .st p{margin:0;color:#9aa6d6;font-size:12px;line-height:1.7}
- .srow input{flex:0 1 260px;min-width:160px}
  .segm{display:inline-flex;padding:3px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
  .segm button{border:0;background:none;color:#c9d2ff;padding:7px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;box-shadow:none}
  .segm button.on{background:#facc15;color:#1a1405;font-weight:700}
@@ -854,13 +850,6 @@ td,th{border-bottom:1px solid #16304f!important}tr:hover td{background:rgba(52,2
  #login .ok{height:50px;margin-top:6px;font-size:16px}
  #login .ltitle{font-size:32px;line-height:1.3}
  #login .segm{margin:6px auto 18px!important}
- .srow input,.srow select{height:42px;box-sizing:border-box;padding:0 14px;font-size:14px;border-radius:12px!important;background:#0a1226!important;border:1px solid #2a3866!important}
- .srow input:focus,.srow select:focus{border-color:#facc15!important;box-shadow:0 0 0 3px rgba(250,204,21,.15)}
- .srow{padding:18px 0;gap:14px 20px}
- .srow .st p{margin-top:4px}
- .srow>input,.srow>select{flex:0 1 280px;width:280px;max-width:100%}
- @media(max-width:560px){.srow>input,.srow>select{flex:1 1 100%;width:100%}}
- .sset h2{padding:16px 0 10px;font-size:16px}
  .sset .sbtns{display:flex;gap:10px;flex-wrap:wrap;padding:16px 0 10px}
  .sbtn,.sset button{min-height:40px}
 
@@ -1041,10 +1030,6 @@ html body .lgseg button.on{background:#10233f!important;color:#f4d58a}
 .set-nav .nav{font-size:13px}
 @media(max-width:820px){.set-wrap{flex-direction:column}.set-nav{position:static;width:100%;flex-direction:row;flex-wrap:wrap;overflow-x:auto}}
 .segm button.on{background:#facc15!important;color:#1a1405!important;font-weight:700!important}
-.sset input[type=checkbox]{appearance:none;-webkit-appearance:none;width:38px;height:22px;min-width:38px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);position:relative;cursor:pointer;vertical-align:middle;transition:.15s;margin:0}
-.sset input[type=checkbox]::after{content:'';position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#aab4d6;transition:.15s}
-.sset input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
-.sset input[type=checkbox]:checked::after{inset-inline-start:18px;background:#1a1405}
 .sset label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#c9d2ff;cursor:pointer}
 
 /* v13: network tuning */
@@ -1078,12 +1063,7 @@ html body .lgseg button.on{background:#10233f!important;color:#f4d58a}
 #p-set .set-nav .nav.on{color:var(--gold2);background:linear-gradient(180deg,rgba(233,196,106,.16),rgba(233,196,106,.06))!important;border-color:rgba(233,196,106,.38)!important;font-weight:600}
 #p-set .set-nav .nav.on::after{display:none}
 #p-set .set-main{gap:14px}
-#p-set .sset{padding:4px 22px 10px;scroll-margin-top:76px}
 #p-set .sset h2{font-size:15px!important;font-weight:700;letter-spacing:0;padding:18px 0 14px;margin:0;border-bottom:0!important;display:flex;align-items:center;gap:8px}
-#p-set .sset h2::before{content:'';width:3px;height:15px;border-radius:3px;background:var(--gold);flex:none}
-#p-set .srow{padding:18px 0;gap:12px 18px;border-top:1px solid rgba(255,255,255,.06)}
-#p-set .srow .st b{font-size:13.5px;font-weight:600;margin-bottom:5px;color:var(--tx)}
-#p-set .srow .st p{font-size:12px;line-height:1.9;color:var(--tx2);opacity:.85}
 #p-set .srow button,#p-set .sbtns button,#p-set .sbtn{min-height:38px;padding:0 18px;border-radius:11px!important;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.14)!important;color:var(--tx)!important;transition:.18s}
 #p-set .srow button:hover,#p-set .sbtns button:hover{background:rgba(233,196,106,.08)!important;border-color:rgba(233,196,106,.5)!important;color:var(--gold2)!important}
 #p-set .srow button.ok,#p-set .sbtns button.ok{background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#1b1303!important;border-color:transparent!important;box-shadow:0 4px 14px rgba(233,196,106,.22)!important}
@@ -1092,11 +1072,8 @@ html body .lgseg button.on{background:#10233f!important;color:#f4d58a}
 #p-set .segm{padding:3px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1)}
 #p-set .segm button{min-height:32px;padding:0 16px;border-radius:9px!important;background:transparent!important;border:0!important;color:var(--tx2)!important;font-size:12.5px}
 #p-set .segm button.on{background:linear-gradient(180deg,var(--gold2),var(--gold))!important;color:#1b1303!important;font-weight:700;box-shadow:0 2px 8px rgba(233,196,106,.25)!important}
-#p-set .srow input:not([type=checkbox]):not([type=radio]):not([type=file]),#p-set .srow select{height:40px;border-radius:11px!important;font-size:13px;background:rgba(0,0,0,.25)!important;border:1px solid var(--ln)!important;color:var(--tx)}
-#p-set .srow input:not([type=checkbox]):focus,#p-set .srow select:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(233,196,106,.14)}
 #p-set .scode{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 12px}
 #p-set .nkern{unicode-bidi:isolate;direction:ltr;text-align:end;opacity:.7}
-@media(max-width:560px){#p-set .sset{padding:2px 16px 8px}#p-set .srow{flex-direction:column;align-items:stretch}#p-set .srow>button,#p-set .srow>.segm{align-self:flex-start}}
 /* v15: layout fixes, side flyout, splash, tunnel cards */
 #main,.page,.sec,.glass,.row>div{min-width:0}
 .sec table{display:block;overflow-x:auto;max-width:100%}
@@ -1107,8 +1084,6 @@ input,select{max-width:100%}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;white-space:nowrap;padding:8px 14px!important;font-size:12.5px!important;border-radius:10px!important;border:1px solid transparent!important;background:transparent!important;color:#9fb0c8!important;box-shadow:none!important}
 .tab.on{background:rgba(233,196,106,.12)!important;border-color:rgba(233,196,106,.32)!important;color:#f4d58a!important;box-shadow:none!important}
-.sset{scroll-margin-top:12px}#p-set .sset{scroll-margin-top:12px}
-@media(max-width:560px){#p-set .srow .st,.srow .st{flex:0 0 auto!important;width:100%}#p-set .srow>input,#p-set .srow>select,.srow>input,.srow>select{flex:0 0 auto!important;width:100%!important}}
 .tcards{display:flex;flex-direction:column;gap:10px}
 .tcard{border:1px solid rgba(233,196,106,.13);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
 .tch{display:flex;align-items:center;gap:12px}
@@ -1140,7 +1115,6 @@ html body .fly button.on{background:rgba(233,196,106,.12)!important;color:#f4d58
 .row input,.row select{width:100%!important;box-sizing:border-box}
 #p-set .set-wrap{align-items:stretch!important;width:100%}
 #p-set .set-main{width:100%;max-width:100%;min-width:0}
-#p-set .sset{max-width:100%;overflow:hidden}
 .nact{min-width:0}.nkern{max-width:100%;overflow-wrap:anywhere}
 input[type=file]{width:100%!important;max-width:100%!important;min-width:0!important;flex:1 1 100%!important}
 /* v16: stats chips, details modal, servers, 2FA */
@@ -1195,23 +1169,1080 @@ html body .chk input,html body .swrow input{width:auto;height:auto;min-width:0;f
 .dmsec h4 .lgd{margin-inline-start:auto;font-size:11px;color:#8fa2bf;font-weight:400}
 /* v18: alerts, access, viewer mode */
 .alf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;flex:1}
-.alf input,.alf select{flex:1 1 130px;min-width:0}
 .alevs{display:flex;gap:8px 16px;flex-wrap:wrap}
 .alevs label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#b9c6da}
-html body .alevs input,html body .alf .chk input{width:auto;height:auto;min-width:0;flex:none}
 .vwr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px}
 .viewer .nav[data-p="set"],.viewer .nav[data-p="srv"],.viewer .tact,.viewer .adm,.viewer #lgmode,.viewer .seg-bar,.viewer #p-tun .tabs [data-t="new"],.viewer #p-tun .tabs [data-t="test"],.viewer .dlink[onclick*="srv"],.viewer #fly{display:none!important}
+/* NiceTunnel surfaces. Keep the map and charts on dark backgrounds in both modes. */
+:root{
+ color-scheme:dark;
+ --tx:#f1f6ff;--tx2:#afc3df;--ln:#2b405d;--teal:#4ce4ce;--gold:#ffc360;--gold2:#ffdb94;
+ --base:#060d1c;--rail:#09152a;--top:#0c1930ed;--inset:#071327;--face:#162b48;--deep:#0c192f;
+ --glint:#ffffff20;--bevel:#040b18;--shade:#01071763;--key:#233f61;--key2:#152842;
+ --edge:#385372;--ring:#61cffa;--danger:#ff9ca9;--redface:#472337;--rededge:#813c52;
+ --slab:linear-gradient(150deg,var(--face),var(--deep) 90%);
+ --lift:inset 0 1px 0 var(--glint),0 3px 0 var(--bevel),0 12px 24px -9px var(--shade);
+ --well:inset 0 2px 5px var(--shade),0 1px 0 var(--glint);
+ --sun:linear-gradient(175deg,#ffedb1 0%,#ffcf75 44%,#ffb344 100%);
+ --ink:#392204;
+}
+:root[data-theme=light]{
+ color-scheme:light;
+ --tx:#122746;--tx2:#455d79;--ln:#c9d9ea;--teal:#007568;--gold:#9d5500;--gold2:#8a4600;
+ --base:#e7f0fb;--rail:#f6faff;--top:#f5faffed;--inset:#edf4fc;--face:#fff;--deep:#f6faff;
+ --glint:#fff;--bevel:#b8cde3;--shade:#3059812b;--key:#fff;--key2:#e7effb;
+ --edge:#b7cce2;--ring:#1776b8;--danger:#a42343;--redface:#ffebef;--rededge:#df9fae;
+}
+body,#app :is(input,button,textarea,select){font-family:Vazirmatn,IRANSans,"Segoe UI",Tahoma,system-ui,sans-serif}
+#app :is(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+#app :is(.dv,.dm,.mx,.dcell,.ds){font-variant-numeric:tabular-nums}
+#app :is(.dph,.lgbar,.wr,.tr,.srow,.tact,.dmh,.nrow,.ev,.vwr){border-color:var(--ln)}
+#app :is(.dph,.dmh,.lgbar,.nact){flex-wrap:wrap}
+#app :is(.dpanel,.dc,.sec,.sset,.dmb,.tcard,.scard,.pcard,.card,.nl-card,.fly){background:var(--slab);color:var(--tx);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--lift)}
+#app :is(.dph h3,.dmh b,.tm b,.dv,.sinfo b,.dcell b,.dmsec h4,.dm span:last-child,.pcard b,.ar b,.nl-brand,.dpanel .wr){color:var(--tx)}
+#app :is(.dk,.dv small,.ds,.dm,.dph p,.dleg,.dempty,.tm span,.nl-foot,.nl-sub,.nl-hint,.dnote,.dcell span,.dcell small,.sinfo,.sinfo span,.ef label,.fly .fh,.ev,.ev small,.vwr,.mx,.tp,.chk,.swrow,.pcard p){color:var(--tx2)}
+#app :is(.mx.good,.tp.active,.wr i.g,.good){color:var(--teal)}
+#app :is(.mx.bad,.tp.failed,.wr i:not(.g):not(.y),.ds .bd,.bad,.ar .e){color:var(--danger)}
+#app :is(.mx.warn,.wr i.y,.tg,.nl-foot a,.scode,.tfabox code,.keybox code,details summary){color:var(--gold2)}
+#app :is(.tr:hover,.dcell,.ev:hover,.mx:not(.good,.bad,.warn),.srow .scode,.rcodes code,.nrow:first-child){background:var(--inset);border-color:var(--ln)}
+#app :is(.tcard,.scard,.pcard){border-radius:14px;box-shadow:inset 0 1px 0 var(--glint),0 3px 0 var(--bevel)}
+#app .pcard.sel{border-color:var(--gold);background:linear-gradient(120deg,#f9b8351f,transparent),var(--slab)}
+#app .dph{gap:10px;padding:16px 19px;background:linear-gradient(100deg,#56bcff09,transparent)}
+#app .dph h3{font-size:16px;font-weight:700}
+#app .dph p,#app .dleg,#app .ds{font-size:12px;line-height:1.7}
+#app .dleg{flex-wrap:wrap}
+#app .dleg i{box-shadow:inset 0 1px 1px #ffffff85,0 1px 3px #02061755;width:9px;height:9px}
+#app .dgrid,#app .dtwo,#app #p-dash{gap:16px}
+#app .dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .dc{
+ --accent:66,231,211;--tone:#55efdc;--x:100%;
+ position:relative;min-width:0;padding:17px 20px 15px;
+ background:radial-gradient(ellipse 75% 130% at var(--x) 0,rgba(var(--accent),.17),transparent 87%),var(--slab);
+ border-top-color:rgba(var(--accent),.38);transition:transform .18s,box-shadow .18s;
+}
+[dir=rtl] #app .dc{--x:0%}
+#app .dc:nth-child(2){--accent:111,158,255;--tone:#89bbff}
+#app .dc:nth-child(3){--accent:182,133,255;--tone:#c6a1ff}
+#app .dc:nth-child(4){--accent:255,177,72;--tone:#ffcd7e}
+#app .dc:nth-child(5){--accent:51,222,148;--tone:#60e9af}
+#app .dc:nth-child(6){--accent:66,185,255;--tone:#71d5ff}
+#app .dk{font-size:13px;font-weight:600;min-height:26px;padding-inline-end:54px;line-height:1.5}
+#app .dk svg{
+ position:absolute;inset-inline-end:18px;top:14px;width:39px;height:39px;padding:8px;
+ stroke:var(--tone);stroke-width:1.8;border:1px solid rgba(var(--accent),.54);border-radius:13px;
+ background:linear-gradient(150deg,rgba(var(--accent),.36),rgba(var(--accent),.07)),#0c1b34;
+ box-shadow:inset 0 1px 0 #ffffff47,0 3px 0 #061327,0 4px 0 rgba(var(--accent),.35),0 9px 20px rgba(var(--accent),.15);
+}
+#app .dv{font-size:clamp(27px,2.5vw,36px);font-weight:700;line-height:1.3;margin:5px 0;overflow-wrap:anywhere}
+#app .dv small{font-size:13px;display:inline-block;unicode-bidi:isolate}
+#app .dc:is(:first-child,:nth-child(4)) .dv,#app .dm{direction:ltr}
+[dir=rtl] #app .dc:is(:first-child,:nth-child(4)) .dv{text-align:right}
+#app .dc canvas{height:27px}
+#app .dm{font-size:12px;margin:9px 0}
+#app .dm:first-of-type{margin-top:15px}
+#app .dk+.dm{margin-top:17px}
+#app .dm em,#app .dseg{height:6px;background:var(--inset);box-shadow:var(--well);border-radius:10px}
+#app .dm b{background:linear-gradient(90deg,#0c99ab,#47e5cb);box-shadow:inset 0 1px 0 #fff5}
+#app .dm+.dm b{background:linear-gradient(90deg,#556def,#74c6ff)}
+#app .dm+.dm+.dm b{background:linear-gradient(90deg,#eb8f39,#ffd480)}
+#app .dseg i{box-shadow:inset 0 1px 0 #fff4}
+#app .dtwo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+#app #map{background:#08142a;color-scheme:dark}
+#map #dsk stop:first-child{stop-color:#09182f}
+#map #dsk stop:last-child{stop-color:#173959}
+#map #dgd stop:first-child{stop-color:#112641}
+#map .dn2{fill:#b4cae9}
+#app #side .brand svg{width:40px;height:40px;filter:drop-shadow(0 3px 0 #462805) drop-shadow(0 5px 9px #e29f381f)}
+#app #top .hdr{gap:12px}
+#app #ttl{display:flex;gap:12px;align-items:center;margin:0!important}
+#app #ttl::before{content:"";flex:none;width:5px;height:22px;background:var(--sun);border-radius:4px;box-shadow:0 2px 0 #975407,0 0 15px #ffbf5066}
+#app .live:not(.off){background:#26d9ae10;color:var(--teal);border-color:#1fbea580}
+#app .live:not(.off) i{background:var(--teal);box-shadow:0 0 9px #20edc4aa}
+#app .live.off{color:var(--danger)}
+#app #foot{color:var(--tx2);flex-wrap:wrap}
+#app .nl{color:var(--tx);background:radial-gradient(ellipse at 65% 26%,#059eb628,transparent 50%),radial-gradient(ellipse at 12% 30%,#4f72ff26,transparent 48%),var(--base)}
+#app .nl-main{padding:78px 16px clamp(70px,15vh,175px);min-height:100%}
+#app .nl-card{position:relative;max-width:412px;padding:24px 30px;border-radius:26px;border-color:var(--edge);background:radial-gradient(ellipse 75% 36% at 50% 0,#5cc5ff1f,transparent),var(--slab);box-shadow:inset 0 1px var(--glint),0 6px 0 var(--bevel),0 24px 65px -14px var(--shade)}
+#app .nl-card::before{content:"";position:absolute;inset:0 23% auto;height:2px;background:linear-gradient(90deg,transparent,#72eaff,transparent)}
+#app .portal{display:block;width:100px;height:78px;margin:0 auto 6px;filter:drop-shadow(0 7px 9px #020a1955);stroke:none}
+#app .nl-title{font-size:32px;font-weight:800;filter:none;background:none;color:var(--tx);-webkit-text-fill-color:currentColor}
+#app .nl-sub{font-size:13px;margin:5px auto 19px}
+#app .nl-foot{direction:ltr;font-size:12px;margin-top:21px}
+#app .nl-ic{color:var(--tx2);z-index:1}
+#app .nl-scene{height:28vh;min-height:155px}
+[data-theme=light] #app .nl-scene{mask-image:linear-gradient(transparent,#000 75%);opacity:.35}
+#app .nl-hint{display:flex;flex-wrap:wrap;overflow-wrap:anywhere}
+#app .nl-f label{font-size:13px;font-weight:600}
+#app .nl .nl-in input{height:47px;font-size:16px}
+#app .nl .nl-seg button{height:38px}
+#app .nl .nl-go{height:47px;font-size:16px}
+#app .nl-chips .nl-chip{height:35px;padding:0 11px}
+#app .nl .nl-seg,#app .lgseg,#app .segm{background:var(--inset);border:1px solid var(--ln);box-shadow:var(--well);padding:4px;gap:4px}
+#app .nl .nl-seg button svg{height:16px;width:16px;flex:none}
+#app #p-set .sset{scroll-margin-top:86px}
+#app :is(.srow>*,.wr span,.dmsec,.sinfo,.sinfo b,.sch,.tch,.dph>div,.lgbar>*,.nact>*){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#app .srow :is(.segm,.sbtns),#app .segm{flex-wrap:wrap}
+#app .lg,#app .dcv{color-scheme:dark}
+#app #host{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:28vw}
+#app :is(input,textarea)::placeholder{color:var(--tx2);opacity:.82}
+#app input:is([type=radio],[type=checkbox]){accent-color:var(--gold)}
+/* Layered important rules take precedence over the legacy inline theme overrides. */
+@layer controls{
+ body{background:radial-gradient(ellipse 65% 55% at 80% -10%,#2877df24,transparent),radial-gradient(ellipse 60% 70% at 5% 50%,#06c3bb0d,transparent),var(--base) fixed!important;color:var(--tx)!important}
+ #side{background:linear-gradient(180deg,var(--face),var(--rail) 40%)!important;border:0!important;border-inline-end:1px solid var(--ln)!important;box-shadow:0 3px 24px var(--shade)!important;border-radius:0!important;overflow:auto!important;height:100dvh!important}
+ #side .nav{color:var(--tx2)!important;font-weight:600!important;padding:12px 2px!important}
+ #side .nav.on{color:var(--ink)!important;background:var(--sun)!important;border-color:#ffdf96!important;box-shadow:inset 0 1px #fff8,0 3px #a56515,0 7px 14px #d8973326!important}
+ #side .nav.on::after{display:none!important}
+ #side .nav:not(.on):hover{color:var(--tx)!important;background:var(--key)!important}
+ #side #lo{color:var(--danger)!important}
+ #side .nav i,#side .nav svg{color:inherit!important}
+ #top{margin:0 -22px!important;top:0!important;border-radius:0!important;background:var(--top)!important;border:0!important;border-bottom:1px solid var(--ln)!important;box-shadow:0 3px 14px -6px var(--shade)!important}
+ #top h1{font-size:21px!important}
+ #host{color:var(--tx2)!important}
+ #foot{background:transparent!important;border:0!important;box-shadow:none!important}
+ #main{gap:19px!important}
+ .sec,.card,.sset,.dmb,.fly{background:var(--slab)!important;border:1px solid var(--ln)!important;box-shadow:var(--lift)!important;border-radius:18px!important}
+ .sec h2{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important}
+ .srow .scode{background:var(--inset)!important}
+ .nl-f label,label{color:var(--tx2)!important}
+ input:not([type=checkbox],[type=radio],[type=file]),select,textarea{
+  background:var(--inset)!important;color:var(--tx)!important;border:1px solid var(--edge)!important;border-radius:11px!important;box-shadow:var(--well)!important;
+ }
+ input:-webkit-autofill{-webkit-text-fill-color:var(--tx)!important;box-shadow:inset 0 0 0 100px var(--inset)!important}
+ :is(input,select,textarea):focus{outline:2px solid var(--ring)!important;outline-offset:1px!important}
+ :is(button,a,summary):focus-visible{outline:3px solid var(--ring)!important;outline-offset:3px!important}
+ :is(button,.sbtn,a.lnk,a.dlink,.nl-chip):not(.nl-eye,.fly button,.tab,.seg,.segm button,.nl-seg button,.lgseg button){
+  --btn:linear-gradient(174deg,var(--key),var(--key2));--lip:var(--bevel);--line:var(--edge);--fg:var(--tx);--drop:var(--shade);
+  background:var(--shine),var(--btn)!important;color:var(--fg)!important;-webkit-text-fill-color:currentColor!important;border:1px solid var(--line)!important;
+  box-shadow:var(--bead),0 2px 0 var(--lip),0 4px 0 var(--lip),0 9px 16px -4px var(--drop)!important;
+  border-radius:11px!important;transition:transform .14s ease,box-shadow .14s ease,filter .14s ease!important;cursor:pointer;
+ }
+ #app :is(button.ok,button.primary,.nl-go){--btn:var(--sun);--fg:var(--ink);--line:#ffda87;--lip:#9e5711;--drop:#d18b324a;font-weight:700!important}
+ #app :is(button.danger,button.bad,button.bd){--btn:linear-gradient(170deg,#f85a6d18,transparent),var(--redface);--fg:var(--danger);--line:var(--rededge);--lip:#7a2942}
+ button:disabled{opacity:.55!important;cursor:default!important;transform:none!important}
+ .nl-eye{color:var(--tx2)!important}
+ :is(.segm,.nl-seg,.lgseg,.fly) button,.tab{color:var(--tx2)!important;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+ :is(.segm,.nl-seg,.lgseg,.fly) button.on,.tab.on{color:var(--gold2)!important;background:linear-gradient(170deg,var(--key),var(--key2))!important;box-shadow:inset 0 1px var(--glint),0 2px 0 var(--bevel)!important;border-color:var(--edge)!important;font-weight:700!important}
+ .fly button:hover,.tab:hover,.nl-eye:hover{background:var(--key)!important;color:var(--tx)!important}
+ @media(hover:hover){
+  :is(button:enabled,.nl-chip,.sbtn,a.lnk,a.dlink):not(.nl-eye,.fly button,.tab,.seg,.segm button,.nl-seg button,.lgseg button):hover{transform:translateY(-2px)!important;filter:brightness(1.08)!important;box-shadow:var(--bead),0 3px 0 var(--lip),0 6px 0 var(--lip),0 12px 18px -4px var(--drop)!important}
+ }
+ :is(button:enabled,.nl-chip,.sbtn,a.lnk,a.dlink):not(.nl-eye,.fly button,.tab,.seg,.segm button,.nl-seg button,.lgseg button):active{transform:translateY(3px)!important;box-shadow:inset 0 3px 6px #0309224d,0 1px var(--lip)!important}
+ .lowmo *{animation:none!important;transition:none!important}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+ @media(max-width:820px){
+  #main{padding:0 12px 16px!important;gap:14px!important}
+  #top{margin:0 -12px!important;padding:12px!important}
+  #side{width:65px!important;padding:10px 4px!important}
+  #side .nav{font-size:10px!important;padding:11px 0!important}
+  #top h1{font-size:17px!important}
+  #host{display:none!important}
+ }
+ @media(max-width:600px){
+  #top{gap:8px!important;flex-wrap:wrap!important}
+  #top>div:last-child{gap:7px!important}
+  .sec:not(.sset){padding:13px!important}
+ }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html:not(.lowmo) #app .dc:hover{transform:translateY(-3px);box-shadow:var(--lift),0 10px 28px -12px rgba(var(--accent),.36)}
+}
+@media(max-width:930px){
+ #app .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .dtwo{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ #app .dgrid,#app .dtwo,#app #p-dash{gap:12px}
+ #app .dc{padding:12px}
+ #app .dk{font-size:12px;gap:7px;padding:0;flex-wrap:wrap}
+ #app .dk svg{position:static;flex:none;width:29px;height:29px;padding:5px;border-radius:9px;margin-bottom:4px}
+ #app .dv{font-size:24px}
+ #app .dv small,#app .ds,#app .dm{font-size:11px}
+ #app .ds{white-space:normal;overflow-wrap:anywhere}
+ #app .dm{gap:4px}
+ #app .dph{padding:13px 14px}
+ #app .dph p{font-size:12px}
+ #app .nl-top{padding:13px 12px}
+ #app .nl-chips{gap:5px}
+ #app .nl-card{padding:21px 18px}
+ #app .nl-seg button{padding:0 5px;font-size:12px;gap:4px;line-height:1.5}
+ #app .nl-title{font-size:29px}
+ #app #p-set .sset{scroll-margin-top:116px}
+ #app .wr{flex-wrap:wrap}
+ #app .wr span{flex:1 1 115px}
+ #app .lgbar{padding:12px}
+ #app .lgbar :is(input,select){width:100%;min-width:0}
+ #app .nl-chips .nl-chip{padding:0 9px}
+ #app .row{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:370px){
+ #app .dgrid{grid-template-columns:minmax(0,1fr)}
+ #app .nl-brand span{display:none}
+ #app .nl-card{padding:18px 14px}
+ #app .nl-main{padding-inline:10px}
+}
+@media(max-height:735px){
+ #app .nl-main{padding-block:69px 38px}
+ #app .portal{height:55px}
+ #app .nl-scene{opacity:.45}
+}
+/* Detail dialogs are mounted directly on the body. */
+.dmo :is(.dmh b,.dmsec h4,.dcell b,.ev){color:var(--tx)}
+.dmo :is(.dcell small,.dcell span,.lgd,.ef label,.dnote,.swrow,.chk,.ev small,.tp){color:var(--tx2)}
+.dmo :is(.dcell,.evs,.ev,.dmh){border-color:var(--ln)}
+.dmo .dcell{background:var(--inset);box-shadow:var(--well)}
+.dmo .tp.active,#app :is(.nbadge.on,.pcard .pa){color:var(--teal)}
+.dmo .tp.failed{color:var(--danger)}
+.dmo :is(details summary,.keybox code){color:var(--gold2)}
+.dmo .dmb{color:var(--tx);overflow-wrap:anywhere}
+.dmo .dgr{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dmo .dmsec h4{flex-wrap:wrap}
+#app .dm span:first-child{width:auto;min-width:34px}
+#app .dm em{min-width:12px}
+#app .nl-chips a.nl-chip{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+#app .nl .nl-in input{position:relative;z-index:0}
+#app .nl .nl-in .nl-eye{z-index:1}
+#app #top .lang{margin-inline-start:0}
+#app .srow .st p,#app .pa p{color:var(--tx2)}
+#app .dc .ds bdi{display:inline-block;max-width:100%}
+[dir=rtl] #app .tm :is(b,span){text-align:right}
+@layer controls{
+ select option,th{background:var(--inset)!important;color:var(--tx)!important}
+ td,th{border-color:var(--ln)!important;text-align:start!important}
+ #foot{color:var(--tx2)!important}
+ .dmo button.ok{--btn:var(--sun);--line:#ffda87;--fg:var(--ink);--lip:#9e5711}
+ .dmo button.danger{--btn:var(--redface);--fg:var(--danger);--line:var(--rededge);--lip:#7a2942}
+ .dmo :is(input,select,button){font-family:inherit!important}
+ .lowmo :is(button,a):hover{transform:none!important}
+ @media(prefers-reduced-motion:reduce){:is(button,a):hover{transform:none!important}}
+}
+@media(max-width:560px){
+ .dmo .dgr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .dc .dm{font-size:10.5px;gap:3px}
+ #app .nl .nl-seg button{padding-inline:4px}
+}
+/* Translucent panes use a solid fallback on browsers without background blur. */
+:root{
+ --sky:radial-gradient(ellipse 56% 72% at 6% 14%,#174eb6a6,transparent 78%),
+       radial-gradient(ellipse 46% 64% at 99% 27%,#008f9975,transparent 80%),
+       radial-gradient(ellipse 49% 57% at 66% 108%,#5835c78c,transparent 83%),
+       linear-gradient(135deg,#050e21,#0b1c37 56%,#08142a);
+ --glass-a:#19365a;--glass-b:#0b1a32;--rim:#bfe4ff40;--glare:#ffffff1f;
+ --reflex:#97dfff12;--rim-base:#020918b8;--flank:#6093cc66;
+ --float:#0a1933ed;--inner:#0410245e;--chip:#b2dfff0e;--divider:#c6e6ff24;
+ --slab:linear-gradient(117deg,var(--glare),transparent 26%,transparent 65%,var(--reflex)),
+        linear-gradient(160deg,var(--glass-a),var(--glass-b));
+ --lift:inset 0 1px 0 #ffffff50,inset 1px 0 1px #ffffff17,inset 0 -1px 1px #b3eaff24,
+        0 2px 0 var(--flank),0 5px 0 var(--rim-base),0 17px 32px -10px var(--shade);
+ --well:inset 0 2px 6px #01091e38,0 1px 0 var(--glint);
+ --sun:linear-gradient(162deg,#ffffff45,transparent 52%),linear-gradient(180deg,#ffe6a2,#ffc65d 49%,#ffb53b 51%,#ffc359);
+ --shine:linear-gradient(177deg,#ffffff36,transparent 48%,#00000009 50%,transparent);
+ --bead:inset 0 1px 0 #ffffff68,inset 0 -1px 1px #ffffff28;
+ --key:#426491ac;--key2:#18345bcb;--edge:#aed4ff4f;--tx2:#c6d8ed;
+ --inset:#06132bbd;--top:#07162bd1;--rail:#09152ace;
+}
+:root[data-theme=light]{
+ --sky:radial-gradient(ellipse 55% 75% at 3% 10%,#95c6ff,transparent 78%),
+       radial-gradient(ellipse 52% 70% at 99% 31%,#91ebdf,transparent 80%),
+       radial-gradient(ellipse 60% 60% at 72% 111%,#b9afff,transparent 79%),
+       linear-gradient(135deg,#e8f4ff,#dceaff);
+ --glass-a:#ffffff;--glass-b:#ecf5ff;--rim:#ffffffdf;--glare:#ffffff8a;--reflex:#ffffff42;
+ --flank:#87abd27d;--rim-base:#7197c05c;--float:#f5fafff5;--inner:#e1edfb9c;--chip:#ffffff7a;
+ --divider:#5077a532;--shade:#183b6c38;--well:inset 0 2px 5px #1e4a7721,0 1px 0 #fff;
+ --key:#fff;--key2:#d4e6f9c4;--edge:#86a7cc9c;--tx2:#394e6e;--inset:#ffffffad;--top:#f4f9ffce;--rail:#f7fbffd1;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--glass-a:#1e3a5ea6;--glass-b:#0a172dc9}
+ :root[data-theme=light]{--glass-a:#ffffffac;--glass-b:#f3f9ffd1}
+}
+@layer controls{
+ body{background:var(--sky) fixed!important}
+ #side{background:linear-gradient(140deg,var(--glare),transparent 24%),var(--rail)!important;border-inline-end:1px solid var(--rim)!important}
+ #top{background:linear-gradient(110deg,var(--reflex),transparent),var(--top)!important;border-bottom-color:var(--rim)!important}
+ #side,#top,.sec,.card,.dc,.dpanel,.nl-card,.fly,.dmb{
+  -webkit-backdrop-filter:blur(19px) saturate(140%)!important;
+  backdrop-filter:blur(19px) saturate(140%)!important
+ }
+ .sec,.card,.dc,.dpanel,.nl-card,.dmb,.fly{border-color:var(--rim)!important}
+ .fly,.dmb{background:linear-gradient(130deg,var(--glare),transparent 48%),var(--float)!important}
+ #side .nav.on{box-shadow:var(--bead),0 2px 0 #da8d25,0 4px 0 #874817,0 8px 17px #bd821a4d!important}
+ #p-set .sset{border-radius:22px!important}
+ #p-set .sset h2{font-size:16px!important;padding:17px 0!important}
+ #p-set input[type=checkbox]{
+  appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;
+  position:relative;display:block;flex:0 0 42px!important;width:42px!important;
+  min-width:42px!important;max-width:42px!important;height:24px!important;min-height:24px!important;
+  margin:0!important;padding:0!important;border-radius:20px!important;cursor:pointer;
+  background:var(--inner)!important;border:1px solid var(--edge)!important;box-shadow:var(--well)!important
+ }
+ #p-set input[type=checkbox]:checked{
+  background:linear-gradient(180deg,#50f6d5,#18b5aa)!important;
+  border-color:#27cdb8!important;box-shadow:inset 0 2px 4px #057e9059,0 0 13px #23e5c323!important
+ }
+ #p-set input[type=file]{
+  box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;padding:6px!important;line-height:1.7;
+  color:var(--tx2)!important;background:var(--inner)!important;border:1px dashed var(--edge)!important;
+  box-shadow:var(--well)!important
+ }
+ #p-set .srow :is(button,.sbtn),#p-set .nact button,#p-set .row2 :is(button,a),#p-set .vwr button{
+  height:auto!important;min-height:40px;line-height:1.6;white-space:normal!important;
+  padding:8px 15px!important;text-align:center;overflow-wrap:anywhere
+ }
+ #p-set .srow .segm button{min-height:34px;padding:6px 10px!important}
+ #p-set .srow .segm button.on{background:var(--shine),linear-gradient(180deg,var(--key),var(--key2))!important;box-shadow:var(--bead),0 2px 0 var(--bevel)!important}
+ #p-set .srow :is(input:not([type=checkbox],[type=file]),select){height:43px!important;min-width:0!important;padding-inline:11px!important}
+ #p-set .srow :is(select,option){color:var(--tx)!important}
+ #p-set select option{background:var(--deep)!important}
+ #fly button{height:auto!important;min-height:40px;white-space:normal!important;line-height:1.45;padding:9px 12px!important}
+ @media(max-width:600px){
+  #p-set .sset{border-radius:17px!important}
+  #p-set .srow :is(button,.sbtn),#p-set .nact button{padding:8px 12px!important}
+  #p-set .srow .segm button{padding:6px 5px!important}
+  #p-set .srow :is(input:not([type=checkbox],[type=file]),select){font-size:16px!important}
+  #p-set .sset h2{font-size:15px!important}
+ }
+ @media(prefers-reduced-transparency:reduce){
+  #side,#top,.sec,.card,.dc,.dpanel,.nl-card,.fly,.dmb{background:var(--deep)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ }
+}
+#app .nl{background:var(--sky)}
+#app .nl-card{background:radial-gradient(ellipse at 50% -12%,#64e8ff28,transparent 49%),var(--slab);box-shadow:var(--lift),0 29px 74px -6px var(--shade)}
+#app .nl-card::before{inset-inline:12%;background:linear-gradient(90deg,transparent,#a5f3ff,#ffffffc9,#ffdc99,transparent)}
+#app :is(.tcard,.scard,.pcard,.dcell,.tfabox){background:linear-gradient(125deg,var(--chip),transparent),var(--inner);border-color:var(--divider)}
+#app .pcard.sel{background:linear-gradient(135deg,#ffbc4426,transparent),var(--inner);border-color:var(--gold)}
+#app .dc{background:radial-gradient(ellipse 82% 142% at var(--x) 0,rgba(var(--accent),.23),transparent 80%),var(--slab)}
+#app .dc::before{position:absolute;content:"";top:0;inset-inline:6% 18%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--tone),transparent)}
+#app .dk svg{box-shadow:var(--bead),0 2px 0 #294261,0 4px 0 #0a192e,0 5px 0 rgba(var(--accent),.45),0 10px 20px rgba(var(--accent),.22)}
+#app .dph{border-color:var(--divider);background:linear-gradient(112deg,var(--chip),transparent)}
+#app #fly{min-width:min(195px,calc(100vw - 106px));max-width:min(270px,calc(100vw - 106px));max-height:calc(100dvh - 20px);overscroll-behavior:contain}
+#app #fly button{flex:0 0 auto}
+#app #fly button span{min-width:0;overflow-wrap:anywhere}
+/* A settings card owns its grid. Narrow cards stack even on a wide screen. */
+#app #p-set .set-main{gap:21px;max-width:1160px;margin-inline:auto;flex:none}
+#p-set :is(.set-wrap,.set-main,.sset,.srow,.srow>*,.nrow>*,.nact>*,.vwr>*,.ef,.tfabox,.s-actions>*,.alf>*,.alevs>*,.segm>*,.rcodes>*){
+ min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere
+}
+#app #p-set .sset{
+ container:settings / inline-size;flex:none;width:100%;padding:0 clamp(14px,2vw,24px) 7px;
+ --tint:68,223,207;--glyph:#8bfff2;
+}
+#app #p-set :is(#sec-2fa,#sec-dom,#sec-access,#sec-app){--tint:181,137,255;--glyph:#d5baff}
+#app #p-set :is(#sec-up,#sec-tg,#sec-time){--tint:75,171,255;--glyph:#a2d7ff}
+#app #p-set :is(#sec-alerts,#sec-backup){--tint:255,184,76;--glyph:#ffdb93}
+#app #p-set .sset h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;line-height:1.6;margin:0;overflow-wrap:anywhere}
+#p-set .sset h2::before{content:none}
+#p-set .sset h2 svg{
+ flex:none;width:37px;height:37px;padding:8px;fill:none;stroke:var(--glyph);stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;border-radius:12px;
+ background:var(--shine),linear-gradient(145deg,rgba(var(--tint),.35),rgba(var(--tint),.05)),#112645;
+ border:1px solid rgba(var(--tint),.6);box-shadow:var(--bead),0 3px #071a30,0 4px rgba(var(--tint),.4),0 7px 17px rgba(var(--tint),.15)
+}
+#app #p-set .srow{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:11px 24px;
+ align-items:center;justify-items:stretch;padding:17px 0;border-top:1px solid var(--divider)
+}
+#app #p-set .srow .st{width:100%;line-height:1.7}
+#app #p-set .st b{display:block;font-size:14px;line-height:1.65;margin:0}
+#app #p-set .st p{margin:4px 0 0;line-height:1.85;font-size:12.5px}
+#app #p-set .srow :is(input:not([type=checkbox]),select),#p-set .ef input{width:100%;max-width:100%;min-width:0}
+#p-set .srow> :is(button,a,.scode,.segm){justify-self:start}
+#p-set :is(.scode,.dnote,.nhint,.nkern,.nrow,.vwr,code,.nbadge,small){max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#p-set .scode{display:block;line-height:1.7;unicode-bidi:isolate}
+#p-set .srow>.st:only-child,#p-set .srow.actions-only>*{grid-column:1/-1}
+#app #p-set :is(.s-actions,.nact,.row2,.vwr){display:flex;flex-wrap:wrap;align-items:center;gap:11px;min-width:0;max-width:100%}
+#p-set .s-actions{justify-content:flex-start}
+#p-set .s-actions #bkpass{flex:1 1 178px}
+#p-set .s-actions .dnote{margin:0}
+#p-set .s-actions .dnote:empty{display:none}
+#p-set .s-actions .interval{display:inline-flex;align-items:center;gap:8px;max-width:100%;flex-wrap:wrap;line-height:1.6}
+#app #p-set .s-actions #abh{width:76px;flex:0 0 76px}
+#app #p-set .sset label{
+ display:flex;gap:9px;align-items:center;min-width:0;max-width:100%;
+ margin:0;line-height:1.65;white-space:normal;overflow-wrap:anywhere;cursor:pointer
+}
+#p-set .sset input[type=checkbox]::after{
+ content:"";position:absolute;inset-block-start:2px;inset-inline-start:2px;
+ width:18px;height:18px;border-radius:50%;background:linear-gradient(150deg,#fff,#b7cced);
+ box-shadow:inset 0 1px 2px #fff,0 2px 4px #030b1e82;transition:inset-inline-start .17s ease
+}
+#p-set .sset input[type=checkbox]:checked::after{inset-inline-start:20px;background:linear-gradient(140deg,#fff,#ecfffc)}
+#p-set input[type=file]::file-selector-button{
+ padding:7px 10px;margin-inline-end:8px;border-radius:8px;border:1px solid var(--edge);max-width:100%;
+ background:var(--shine),linear-gradient(var(--key),var(--key2));color:var(--tx);font:inherit;cursor:pointer;box-shadow:var(--bead),0 2px var(--bevel)
+}
+#app #p-set .srow .segm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,310px);gap:5px;padding:5px}
+#app #p-set .segm button{width:100%;margin:0;min-width:0}
+#app #p-set :is(.alevs,.alf,.efg,.rcodes,.nprof){display:grid;grid-template-columns:minmax(0,1fr);width:100%;align-items:center;gap:12px}
+#app #p-set .alevs{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px}
+#app #p-set .alevs label{height:100%;padding:10px 11px;border:1px solid var(--divider);border-radius:12px;background:var(--chip);font-size:12.5px}
+#app #p-set .efg{grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr))}
+#app #p-set .rcodes{grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr))}
+#app #p-set .alf{margin:0;gap:11px}
+#p-set .alf :is(label,button){justify-self:start}
+#app #p-set .alf.compact{grid-template-columns:minmax(0,115px) minmax(0,auto);justify-content:start}
+#app #p-set .alf.compact button{width:100%}
+#p-set :is(.nhint,.nact,.tfabox,.ntable,.nprof){margin-block:6px 16px}
+#p-set .nkern{flex:1 1 175px;min-width:0}
+#p-set .nrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 11px}
+#p-set .nrow code,#p-set .nrow:first-child span:first-child{grid-column:1/-1}
+#p-set .pcard b{flex-wrap:wrap}
+#p-set #vwlist .vwr>span{flex:1 1 145px}
+#p-set .sset :is(.sbtn,button){max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+@container settings (min-width:410px){
+ #app #p-set .alf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app #p-set .alf.mail #emhost{grid-column:1/-1}
+ #app #p-set .alf.address{grid-template-columns:minmax(0,1fr) auto}
+ #app #p-set .alf :is(#emtest,#whtest){justify-self:end}
+ #app #p-set .nrow{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
+ #app #p-set .nrow code,#app #p-set .nrow:first-child span:first-child{grid-column:auto}
+}
+@container settings (min-width:580px){
+ #app #p-set .srow{grid-template-columns:minmax(0,1fr) minmax(0,46%)}
+ #app #p-set .srow> :is(button,a,.scode,.segm){justify-self:end}
+ #app #p-set .s-actions{justify-content:flex-end}
+ #app #p-set .srow.full{grid-template-columns:minmax(0,1fr);row-gap:14px}
+ #app #p-set .srow .st{align-self:center}
+ #app #p-set .nprof{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ #app #p-set .alf.viewers{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+ #app #p-set .alf.compact{justify-self:end;justify-content:end}
+ #app #p-set .alf.webhook{grid-template-columns:minmax(0,1fr) 122px auto auto}
+ #app #p-set .alf.mail{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #app #p-set .alf.mail #emhost{grid-column:span 3}
+ #app #p-set .alf.mail #emsec{grid-column:span 2}
+ #app #p-set .alf.mail :is(#emuser,#empass,#emfrom,#emto,label,button){grid-column:span 3}
+}
+@container settings (max-width:300px){
+ #app #p-set .s-actions>:is(button,a),#app #p-set .nact button{width:100%}
+ #app #p-set .alf.compact{grid-template-columns:minmax(0,1fr)}
+ #app #p-set .srow .segm{width:100%}
+ #app #p-set .srow .segm button{font-size:12px}
+}
+#app #p-set .alevs label:has(:checked){background:#16c8ac14;border-color:#26cabe57}
+#p-set .alevs label span{min-width:0;overflow-wrap:anywhere}
+#p-set #clock{direction:inherit}
+#app #p-set .sset p{overflow-wrap:anywhere}
+#p-set .srow .interval input{font-variant-numeric:tabular-nums}
+#p-set #bkfile{flex-basis:100%;text-overflow:ellipsis}
+#p-set .s-actions label:not(.interval){padding:6px 0}
+#p-set .srow .s-actions :is(button,a){flex-shrink:0}
+#p-set .srow .s-actions .interval{flex:0 1 auto}
+#p-set .nbadge:empty{display:none}
+#p-set .srow .st :is(b,p):empty{display:none}
+#p-set .srow .st b[dir=ltr]{text-align:left}
+#p-set :is(.srow,.nact,.s-actions,.alf,.alevs,.nprof,.ntable,.vwr,.sset h2){min-width:0;max-width:100%}
+@media(max-width:410px){
+ #app #top{gap:10px!important}
+ #app #top .live{padding-inline:8px}
+ #app #top .lang{padding-inline:9px}
+ #app #p-set .sset{padding-inline:12px}
+}
+/* Optical surfaces. The artwork is shared by the login screen and dashboard. */
+:root{
+ --scene:radial-gradient(ellipse 62% 61% at 95% 9%,#087e8b 0%,transparent 77%),
+ radial-gradient(ellipse 60% 75% at 0% 50%,#354ac3 0%,transparent 73%),
+ radial-gradient(ellipse 56% 80% at 78% 101%,#633398 0%,transparent 70%),
+ linear-gradient(145deg,#061b38,#071228 68%,#061526);
+ --pane:linear-gradient(134deg,#f0fcff24 0%,#e0fdff05 23%,transparent 46%,#adceff10 100%),linear-gradient(153deg,#142c5070,#04112595);
+ --inside:linear-gradient(127deg,#d4ecff16,transparent 64%),#06152f55;
+ --rim:#ccedff5e;--divider:#d4f1ff2e;--tx2:#d2e2f9;--tx:#f8fbff;
+ --glass-side:#5379a5aa;--glass-base:#050e29ad;--lit:#ffffff8a;
+ --depth-shadow:inset 0 1px 0 var(--lit),inset 1px 0 0 #ffffff28,inset 0 -2px 2px #aecfff25,0 2px 0 var(--glass-side),0 5px 0 var(--glass-base),0 16px 27px -10px #010b265c;
+ --cap:linear-gradient(165deg,#ffffff42,transparent 47%),linear-gradient(#82baff40,#adcbff0d 49%,#19387219 51%,#84c3ff28),#172e558c;
+ --cap-edge:#9bd5ff70;--cap-foot:#0c1b3f;--cap-shadow:#050a2670;
+ --lens:inset 0 1px 0 #fff9,inset 1px 0 1px #ffffff45,inset 0 -2px 3px #8ecfff36;
+ --cap-accent:linear-gradient(155deg,#fff5bb,#ffd269 45%,#ffad39 91%);
+ --float:#0c203ddb;--inset:#06142e8c;--edge:#b5deff61;--veil:#0c1c3999;
+ --stage:#0617308c;--aurora:.78;
+}
+:root[data-theme=light]{
+ --scene:radial-gradient(ellipse 72% 60% at 90% 0,#52d1d9,transparent 80%),radial-gradient(ellipse 61% 71% at 1% 55%,#829fff,transparent 69%),radial-gradient(ellipse at 84% 100%,#c1abfa,transparent 65%),#e2f4ff;
+ --pane:linear-gradient(131deg,#ffffffb0,#ffffff32 42%,#ffffff7a),#edf6ff50;
+ --inside:linear-gradient(120deg,#ffffff88,#eefaff3b);--rim:#ffffffdf;--divider:#284e822f;
+ --glass-side:#ffffff70;--glass-base:#6489af66;--lit:#fff;--tx:#0c2548;--tx2:#324b6c;
+ --cap:linear-gradient(155deg,#ffffffeb,#f3faff80 60%,#d1e4ff95);
+ --cap-edge:#fff;--cap-foot:#81a3c4;--cap-shadow:#18396244;--inset:#f3faff9e;
+ --float:#f3faffde;--veil:#f6fbff85;--stage:#061836bd;--aurora:.55;--edge:#46678d69;
+}
+@layer depth{
+ html{background:var(--base)!important}
+ body{background:var(--scene) fixed!important;isolation:isolate;height:auto;min-height:100vh}
+ #bg,#grid{display:block!important;pointer-events:none}
+ #bg{animation:none!important;opacity:var(--aurora);background:
+  radial-gradient(ellipse 75% 43% at 73% 30%,transparent 59%,#68faff21 63%,#9be9f74d 68%,#56aff71a 72%,transparent 81%),
+  radial-gradient(ellipse 55% 64% at 26% 102%,transparent 57%,#bb9eff3a 63%,#9b98ff82 66%,transparent 76%),
+  radial-gradient(ellipse 35% 81% at 16% 2%,#57adff55,transparent 78%)!important}
+ #grid{opacity:.52!important;background-size:60px 60px!important}
+ #app .nl{background:transparent!important}
+ #side,#top,#foot,#app :is(.dc,.dpanel,.nl-card,.card,.sec),.dmb,#fly,#splash{
+  -webkit-backdrop-filter:blur(21px) saturate(145%)!important;backdrop-filter:blur(21px) saturate(145%)!important;
+  background:var(--pane)!important;border:1px solid var(--rim)!important;
+  border-radius:22px!important;box-shadow:var(--depth-shadow)!important
+ }
+ #splash{background:var(--veil)!important;border:0!important;border-radius:0!important}
+ #fly,.dmb{background:var(--pane),var(--float)!important}
+ #app #side{top:12px!important;width:92px!important;height:calc(100vh - 24px)!important;height:calc(100dvh - 24px)!important;
+  margin:12px 0!important;margin-inline-start:12px!important;padding:14px 9px!important;gap:14px!important;scrollbar-width:none}
+ #side::-webkit-scrollbar{display:none}
+ #app #main{padding:12px 20px 26px!important;gap:22px!important}
+ #app #top{margin:0!important;top:10px!important;background:var(--pane),var(--veil)!important;padding:14px 18px 16px!important}
+ #app #foot{padding:13px!important;color:var(--tx2)!important}
+ #app #side .brand{padding:1px 0 4px!important;flex:none}
+ #side .nav{flex:none!important;min-width:0!important;width:100%!important;
+  height:auto!important;padding:11px 1px!important;gap:7px!important;line-height:1.5!important;
+  font-size:11.5px!important;border-radius:16px!important;overflow-wrap:anywhere}
+ #app #side .nav i svg{width:23px;height:23px;stroke-width:1.8;filter:drop-shadow(0 2px 1px #041b333d)}
+ #app #side .nav[data-p="dash"]{--navtone:#42dfdf}
+ #app #side .nav[data-p="srv"]{--navtone:#5ee5b2}
+ #app #side .nav[data-p="tun"]{--navtone:#8ec2ff}
+ #app #side .nav[data-p="logs"]{--navtone:#e5b8ff}
+ #app #side .nav[data-p="set"]{--navtone:#ffdb8a}
+ #app #side .nav:not(.on) i{color:var(--navtone,var(--danger))!important}
+ [data-theme=light] #app #side .nav:not(.on) i{color:inherit!important}
+ #app :where(button,.sbtn,.nl-chip,a.dlink,a.lnk,.tab):where(:not(.nl-eye,.dmx)),#dm :where(button,a.lnk):where(:not(.dmx)){
+  --surface:var(--cap);--wall:var(--cap-foot);--letter:var(--tx);--trim:var(--cap-edge);--travel:4px;
+  background:var(--surface)!important;color:var(--letter)!important;-webkit-text-fill-color:currentColor!important;
+  border:1px solid var(--trim)!important;
+  box-shadow:var(--lens),0 var(--travel) 0 var(--wall),0 calc(var(--travel) + 1px) 0 #ffffff30,0 10px 14px -5px var(--cap-shadow)!important;
+  transition:box-shadow .14s ease,transform .14s ease,filter .14s ease!important;
+  text-shadow:0 1px 1px #0416331a;touch-action:manipulation
+ }
+ #app #side button.nav,#app #go{--travel:6px}
+ #app #side button.nav.on,#app button:is(.ok,.primary,.nl-go),#dm button.ok,#app #p-set .segm button.on,#app .nl-seg button.on,#app .lgseg button.on,#app .tab.on,#app #fly button.on{
+  --surface:var(--cap-accent);--wall:#aa590f;--letter:#37210b;--trim:#ffe7ae
+ }
+ #app button:is(.danger,.bad,.bd),#dm button.danger,#app #side #lo{
+  --surface:linear-gradient(150deg,#fff2,transparent),var(--redface);--wall:#813451;--trim:#ff96ab91;--letter:var(--danger)
+ }
+ #app :is(.segm,.nl-seg,.lgseg,#fly) button,#app .tab{--travel:2px}
+ #app #fly{gap:8px!important;padding:10px 10px 14px!important}
+ #app #fly button{border-radius:12px!important}
+ #app :is(.segm,.lgseg,.nl-seg){padding:5px 5px 8px!important;gap:6px!important}
+ #app .tabs{padding:5px 3px 10px!important;gap:9px!important;border:0!important}
+ #app .tab{border-radius:11px!important}
+ #app .lgseg{max-width:100%;flex-wrap:wrap!important}
+ #app .lgseg button{height:auto;min-height:32px;white-space:normal}
+ #app #p-dash button.dlink{min-height:34px;font-size:13px;font-weight:600;padding:6px 14px;height:auto;line-height:1.55}
+ #app :is(.tcard,.scard,.pcard,.tfabox,.dcell,.keybox,.nrow:first-child,.alevs label,.srow .scode),#dm :is(.dcell,.keybox,.ef){
+  background:var(--inside)!important;border-color:var(--divider)!important;
+  box-shadow:inset 0 1px 0 #ffffff29,0 3px 0 #04113127!important
+ }
+ #app .pcard.sel,#app #p-set .alevs label:has(:checked){border-color:var(--teal)!important;background:linear-gradient(120deg,#28ecd028,transparent),var(--inside)!important}
+ #app :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea),#dm :is(input:not([type=checkbox],[type=radio]),select,textarea){
+  background:linear-gradient(145deg,#aacdef12,transparent),var(--inset)!important;
+  border-color:var(--edge)!important;box-shadow:inset 0 3px 7px #01091d28,0 1px 0 #fff4!important
+ }
+ #app :is(.lg,pre,.dcv),#dm :is(pre,.dcv,.lg){background:#040f24a6!important;color:#d8ebff!important}
+ #app #map{background:var(--stage)!important}
+ #app #p-dash .dc{
+  background:radial-gradient(ellipse 81% 108% at var(--x) 38%,rgba(var(--accent),.28),transparent 81%),var(--pane)!important;
+  border-top-color:rgba(var(--accent),.75)!important;
+ }
+ #app #p-dash .dc:hover{box-shadow:var(--depth-shadow),0 16px 38px -14px rgba(var(--accent),.5)!important}
+ @media(hover:hover) and (pointer:fine){
+  html:not(.lowmo) #app :is(button:enabled,.nl-chip,.sbtn,a.lnk,a.dlink,.tab):not(.nl-eye,.dmx):hover,
+  html:not(.lowmo) #dm button:enabled:not(.dmx):hover{
+   transform:translateY(-2px)!important;filter:brightness(1.12)!important;
+   box-shadow:var(--lens),0 calc(var(--travel) + 2px) 0 var(--wall),0 13px 18px -6px var(--cap-shadow)!important
+  }
+ }
+ html:not(.lowmo) #app :is(button:enabled,.nl-chip,.sbtn,a.lnk,a.dlink,.tab):not(.nl-eye,.dmx):active,
+ html:not(.lowmo) #dm button:enabled:not(.dmx):active{
+  transform:translateY(var(--travel))!important;filter:brightness(.96)!important;
+  box-shadow:inset 0 3px 6px #01132842,0 1px 0 var(--wall)!important
+ }
+ #app button:disabled{box-shadow:var(--well)!important;opacity:.52!important}
+ @media(max-width:820px){
+  #app #side{margin:7px 0!important;margin-inline-start:6px!important;top:7px!important;height:calc(100dvh - 14px)!important;width:65px!important;padding:10px 5px!important;gap:12px!important;border-radius:17px!important}
+  #app #side .nav{font-size:10px!important;padding:9px 0!important;gap:5px!important;border-radius:12px!important}
+  #app #main{padding:7px 10px 20px!important;gap:16px!important}
+  #app #top{top:6px!important;padding:12px 11px 15px!important;gap:9px!important;flex-wrap:wrap!important}
+  #app #top .lang{padding-inline:9px!important}
+  #app #top,#app :is(.dpanel,.dc){border-radius:17px!important}
+  #app #side .brand svg{width:33px;height:33px}
+ }
+ .lowmo *{transition:none!important}
+ @media(prefers-reduced-motion:reduce){
+  #app :is(button,.tab,.nl-chip,a),#dm button{transition:none!important}
+  html:not(.lowmo) #app :is(button:enabled,.nl-chip,.sbtn,a.lnk,a.dlink,.tab):not(.nl-eye,.dmx):is(:hover,:active),
+  html:not(.lowmo) #dm button:enabled:not(.dmx):is(:hover,:active){transform:none!important}
+ }
+ @media(prefers-reduced-transparency:reduce){
+  #app #side,#app #top,#app #p-dash .dc,#app :is(.sec,.dpanel,.nl-card,.card),#app #fly,.dmb,#app #foot,#splash{background:var(--deep)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ }
+}
+#main>#msg:empty{display:none}
+#app .dgrid,#app #p-dash,#app .dtwo{gap:21px}
+#app #p-dash .dc{
+ --art:clamp(76px,7.8vw,119px);position:relative;isolation:isolate;min-height:164px;
+ padding:20px;transition:box-shadow .24s,transform .24s;
+}
+#app #p-dash .dc::after{
+ content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(circle 145px at var(--px,92%) var(--py,-18%),#fff3,transparent),
+ linear-gradient(117deg,transparent 15%,#fff1 27%,transparent 29%,transparent 48%,#ffffff0a 49%,transparent 75%)
+}
+#app #p-dash .dc .gem{
+ pointer-events:none;position:absolute;inset-inline-end:13px;top:15px;width:var(--art);height:auto;
+ filter:drop-shadow(0 9px 6px #03123373) drop-shadow(0 0 14px rgba(var(--accent),.27));transition:transform .24s
+}
+#app #p-dash .dk{padding-inline-end:calc(var(--art) + 4px);color:var(--tx);font-size:14px;line-height:1.65}
+#app #p-dash .dv{padding-inline-end:var(--art);line-height:1.25;letter-spacing:-.03em;font-size:clamp(30px,2.75vw,45px);margin:6px 0 13px}
+[dir=rtl] #app #p-dash .dc:is(:first-child,:nth-child(4)) .dv{padding-inline:var(--art) 0}
+#app #p-dash .dv small{font-size:14px;letter-spacing:0}
+#app #p-dash .dc .ds{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#app #p-dash .dc .dm{margin:8px 0;margin-right:var(--art);font-size:12px}
+[dir=rtl] #app #p-dash .dc .dm{margin-left:var(--art);margin-right:0}
+#app #p-dash .dc .dm span:first-child{min-width:42px}
+#app #p-dash .dc .dm em{height:7px}
+#app #p-dash .dc .dseg{height:8px}
+#app #p-dash .dc:is(:nth-child(2),:nth-child(5)) .dseg{margin-top:24px}
+#app #p-dash .dc:is(:nth-child(3),:nth-child(4)) .ds{margin-top:24px}
+#app #p-dash .dc canvas{height:24px}
+#app #p-dash .dc:first-child canvas{width:calc(100% - var(--art))}
+#app .dph{padding:17px 19px;background:linear-gradient(115deg,var(--chip),transparent)}
+#app #map #dsk stop:first-child{stop-color:#143766;stop-opacity:.38}
+#app #map #dsk stop:last-child{stop-color:#28ade1;stop-opacity:.17}
+#app #map #dgd stop:first-child{stop-color:#235991;stop-opacity:.5}
+#app #map #dgd stop:last-child{stop-color:#061737;stop-opacity:.24}
+#app #map .dn2{fill:#dce9ff}
+#app #map .dn{font-size:13px}
+#app #map svg{background:linear-gradient(#94d3ff0b 1px,transparent 1px),linear-gradient(90deg,#94d3ff0b 1px,transparent 1px);background-size:33px 33px}
+#app .sset,.tsec,.page{gap:21px}
+#app #p-set .sset{scroll-margin-top:102px}
+#app .tr:hover,#app .srow:hover{background:linear-gradient(90deg,transparent,#9edfff0a,transparent)}
+#app .nl-card{padding-bottom:26px}
+#app .nl-foot{margin-top:25px}
+#app #side .nav:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.lowmo) #app #p-dash .dc:hover{transform:perspective(900px) translateY(-4px) rotateX(var(--rx,2deg)) rotateY(var(--ry,-2deg))}
+ html:not(.lowmo) #app #p-dash .dc:hover .gem{transform:translateY(-4px) scale(1.05)}
+}
+@media(max-width:1100px){
+ #app #p-dash .dc{padding:15px;--art:73px}
+ #app #p-dash .dc .gem{top:18px;inset-inline-end:9px}
+ #app #p-dash .dc .dm{gap:4px}
+}
+@media(max-width:710px){
+ #app #p-dash,#app .dgrid,#app .dtwo{gap:15px}
+ #app #p-dash .dc{padding:12px;--art:59px;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+ #app #p-dash .dc .gem{position:static;align-self:center;width:var(--art);margin-bottom:6px}
+ #app #p-dash .dc .dk{padding:0;display:block;min-height:0;font-size:12px;text-align:center;line-height:1.55}
+ #app #p-dash .dc .dv,#app #p-dash .dc:is(:first-child,:nth-child(4)) .dv{padding:0;line-height:1.2;font-size:25px;letter-spacing:0;text-align:center;margin:6px 0 9px}
+ #app #p-dash .dv small{font-size:11px}
+ #app #p-dash .dc .ds{font-size:11px;text-align:center;line-height:1.6;margin-top:7px}
+ #app #p-dash .dc:is(:nth-child(2),:nth-child(5)) .dseg,#app #p-dash .dc:is(:nth-child(3),:nth-child(4)) .ds{margin-top:6px}
+ #app #p-dash .dc .dm{margin:4px 0;font-size:10px;gap:3px}
+ #app #p-dash .dc .dm span:first-child{min-width:35px}
+ #app #p-dash .dc .dm span:last-child{width:30px}
+ #app #p-dash .dc:first-child canvas{width:100%;height:18px}
+ #app #p-set .sset{scroll-margin-top:137px}
+}
+@media(max-width:370px){
+ #app #p-dash .dc{display:block;--art:57px}
+ #app #p-dash .dc .gem{position:absolute;top:12px}
+ #app #p-dash .dc .dk,#app #p-dash .dc .dv,#app #p-dash .dc .ds{padding-inline-end:61px;text-align:start}
+ [dir=rtl] #app #p-dash .dc:is(:first-child,:nth-child(4)) .dv{padding-inline:61px 0;text-align:right}
+ #app #p-dash .dc .dm{margin-right:61px}
+ [dir=rtl] #app #p-dash .dc .dm{margin-left:61px;margin-right:0}
+}
+@media(min-width:371px) and (max-width:710px){
+ [dir=rtl] #app #p-dash .dc:is(:first-child,:nth-child(4)) .dv{padding:0;text-align:center}
+ [dir=rtl] #app #p-dash .dc .dm{margin-inline:0}
+}
+#app #p-dash .dc .dm span:first-child{white-space:nowrap}
+#app .dph .dleg{white-space:normal}
+#app #top .hdr{min-width:0}
+#app #p-dash .dc .dv{unicode-bidi:isolate}
+#app #p-dash .dc .dm{direction:ltr}
+@media(min-width:711px) and (max-width:1100px){
+ #app #p-dash .dc .dm{font-size:11px}
+ #app #p-dash .dc .ds{font-size:11.5px}
+}
+/* Frosted material. The moving content behind overlay controls is the page itself. */
+:root{
+ --mist:.36;--frost:8px;--wash:5,20,48;--bar:6,22,48;
+ --scene:radial-gradient(ellipse at 84% 5%,#064b68,transparent 53%),radial-gradient(ellipse at 10% 90%,#243675,transparent 65%),#060f29;
+ --pane:linear-gradient(125deg,#e3faff0e,transparent 39%,#94c6ff07),rgba(var(--wash),var(--mist));
+ --rim:#d7eeff34;--divider:#caeaff22;--tx2:#ccdeee;--tx:#f5faff;
+ --inside:linear-gradient(135deg,#e2f7ff0a,transparent),rgba(var(--bar),calc(var(--mist) * .56));
+ --stage:rgba(4,17,38,calc(var(--mist) + .02));--veil:#0a1e3e19;
+ --inset:rgba(0,10,29,calc(var(--mist) * .97));--edge:#c3ebff3b;
+ --cap:linear-gradient(150deg,#eefaff10,transparent 57%),rgba(var(--bar),calc(var(--mist) * .67));
+ --cap-edge:#dcf7ff47;--cap-foot:#020d2340;--cap-shadow:#03122e38;
+ --cap-accent:linear-gradient(132deg,#49f4e331,#418fff26),rgba(8,71,107,calc(var(--mist) * .87));
+ --cap-text:#f0feff;--accent-line:#84ebffaa;--accent-wall:#05345058;
+ --lens:inset 0 1px 0 #ffffff2b,inset 0 -1px 1px #cdeaff0e;
+ --depth-shadow:inset 0 1px 0 #fff2,inset 1px 0 0 #ffffff08,0 2px 1px #03132c35,0 12px 26px -12px #000b245e;
+ --menu-tint:rgba(5,20,44,calc(var(--mist) + .015));--menu-pad:#0316304a;
+ --ring:#80eaff;--aqua:#82fff0;--redface:#7621403d;--danger:#ffb6c3;
+}
+:root[data-theme=light]{
+ --wash:241,250,255;--bar:250,253,255;
+ --scene:radial-gradient(ellipse at 77% 17%,#a0e2ef,transparent 55%),radial-gradient(ellipse at 12% 85%,#adbef7,transparent 55%),#ddecfa;
+ --rim:#ffffffaa;--divider:#183c6629;--tx:#071f40;--tx2:#244461;--edge:#4268904d;
+ --pane:linear-gradient(135deg,#ffffff3d,transparent 44%),rgba(var(--wash),calc(var(--mist) + .075));
+ --cap:linear-gradient(150deg,#fff4,transparent 55%),rgba(255,255,255,calc(var(--mist) * .83));
+ --cap-edge:#ffffffbd;--cap-foot:#45679038;--cap-shadow:#24548527;
+ --cap-accent:linear-gradient(140deg,#56dbec4a,#7faff855),rgba(238,252,255,var(--mist));
+ --cap-text:#092e54;--accent-line:#287caa8f;--accent-wall:#27779333;
+ --menu-tint:rgba(238,248,255,calc(var(--mist) + .1));--menu-pad:#ffffff47;--veil:#ffffff21;
+ --inset:#ffffff65;--stage:#061932b8;--redface:#ffbec64a;--danger:#8e183a;
+ --depth-shadow:inset 0 1px #fff9,0 2px 2px #48698c20,0 16px 36px -18px #254f822e;
+ --ring:#026598;--aqua:#006b67;
+}
+@layer acrylic{
+ #bg{
+  opacity:1!important;background:
+   radial-gradient(ellipse 53% 56% at 33% 88%,transparent 51%,#7180f740 57%,#5168e233 63%,transparent 73%),
+   radial-gradient(ellipse 56% 66% at 75% 2%,transparent 53%,#058eaa2e 56%,#6beafa40 58%,transparent 66%),
+   radial-gradient(ellipse 58% 55% at 0 22%,#0ba5a367,transparent 70%),
+   radial-gradient(ellipse 55% 48% at 88% 106%,#7042c590,transparent 75%)!important;
+  overflow:hidden
+ }
+ #grid{opacity:.16!important}
+ [data-theme=light] #bg{opacity:.6!important}
+ #side,#top,#foot,#app :is(.dc,.dpanel,.nl-card,.card,.sec),.dmb,#fly,#splash{
+  -webkit-backdrop-filter:blur(var(--frost)) saturate(145%)!important;
+  backdrop-filter:blur(var(--frost)) saturate(145%)!important;
+  border-color:var(--rim)!important;box-shadow:var(--depth-shadow)!important
+ }
+ #app #side,#app #top,#app #foot{background:var(--pane)!important}
+ #app #side{border-radius:29px!important}
+ #app #top{border-radius:25px!important}
+ #app #fly,.dmb{background:linear-gradient(145deg,#e0faff0c,transparent),var(--menu-tint)!important}
+ .dmo{background:#01091e22!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ #app #p-dash .dc{
+  background:radial-gradient(ellipse 65% 98% at var(--x) 20%,rgba(var(--accent),.095),transparent 85%),var(--pane)!important;
+  border-radius:26px!important;border-color:var(--rim)!important
+ }
+ #app #p-dash .dc::before{display:none}
+ #app #p-dash .dc::after{background:radial-gradient(circle 140px at var(--px,50%) var(--py,-70%),#fff2,transparent)}
+ #app #p-dash .dc .gem{filter:drop-shadow(0 4px 7px #05132957) drop-shadow(0 0 11px rgba(var(--accent),.16))}
+ #app #p-dash .dc:hover{box-shadow:var(--depth-shadow),0 8px 26px -9px rgba(var(--accent),.36)!important}
+ #app :is(button,.sbtn,.nl-chip,a.dlink,a.lnk,.tab):not(.nl-eye,.dmx),#dm :is(button,a.lnk):not(.dmx){
+  --travel:2px;
+  -webkit-backdrop-filter:blur(4px) saturate(140%);backdrop-filter:blur(4px) saturate(140%);
+  border-radius:16px!important;
+  box-shadow:var(--lens),0 2px 0 var(--wall),0 5px 12px -5px var(--cap-shadow)!important
+ }
+ #app #side button.nav{--travel:2px;border-radius:20px!important}
+ #app #side button.nav.on,#app button:is(.ok,.primary,.nl-go),#dm button.ok,#app #p-set .segm button.on,
+ #app .nl-seg button.on,#app .lgseg button.on,#app .tab.on,#app #fly button.on{
+  box-shadow:var(--lens),0 2px 0 var(--accent-wall),inset 0 0 14px #64dfff18,0 5px 16px -8px #48caff65!important
+ }
+ #app #side button.nav.on i{color:var(--aqua)!important}
+ #app :is(.tabs,.lgseg,.segm,.nl-seg){background:var(--menu-pad)!important;border-color:var(--rim)!important;border-radius:18px!important}
+ #app :is(.segm,.lgseg,.nl-seg,#fly) button:not(.on){--surface:transparent;--trim:transparent;box-shadow:none!important}
+ #app :is(.lg,pre,.dcv),#dm :is(pre,.dcv,.lg){background:#030f248a!important}
+ #app .nl .nl-go{--travel:3px}
+ #app :is(.nl-chip,.lang,.ibtn,.dlink,#aeroOpen){border-radius:999px!important}
+ #app #aeroOpen{
+  display:inline-flex;gap:7px;align-items:center;justify-content:center;
+  min-height:36px;padding:6px 13px!important;white-space:nowrap;font-size:13px;font-weight:600
+ }
+ #app #aeroOpen svg{width:19px;height:19px;fill:var(--aqua)}
+ #app #top .hdr{flex-wrap:wrap}
+ #app #top>div:last-child{flex-wrap:wrap;gap:8px!important;min-width:0}
+ #app #host{max-width:20vw}
+ @media(max-width:940px){#app #host{display:none!important}}
+ @media(max-width:780px){
+  #app #top{flex-wrap:wrap!important}
+  #app #top>div:last-child{width:100%;justify-content:flex-start;gap:6px!important}
+  #app #top #aeroOpen{margin-inline-end:auto;min-width:34px;padding:6px 10px!important}
+  #app #top .lang{font-size:12px}
+  #app #top .live{font-size:11px;padding:5px 7px}
+  #app #p-set .sset{scroll-margin-top:132px}
+ }
+ @media(max-width:440px){#app #aeroOpen span{display:none}}
+ @media(max-width:359px){#app #top .live b{display:none}#app #top .live{padding:5px;border:0;background:none}}
+ @media(hover:hover){
+  #app :is(button,.sbtn,.nl-chip,.tab):not(:disabled,.nl-eye,.dmx):hover,#dm button:enabled:hover{
+   border-color:var(--accent-line)!important;box-shadow:var(--lens),0 3px 0 var(--wall),0 6px 14px -6px var(--cap-shadow)!important;
+   background:linear-gradient(#b8ecff19,#c3ebff0d),var(--surface)!important
+  }
+ }
+ #app :is(button:enabled,.sbtn,.nl-chip,.tab):not(.nl-eye,.dmx):active,#dm button:enabled:active{box-shadow:inset 0 2px 6px #0002!important}
+ #app #aero{
+  position:fixed;inset:0;margin:auto;padding:0;width:min(690px,calc(100vw - 28px));max-width:none;
+  max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;overscroll-behavior:contain;
+  background:linear-gradient(143deg,#e1faff0e,transparent 50%,#b5cbff0c),var(--menu-tint)!important;
+  -webkit-backdrop-filter:blur(var(--frost)) saturate(158%);backdrop-filter:blur(var(--frost)) saturate(158%);
+  color:var(--tx);border:1px solid var(--rim);border-radius:32px;
+  box-shadow:inset 0 1px 0 #ffffff40,0 24px 76px #020d2c52;scrollbar-width:thin
+ }
+ #aero::backdrop{background:#02112a16}
+ body:has(#aero[open]){overflow:hidden}
+ #app #aero .a-body{padding:22px 25px 24px}
+ #aero .a-bar,#aero .a-controls,#aero .a-slider label{display:flex;align-items:center;gap:12px}
+ #aero .a-bar{justify-content:space-between}
+ #aero .a-bar h2{margin:0;font-size:18px;letter-spacing:0;line-height:1.55}
+ #app #aero :is(.a-close,.a-reset){padding:5px 12px!important;min-height:34px;font-size:13px;border-radius:22px!important}
+ #app #aero .a-close{width:35px;padding:0!important;font-size:23px;font-weight:300;line-height:1}
+ #aero .a-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:11px;margin:21px 0 26px}
+ #app #aero .a-tile{
+  min-width:0;min-height:106px;height:auto!important;white-space:normal;overflow-wrap:anywhere;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+  padding:13px 4px!important;background:var(--menu-pad)!important;border:1px solid var(--rim)!important;
+  border-radius:25px!important;font-size:13px;line-height:1.45;box-shadow:inset 0 1px #ffffff19,0 5px 14px #03132c13!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+ }
+ #app #aero .a-tile:is([aria-current=page],:hover,:focus-visible){background:var(--cap-accent)!important;border-color:var(--accent-line)!important}
+ #aero .a-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,var(--t1),var(--t2));box-shadow:inset 0 1px #fffb,0 3px 0 #04193955,0 6px 12px #04193942}
+ #aero .a-icon svg{width:26px;height:26px;fill:none;stroke:white;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+ #aero [data-page=dash]{--t1:#21c7ff;--t2:#2258c5}
+ #aero [data-page=srv]{--t1:#21d8b0;--t2:#00777d}
+ #aero [data-page=tun]{--t1:#b087ff;--t2:#5147ce}
+ #aero [data-page=logs]{--t1:#ffbe56;--t2:#d6641a}
+ #aero [data-page=set]{--t1:#97b9dc;--t2:#35567e}
+ #aero .a-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ #aero .a-slider{padding:12px 16px 8px;background:var(--menu-pad);border:1px solid var(--rim);border-radius:20px;min-width:0}
+ #aero .a-slider label{justify-content:space-between;color:var(--tx)!important;font-size:13px;font-weight:600;margin:0}
+ #aero output{direction:ltr;unicode-bidi:isolate;font-size:12px;font-variant-numeric:tabular-nums}
+ #app #aero input[type=range]{
+  display:block;appearance:auto!important;-webkit-appearance:auto!important;
+  width:100%!important;max-width:100%;min-width:0;height:32px!important;direction:ltr;
+  padding:0!important;margin:5px 0 0;background:transparent!important;box-shadow:none!important;
+  border:0!important;accent-color:var(--teal);cursor:pointer
+ }
+ #aero .a-foot{padding:14px 25px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--menu-pad);border-top:1px solid var(--rim)}
+ #aero .a-foot strong{font-weight:600;letter-spacing:.3px;font-size:14px}
+ #aero .a-note{margin:12px 0 0;line-height:1.8;font-size:13px}
+ #aero [hidden]{display:none!important}
+ @media(max-width:590px){
+  #app #aero .a-body{padding:15px}
+  #app #aero .a-foot{padding:12px 15px}
+  #app #aero .a-controls{grid-template-columns:minmax(0,1fr);gap:10px}
+  #app #aero .a-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}
+  #app #aero .a-tile{font-size:12px;border-radius:20px!important;gap:6px;min-height:88px;padding:9px 3px!important}
+  #app #aero .a-icon{width:35px;height:35px;border-radius:11px}
+  #app #aero .a-icon svg{width:22px;height:22px}
+  #app #aero .a-slider{padding:9px 13px 5px}
+ }
+ @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  #app #aero,#app #fly,.dmb,#app #top{background:var(--float)!important}
+ }
+ @media(prefers-reduced-transparency:reduce){
+  #app #aero,#app #fly,.dmb,#app #side,#app #top,#app #foot,#app #p-dash .dc,#app :is(.dpanel,.card,.sec,.nl-card){background:var(--deep)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ }
+}
+#app #p-dash .dk,#app #p-dash .dv,#app #p-dash .ds{position:relative}
+#app #p-dash .dv{text-shadow:0 2px 10px #06112729}
+#app #p-dash .dc .gem{transition:transform .25s}
+#app #side .nav span,#app .nl-foot,#app .dph p,#app .st p{line-height:1.65}
+#app #ttl::before{background:linear-gradient(#82fbf3,#519aff);box-shadow:0 0 12px #29cefb61}
+#app .dph{background:linear-gradient(120deg,#fff1,transparent)}
+#app .dph h3,#app .sset h2{letter-spacing:0}
+/* Define control tokens outside cascade layers so all button variants share the tint. */
+#app #side button.nav,#app #go{--travel:2px}
+#app #side button.nav.on,#app button:is(.ok,.primary,.nl-go),#dm button.ok,#app #p-set .segm button.on,
+#app .nl-seg button.on,#app .lgseg button.on,#app .tab.on,#app #fly button.on{
+ --surface:var(--cap-accent);--wall:var(--accent-wall);--letter:var(--cap-text);--trim:var(--accent-line)
+}
+#app button:is(.danger,.bad,.bd),#dm button.danger,#app #side #lo{--surface:var(--redface);--wall:#5910322b;--trim:#ff98a857}
+#app #aero .a-icon{flex-shrink:0}
+#app #aero .a-list:has(>.a-tile:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#app #aero .a-tile span:last-child{min-width:0;max-width:100%}
+#app #aero .a-slider label{flex-wrap:wrap;gap:3px 10px}
+#app #aero .a-slider output{margin-inline-start:auto}
+/* Self-contained social badges. The link stays still while its artwork moves. */
+#app .profiles{display:inline-flex;position:relative;max-width:100%;align-items:center;justify-content:center;gap:5px;vertical-align:middle;flex:none;isolation:isolate}
+#app .profiles.labelled{flex-wrap:wrap;gap:9px;min-width:0;flex:0 1 auto}
+#app .profiles .profile{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:42px;min-height:42px;
+ box-sizing:border-box;max-width:100%;padding:3px;text-decoration:none;border:1px solid var(--rim);
+ border-radius:15px;background:linear-gradient(140deg,#ffffff24,#ffffff03),var(--menu-pad);
+ color:var(--tx);box-shadow:inset 0 1px #fff3,0 2px 4px #03132834;
+ transition:transform .18s,border-color .18s,box-shadow .18s;touch-action:manipulation
+}
+#app .profiles.labelled .profile{padding:4px 12px 4px 5px;border-radius:24px;font:600 12.5px/1.5 "Segoe UI",system-ui,sans-serif}
+#app .profile bdi{min-width:0;overflow-wrap:anywhere}
+#app .profile.plane{--glow:#3fbeff;--haze:#1aa6f94d}
+#app .profile.lens{--glow:#ff79af;--haze:#ff468849}
+#app .social-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;box-shadow:inset 0 1px 1px #fffa,0 2px 7px var(--haze);overflow:hidden;position:relative}
+#app .plane .social-icon{border-radius:50%;background:linear-gradient(165deg,#52d0ff,#139be3 53%,#0877c6)}
+#app .lens .social-icon{border-radius:10px;background:radial-gradient(circle at 26% 110%,#ffde72 8%,#ff903c 25%,#fc4058 44%,transparent 62%),linear-gradient(137deg,#5746d7,#b72bbf 49%,#ee285d)}
+#app .profile .social-icon svg{display:block;width:29px;height:29px;stroke:none;fill:white;transform-origin:center}
+#app .plane .social-icon svg{margin-inline-end:2px}
+#app .lens .social-icon svg{stroke:white;stroke-width:2.3;fill:none}
+#app .lens .social-icon .glint{fill:white;stroke:none;transform-box:fill-box;transform-origin:center}
+#app .profiles .profile:is(:hover,:focus-visible){border-color:var(--glow);transform:translateY(-2px);box-shadow:inset 0 1px #fff4,0 4px 15px var(--haze)}
+#app .profiles .profile:active{transform:translateY(1px) scale(.96)}
+#app #top .hdr .profiles svg{display:block}
+#app #top .hdr .profiles{margin-inline:3px}
+#app #top .hdr{gap:9px}
+#app #foot{gap:14px;row-gap:10px}
+#app #p-set .profiles.labelled{justify-self:end;justify-content:flex-end}
+#app .nl-foot .channel-name{border:0;color:var(--tx2);text-decoration:none}
+#app .nl-foot .channel-name:hover{color:var(--tx);text-decoration:underline}
+#app .profiles:has(.channel-web){z-index:65}
+#app .profiles .channel-web{
+ position:absolute;z-index:2;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+ color:#fff;background:#092345;border:1px solid #65ceff99;box-shadow:0 6px 18px #02102366;
+ border-radius:13px;line-height:1.55;font-size:12px;text-decoration:none;padding:8px 10px;width:154px;text-align:center
+}
+#app .profiles .channel-web.below{top:calc(100% + 6px);bottom:auto}
+#app .nl-chips .profiles .channel-web{bottom:auto;top:calc(100% + 6px)}
+#app #aero .profiles .channel-web{bottom:calc(100% + 6px);top:auto}
+#app .a-foot .profiles{margin-inline-end:auto}
+#app #aero .a-foot{gap:9px}
+@keyframes ntFlight{0%,58%,100%{transform:translate(0,0)}65%{transform:translate(-1.6px,1.5px) rotate(-6deg)}77%{transform:translate(2.5px,-2.5px) rotate(5deg)}90%{transform:translate(-.7px,.4px)}}
+@keyframes ntCapture{0%,67%,100%{transform:scale(1)}75%{transform:scale(.89) rotate(-6deg)}83%{transform:scale(1.07) rotate(4deg)}}
+@keyframes ntFlash{0%,73%,91%,100%{transform:scale(1);opacity:.9}80%{transform:scale(1.9);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.lowmo) #app .plane .social-icon svg{animation:ntFlight 4.2s ease-in-out infinite}
+ html:not(.lowmo) #app .lens .social-icon svg{animation:ntCapture 4.2s .52s ease-in-out infinite}
+ html:not(.lowmo) #app .lens .glint{animation:ntFlash 4.2s .52s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){#app .profiles .profile:is(:hover,:focus-visible,:active){transform:none}}
+.lowmo #app .profiles .profile:is(:hover,:focus-visible,:active){transform:none}
+@container settings (max-width:579px){#app #p-set .profiles.labelled{justify-self:start;justify-content:flex-start}}
+@media(max-width:1140px){#app #top #host{display:none!important}}
+@media(max-width:940px){#app #top{flex-wrap:wrap!important}}
+@media(max-width:780px){
+ #app #top .hdr{width:100%;justify-content:space-between}
+ #app #top .hdr .profiles{margin-inline:0}
+ #app #top .hdr #ttl{max-width:calc(100% - 100px);overflow-wrap:anywhere;line-height:1.45}
+ #app #top .hdr .profiles .channel-web{left:auto;right:0;transform:none}
+ [dir=rtl] #app #top .hdr .profiles .channel-web{left:0;right:auto}
+ #app #p-set .sset{scroll-margin-top:150px}
+}
+@media(max-width:440px){
+ #app .nl-brand span{display:none}
+ #app .nl-top{gap:5px}
+ #app .nl-chips{gap:5px}
+ #app #aero .a-foot strong{display:none}
+ #app #aero .a-foot{justify-content:center}
+ #app #aero .a-foot .profiles{margin:0}
+ #app #aero .profiles .channel-web{left:0;right:auto;transform:none}
+ [dir=rtl] #app #aero .profiles .channel-web{right:0;left:auto}
+ #app .profiles{gap:3px}
+ #app .profiles:not(.labelled) .profile{min-width:40px;min-height:40px}
+ #app .nl-chips .profiles .channel-web{right:0;left:auto;transform:none}
+ [dir=rtl] #app .nl-chips .profiles .channel-web{right:auto;left:0}
+}
+#app .nl-foot .profiles.plain .profile{all:unset;cursor:pointer;color:var(--tx2);text-decoration:underline;text-underline-offset:3px}
+#app .nl-foot .profiles.plain .profile:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+#app #top,#app .nl-top{direction:ltr;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
+#app #top>.profiles,#app .nl-top>.profiles{justify-self:start;gap:7px}
+html[dir=rtl] #app #top>div,html[dir=rtl] #app .nl-top>div{direction:rtl}
+#app #top .hdr{justify-content:flex-start}
+#app #top .hdr #ttl{max-width:100%;overflow-wrap:anywhere}
+#app :is(#top,.nl-top)>.profiles .channel-web{top:calc(100% + 8px);bottom:auto;left:0;transform:none}
+#app :is(#top,.nl-top)>.profiles .profile{padding:4px 4px 6px}
+#app .profile.lens{--edge:#99216d}
+#app .profile.plane{--edge:#075fa6}
+#app .profiles .social-icon{
+ box-shadow:inset 0 2px 2px #ffffffa6,inset 0 -3px 4px #18003130,0 1px var(--edge),0 3px var(--edge),0 6px 9px var(--haze);
+}
+#app .profiles .social-icon svg{filter:drop-shadow(0 1.4px 1px #18073855)}
+#app .profiles .social-icon::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 34%,#fff6,transparent 66%);transform:translateX(-115%)}
+@keyframes badgeTilt{0%,100%{transform:perspective(150px) rotateY(-9deg) rotateX(5deg)}50%{transform:perspective(150px) translateY(-2px) rotateY(13deg) rotateX(-7deg)}}
+@keyframes badgeLight{0%,64%{transform:translateX(-115%)}90%,100%{transform:translateX(115%)}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.lowmo) #app :is(#top,.nl-top)>.profiles .social-icon{animation:badgeTilt 3.6s ease-in-out infinite}
+ html:not(.lowmo) #app :is(#top,.nl-top)>.profiles .social-icon::after{animation:badgeLight 5s ease-in-out infinite}
+ html:not(.lowmo) #app :is(#top,.nl-top)>.profiles .lens .social-icon,
+ html:not(.lowmo) #app :is(#top,.nl-top)>.profiles .lens .social-icon::after{animation-delay:-1.4s}
+}
+@media(max-width:940px){
+ #app #top{grid-template-columns:auto minmax(0,1fr)}
+ #app #top>div:last-child{grid-column:1/-1;width:100%;flex-wrap:wrap}
+}
+@media(max-width:490px){#app .nl-brand span{display:none}}
+@media(max-width:340px){#app .nl-top .nl-brand{visibility:hidden;overflow:hidden}}
+/* Shared sky behind the login form and the authenticated workspace. */
+#bg::before,#bg::after{
+ width:75%;height:77%;left:-15%;top:-13%;border:0;box-shadow:none;transform:none;
+ background:radial-gradient(closest-side,#38ffe95c,#0abaff36 46%,transparent);
+}
+#bg::after{
+ left:42%;top:35%;background:radial-gradient(closest-side,#bd65ff63,#635aff42 47%,transparent);
+}
+#bg .silk{position:absolute;left:-23%;top:0;width:146%;height:100%;display:block;stroke:none;fill:none;overflow:visible}
+#bg .dusk{transform:scale(-1,1) translateY(17%);opacity:.8}
+#bg .dust{position:absolute;inset:-12%;opacity:.57;background:
+ radial-gradient(circle at 13% 24%,#adfaff 1px,#3dcfff44 2px,transparent 5px) 0 0/283px 241px,
+ radial-gradient(circle at 75% 67%,#fff 1px,transparent 1.5px) 0 0/179px 157px,
+ radial-gradient(circle at 52% 33%,#cfb9ff 1px,#856def44 2px,transparent 4px) 0 0/343px 313px}
+[data-theme=light] #bg .dust{display:none}
+@keyframes ntAurora{
+ 0%,100%{transform:translate3d(-7%,5%,0) rotate(-5deg)}
+ 35%{transform:translate3d(5%,-9%,0) rotate(4deg) scaleY(1.12)}
+ 71%{transform:translate3d(9%,7%,0) rotate(-2deg) scaleY(.85)}
+}
+@keyframes ntTwilight{
+ 0%,100%{transform:translate3d(7%,20%,0) scaleX(-1) rotate(-3deg)}
+ 46%{transform:translate3d(-8%,6%,0) scale(-1,1.16) rotate(6deg)}
+ 78%{transform:translate3d(-2%,14%,0) scale(-1,.92) rotate(2deg)}
+}
+@keyframes ntBloom{
+ from{transform:translate3d(0,0,0) scale(.9);opacity:.68}
+ to{transform:translate3d(46%,31%,0) scale(1.18);opacity:1}
+}
+@keyframes ntFloat{from{transform:translate3d(-3%,6%,0);opacity:.36}to{transform:translate3d(3%,-7%,0);opacity:.75}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.lowmo) #bg::before{animation:ntBloom 9s ease-in-out -3s infinite alternate}
+ html:not(.lowmo) #bg::after{animation:ntBloom 11s ease-in-out -6s infinite alternate-reverse;rotate:180deg;translate:12% 9%}
+ html:not(.lowmo) #bg .dawn{animation:ntAurora 16s ease-in-out -3s infinite}
+ html:not(.lowmo) #bg .dusk{animation:ntTwilight 20s ease-in-out -5s infinite}
+ html:not(.lowmo) #bg .dust{animation:ntFloat 14s ease-in-out -6s infinite alternate}
+}
+@media(max-width:640px){#bg .dust{display:none}#bg .silk{height:78%;top:9%}}
 </style>
 <body>
-<div id="bg"></div><div id="grid"></div>
+<div id="bg" aria-hidden="true">
+<svg class="silk dawn" viewBox="0 0 1500 900" preserveAspectRatio="none" focusable="false">
+ <defs><linearGradient id="sky-dawn"><stop stop-color="#3686ff" stop-opacity=".18"/><stop offset=".32" stop-color="#75ffeb"/><stop offset=".57" stop-color="#3686ff" stop-opacity=".28"/><stop offset=".79" stop-color="#20baff"/><stop offset="1" stop-color="#75ffeb" stop-opacity=".15"/></linearGradient>
+ <path id="sky-dawn-arc" d="M-150 250 C310 840 530 245 900 355 S1330 435 1650 35"/></defs>
+ <g fill="none" stroke="url(#sky-dawn)">
+  <use href="#sky-dawn-arc" stroke-width="240" opacity=".026"/>
+  <use href="#sky-dawn-arc" stroke-width="160" opacity=".04"/>
+  <use href="#sky-dawn-arc" stroke-width="100" opacity=".055"/>
+  <use href="#sky-dawn-arc" stroke-width="65" opacity=".07"/>
+  <use href="#sky-dawn-arc" stroke-width="36" opacity=".09"/>
+  <use href="#sky-dawn-arc" stroke-width="17" opacity=".11"/>
+  <use href="#sky-dawn-arc" stroke-width="6" opacity=".15"/>
+  <use href="#sky-dawn-arc" stroke-width="1.6" opacity=".61"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 828 530 254 900 358 S1330 424 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 816 530 263 900 361 S1330 413 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 792 530 281 900 367 S1330 391 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 756 530 308 900 376 S1330 358 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 708 530 344 900 388 S1330 314 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 648 530 389 900 403 S1330 259 1650 35"/>
+ </g>
+</svg>
+<svg class="silk dusk" viewBox="0 0 1500 900" preserveAspectRatio="none" focusable="false">
+ <defs><linearGradient id="sky-dusk"><stop stop-color="#555fff" stop-opacity=".18"/><stop offset=".32" stop-color="#c5aaff"/><stop offset=".57" stop-color="#555fff" stop-opacity=".28"/><stop offset=".79" stop-color="#8851ff"/><stop offset="1" stop-color="#c5aaff" stop-opacity=".15"/></linearGradient>
+ <path id="sky-dusk-arc" d="M-150 250 C310 840 530 245 900 355 S1330 435 1650 35"/></defs>
+ <g fill="none" stroke="url(#sky-dusk)">
+  <use href="#sky-dusk-arc" stroke-width="240" opacity=".026"/>
+  <use href="#sky-dusk-arc" stroke-width="160" opacity=".04"/>
+  <use href="#sky-dusk-arc" stroke-width="100" opacity=".055"/>
+  <use href="#sky-dusk-arc" stroke-width="65" opacity=".07"/>
+  <use href="#sky-dusk-arc" stroke-width="36" opacity=".09"/>
+  <use href="#sky-dusk-arc" stroke-width="17" opacity=".11"/>
+  <use href="#sky-dusk-arc" stroke-width="6" opacity=".15"/>
+  <use href="#sky-dusk-arc" stroke-width="1.6" opacity=".61"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 828 530 254 900 358 S1330 424 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 816 530 263 900 361 S1330 413 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 792 530 281 900 367 S1330 391 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 756 530 308 900 376 S1330 358 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 708 530 344 900 388 S1330 314 1650 35"/>
+  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 648 530 389 900 403 S1330 259 1650 35"/>
+ </g>
+</svg><div class="dust"></div></div><div id="grid"></div>
 <div id="app">Loading...</div>
 <script>
 window.onerror=(m,u,l)=>{document.getElementById("app").textContent="JS error: "+m+" line "+l;};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang = localStorage.getItem('nt_lang') || 'en';
-const FA = {'Reverse tunnel':'تونل معکوس','Spoof tunnel':'تونل اسپوف','Settings':'تنظیمات','Account':'حساب کاربری','Language':'زبان','Apply':'اعمال','Save changes':'ذخیره تغییرات','Saved':'ذخیره شد','Current password':'رمز فعلی','New password (empty = keep)':'رمز جدید (خالی = بدون تغییر)','Changing the password logs out every other browser session.':'با تغییر رمز، سایر مرورگرها از پنل خارج می‌شوند.','Reverse TCP tunnels on this server':'تونل‌های معکوس TCP این سرور','Create reverse tunnel':'ساخت تونل معکوس','Iran (server: listens, forwards ports)':'ایران (سرور: گوش می‌دهد و پورت‌ها را منتقل می‌کند)','Foreign (client: connects to Iran)':'خارج (کلاینت: به ایران وصل می‌شود)','Bridge port (both sides)':'پورت پل (هر دو سر)','Ports to forward':'پورت‌های انتقالی','Iran server real IP':'آی‌پی واقعی سرور ایران','Kind':'نوع','No tunnel yet. Open Create to add one.':'هنوز تونلی نیست. از بخش ساخت یکی بسازید.','Tunnel created. Token (copy it to the other server):':'تونل ساخته شد. توکن را به سرور مقابل منتقل کنید:','Total restarts':'مجموع ری‌استارت','Active':'فعال','Down':'قطع','Memory used':'حافظه مصرفی','Logout':'خروج','Dashboard':'داشبورد','Tunnels':'تونل‌ها','Create':'ساخت','Monitoring':'پایش','Spoof tester':'تست اسپوف','Access tokens':'توکن‌های دسترسی','Logs':'لاگ‌ها','Logout':'خروج','Login':'ورود','Save password':'ذخیره رمز','Password or access token':'رمز یا توکن دسترسی','Create admin password (min 8 chars)':'ساخت رمز مدیر (حداقل ۸ کاراکتر)','Username':'نام کاربری','Password':'رمز عبور','CPU':'پردازنده','Memory':'حافظه','Disk':'دیسک','Uptime':'مدت روشنی','CPU history':'تاریخچه پردازنده','Network download':'دریافت شبکه','Network upload':'ارسال شبکه','Tunnel status':'وضعیت تونل‌ها','Tunnel monitor':'پایش تونل‌ها','(auto refresh 3s)':'(نوسازی خودکار هر ۳ ثانیه)','Spoof tunnels on this server':'تونل‌های اسپوف این سرور','Create spoof tunnel':'ساخت تونل اسپوف','Create and connect':'ساخت و اتصال','Create token':'ساخت توکن','Person name':'نام شخص','Connect':'اتصال','Restart':'ری‌استارت','Stop':'توقف','Start':'شروع','Delete':'حذف','Revoke':'بستن','Enable':'فعال‌سازی','Pause':'توقف موقت','Resume':'ادامه','Slot':'اسلات','Side':'سمت','Type:port':'نوع:پورت','Other server':'سرور مقابل','Other server real IP':'آی‌پی واقعی سرور مقابل','Source IPs':'آی‌پی‌های جعلی','Ports':'پورت‌ها','State':'وضعیت','Start test':'شروع تست','Refresh result':'بروزرسانی نتیجه','Mode':'حالت','Packet type':'نوع بسته','Port':'پورت','Logs':'لاگ‌ها','This server is':'این سرور است','Tunnel port (both sides)':'پورت تونل (هر دو سر)','Listen UDP port (apps send here)':'پورت UDP ورودی (برنامه‌ها اینجا می‌فرستند)','Forward to HOST:PORT':'ارسال به HOST:PORT','Fake source IPs (from Spoof tester)':'آی‌پی‌های جعلی (از تست اسپوف)','Token (empty = generate)':'توکن (خالی = ساخت خودکار)','Listen seconds (5-300)':'مدت گوش دادن (۵ تا ۳۰۰ ثانیه)','Fake source IPs to test':'آی‌پی‌های جعلی برای تست','Packets per address (1-10)':'تعداد بسته برای هر آدرس (۱ تا ۱۰)','Receive (run first)':'دریافت (اول اجرا شود)','Send (run second)':'ارسال (دوم اجرا شود)','Iran (entry: apps send UDP here)':'ایران (ورودی: برنامه‌ها UDP را اینجا می‌فرستند)','Foreign (exit: forwards to a UDP service)':'خارج (خروجی: به سرویس UDP وصل می‌کند)','active':'فعال','inactive':'غیرفعال','failed':'خطا','revoked':'بسته‌شده','paused':'متوقف','No tokens yet.':'هنوز توکنی نیست.','No spoof tunnel yet. Open Create to add one.':'هنوز تونلی نیست. از بخش ساخت یکی بسازید.','Open Tunnels and click Logs on a tunnel.':'از بخش تونل‌ها روی لاگ یک تونل بزنید.','No test run yet.':'هنوز تستی اجرا نشده.','Give each person their own token. They log in with it in the Password field. Revoke a token to cut off that person immediately.':'برای هر نفر یک توکن جدا بسازید. با آن در فیلد رمز وارد می‌شود. با بستن توکن، دسترسی آن شخص فوراً قطع می‌شود.','Run Receive on the receiving server first, then Send on the sending server, with the same packet type and port. Copy the fake source IPs that arrived into "Create".':'اول Receive را روی سرور دریافت‌کننده و بعد Send را روی سرور ارسال‌کننده با همان نوع بسته و پورت اجرا کنید. آی‌پی‌های جعلی که رسیدند را در بخش ساخت کپی کنید.'};
-FA['Logs']='لاگ'; FA['Servers']='سرورها';
+const FA = {'Reverse tunnel':'تونل معکوس','Spoof tunnel':'تونل اسپوف','Settings':'تنظیمات','Account':'حساب کاربری','Language':'زبان','Apply':'اعمال','Save changes':'ذخیره تغییرات','Saved':'ذخیره شد','Current password':'رمز عبور فعلی','New password (empty = keep)':'رمز عبور جدید (خالی = بدون تغییر)','Changing the password logs out every other browser session.':'با تغییر رمز، سایر مرورگرها از پنل خارج می‌شوند.','Reverse TCP tunnels on this server':'تونل‌های معکوس TCP این سرور','Create reverse tunnel':'ساخت تونل معکوس','Iran (server: listens, forwards ports)':'ایران (سرور: گوش می‌دهد و پورت‌ها را منتقل می‌کند)','Foreign (client: connects to Iran)':'خارج (کلاینت: به ایران وصل می‌شود)','Bridge port (both sides)':'پورت پل (هر دو سر)','Ports to forward':'پورت‌های انتقالی','Iran server real IP':'آی‌پی واقعی سرور ایران','Kind':'نوع','No tunnel yet. Open Create to add one.':'هنوز تونلی نساخته‌اید.','Tunnel created. Token (copy it to the other server):':'تونل ساخته شد. توکن را به سرور مقابل منتقل کنید:','Total restarts':'مجموع راه‌اندازی مجدد','Active':'فعال','Down':'قطع','Memory used':'حافظه مصرفی','Logout':'خروج','Dashboard':'داشبورد','Tunnels':'تونل‌ها','Create':'ساخت','Monitoring':'پایش','Spoof tester':'تست اسپوف','Access tokens':'توکن‌های دسترسی','Logs':'لاگ‌ها','Logout':'خروج','Login':'ورود','Save password':'ذخیره رمز عبور','Password or access token':'رمز یا توکن دسترسی','Create admin password (min 10 chars)':'تعیین رمز عبور مدیر (حداقل ۱۰ نویسه)','Username':'نام کاربری','Password':'رمز عبور','CPU':'پردازنده','Memory':'حافظه','Disk':'دیسک','Uptime':'مدت فعالیت','CPU history':'تاریخچه پردازنده','Network download':'دریافت شبکه','Network upload':'ارسال شبکه','Tunnel status':'وضعیت تونل‌ها','Tunnel monitor':'پایش تونل‌ها','(auto refresh 3s)':'(نوسازی خودکار هر ۳ ثانیه)','Spoof tunnels on this server':'تونل‌های اسپوف این سرور','Create spoof tunnel':'ساخت تونل اسپوف','Create and connect':'ساخت و اتصال','Create token':'ساخت توکن','Person name':'نام شخص','Connect':'اتصال','Restart':'راه‌اندازی مجدد','Stop':'توقف','Start':'شروع','Delete':'حذف','Revoke':'بستن','Enable':'فعال‌سازی','Pause':'توقف موقت','Resume':'ادامه','Slot':'اسلات','Side':'سمت','Type:port':'نوع:پورت','Other server':'سرور مقابل','Other server real IP':'آی‌پی واقعی سرور مقابل','Source IPs':'آی‌پی‌های جعلی','Ports':'پورت‌ها','State':'وضعیت','Start test':'شروع تست','Refresh result':'به‌روزرسانی نتیجه','Mode':'حالت','Packet type':'نوع بسته','Port':'پورت','Logs':'لاگ‌ها','This server is':'این سرور است','Tunnel port (both sides)':'پورت تونل (هر دو سر)','Listen UDP port (apps send here)':'پورت UDP ورودی (برنامه‌ها اینجا می‌فرستند)','Forward to HOST:PORT':'ارسال به HOST:PORT','Fake source IPs (from Spoof tester)':'آی‌پی‌های جعلی (از تست اسپوف)','Token (empty = generate)':'توکن (خالی = ساخت خودکار)','Listen seconds (5-300)':'مدت گوش دادن (۵ تا ۳۰۰ ثانیه)','Fake source IPs to test':'آی‌پی‌های جعلی برای تست','Packets per address (1-10)':'تعداد بسته برای هر آدرس (۱ تا ۱۰)','Receive (run first)':'دریافت (اول اجرا شود)','Send (run second)':'ارسال (دوم اجرا شود)','Iran (entry: apps send UDP here)':'ایران (ورودی: برنامه‌ها UDP را اینجا می‌فرستند)','Foreign (exit: forwards to a UDP service)':'خارج (خروجی: به سرویس UDP وصل می‌کند)','active':'فعال','inactive':'غیرفعال','failed':'خطا','revoked':'بسته‌شده','paused':'متوقف','No tokens yet.':'هنوز توکنی نیست.','No spoof tunnel yet. Open Create to add one.':'هنوز تونلی نساخته‌اید.','Open Tunnels and click Logs on a tunnel.':'از بخش تونل‌ها روی لاگ یک تونل بزنید.','No test run yet.':'هنوز تستی اجرا نشده.','Give each person their own token. They log in with it in the Password field. Revoke a token to cut off that person immediately.':'برای هر نفر یک توکن جدا بسازید. با آن در فیلد رمز وارد می‌شود. با بستن توکن، دسترسی آن شخص فوراً قطع می‌شود.','Run Receive on the receiving server first, then Send on the sending server, with the same packet type and port. Copy the fake source IPs that arrived into "Create".':'اول Receive را روی سرور دریافت‌کننده و بعد Send را روی سرور ارسال‌کننده با همان نوع بسته و پورت اجرا کنید. آی‌پی‌های جعلی که رسیدند را در بخش ساخت کپی کنید.'};
+FA['Logs']='گزارش‌ها'; FA['Servers']='سرورها';
+Object.assign(FA,{'min 16 chars':'حداقل ۱۶ نویسه','This server is':'نقش این سرور','No spoof tunnel yet.':'هنوز تونل اسپوفی ثبت نشده است.','password must be at least 10 characters':'رمز عبور باید حداقل ۱۰ نویسه داشته باشد.','password needs lower and upper case letters':'از حروف کوچک و بزرگ انگلیسی استفاده کنید.','password needs a digit':'رمز عبور باید حداقل یک عدد داشته باشد.','password needs a symbol like ! @ # $':'رمز عبور باید حداقل یک نماد مثل ! یا @ داشته باشد.'});
+document.documentElement.classList.toggle('lowmo',localStorage.getItem('nt_motion')==='low');
 document.documentElement.lang = lang; document.documentElement.dir = lang==='fa' ? 'rtl' : 'ltr';
 function tr(root){
   if(lang!=='fa' || !root) return;
@@ -1230,7 +2261,7 @@ function langBtn(){ return `<button class="lang" onclick="toggleLang()">${lang==
 function applyTheme(){ document.documentElement.dataset.theme = localStorage.getItem('nt_theme') || 'dark'; }
 function toggleTheme(){ localStorage.setItem('nt_theme', document.documentElement.dataset.theme==='light' ? 'dark' : 'light'); applyTheme(); const b=$('#thbtn'); if(b) b.innerHTML = themeIcon(); }
 function themeIcon(){ return document.documentElement.dataset.theme==='light' ? IC.moon : IC.sun; }
-function themeBtn(){ return `<button class="ibtn" id="thbtn" title="Theme" onclick="toggleTheme()">${themeIcon()}</button>`; }
+function themeBtn(){ return `<button class="ibtn" id="thbtn" title="${L('Switch theme','تغییر پوسته')}" onclick="toggleTheme()">${themeIcon()}</button>`; }
 applyTheme();
 setInterval(() => tr(document.body), 700);
 let state = {logged: false, needSetup: false}, page = 'dash', hist = {cpu:[],rx:[],tx:[]}, timer = null, tTimer = null, cur = 'list', logSlot = 0;
@@ -1249,13 +2280,147 @@ const fmtUp = s => { s=Math.floor(s); const d=Math.floor(s/86400),h=Math.floor(s
 function lmode(m){ window._lm=m; if($('#fotp')&&m==='link') $('#fotp').classList.add('hide'); document.querySelectorAll('#lsw button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.onclick=()=>lmode(b.dataset.m);});
   if(!$('#pw')) return; $('#fun').classList.toggle('hide',m==='link'); $('#fpw').classList.toggle('hide',m==='link'); $('#lkbox').classList.toggle('hide',m!=='link');
   if(m==='link'){ const o=new URLSearchParams(location.search).get('otl'); if(o) $('#lk').value=o; } }
+// The dialog sits in the top layer so its backdrop is the current page.
+const glassDefaults={clarity:64,blur:8};
+let glassPrefs={...glassDefaults};
+function glassLimit(value,min,max,fallback){
+ return typeof value==='number' && Number.isFinite(value) ? Math.max(min,Math.min(max,Math.round(value))) : fallback;
+}
+function setGlass(prefs){
+ glassPrefs={clarity:glassLimit(prefs?.clarity,25,80,glassDefaults.clarity),blur:glassLimit(prefs?.blur,2,22,glassDefaults.blur)};
+ const style=document.documentElement.style;
+ style.setProperty('--mist',((100-glassPrefs.clarity)/100).toFixed(2));
+ style.setProperty('--frost',glassPrefs.blur+'px');
+}
+function glassButton(){
+ const label=L('Glass menu','منوی شیشه‌ای');
+ return `<button type="button" id="aeroOpen" aria-haspopup="dialog" aria-controls="aero" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5"/><rect x="2" y="13" width="9" height="9" rx="2.5"/><rect x="13" y="13" width="9" height="9" rx="2.5"/></svg><span>${L('Menu','منو')}</span></button>`;
+}
+// Shared public profiles. The HTTPS URLs also work for copy, middle-click and new tabs.
+const channelURL='https://t.me/DarkCore_lab';
+const instagramURL='https://www.instagram.com/1darkbyte.lab?hvrq=NThzYzM4NnI3OXRx';
+function socialLinks(labels=false,addresses=false){
+ const tg=L('Open Telegram','باز کردن تلگرام')+' · @DarkCore_lab';
+ const ig=L('Open Instagram','باز کردن اینستاگرام')+' · @1darkbyte.lab';
+ return `<span class="profiles${labels?' labelled':''}" dir="ltr" role="group" aria-label="${L('Social media','شبکه‌های اجتماعی')}">
+  <a class="profile plane" href="${channelURL}" target="_blank" rel="noopener noreferrer" title="${tg}" aria-label="${tg}">
+   <span class="social-icon"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4.1 14.8 26.4 6c1.1-.4 1.8.1 1.5 1.7L24 25.4c-.2 1.2-1 1.6-2 1l-6.7-5c-1.3-1-1.5-1.4-.2-2.6l7.4-7.1c.7-.7.3-1-.5-.5l-10.2 6.5c-.9.6-1.8.7-2.9.4l-4.7-1.5c-1.4-.5-1.4-1.2-.1-1.8Z"/></svg></span>
+   ${addresses?'<bdi>'+channelURL+'</bdi>':labels?'<bdi>@DarkCore_lab</bdi>':''}</a>
+  <a class="profile lens" href="${instagramURL}" target="_blank" rel="noopener noreferrer" title="${ig}" aria-label="${ig}">
+   <span class="social-icon"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="5.5" y="5.5" width="21" height="21" rx="6.4"/><circle cx="16" cy="16" r="5.1"/><circle class="glint" cx="22.3" cy="9.9" r="1.45"/></svg></span>
+   ${addresses?'<bdi>instagram.com/1darkbyte.lab</bdi>':labels?'<bdi>@1darkbyte.lab</bdi>':''}</a>
+ </span>`;
+}
+// Offer the normal web link without automatically navigating away from an unsaved form.
+function enableProfileLinks(){
+ let timer=0,notice=null;
+ function dismiss(){
+  clearTimeout(timer);
+  if(notice){notice.remove(); notice=null}
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)dismiss()});
+ window.addEventListener('pagehide',dismiss);
+ document.addEventListener('click',event=>{
+  const link=event.target.closest?.('a.profile.plane');
+  if(notice?.contains(event.target))return;
+  dismiss();
+  if(!link || event.defaultPrevented || event.button!==0 || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey)return;
+  event.preventDefault();
+  const showWeb=()=>{
+   if(document.hidden||!link.isConnected)return;
+   notice=document.createElement('a');
+   notice.className='channel-web';notice.href=channelURL;notice.target='_blank';notice.rel='noopener noreferrer';
+   notice.textContent=L('Open Telegram on the web ↗','باز کردن تلگرام در وب ↗');
+   notice.dir=lang==='fa'?'rtl':'ltr';
+   const group=link.closest('.profiles')||link.parentElement;
+   if(group.getBoundingClientRect().top<65)notice.classList.add('below');
+   group.appendChild(notice);
+   timer=setTimeout(dismiss,10000);
+  };
+  timer=setTimeout(showWeb,1600);
+  try{window.location.assign('tg://resolve?domain=DarkCore_lab')}catch(_){clearTimeout(timer);showWeb()}
+ });
+}
+enableProfileLinks();
+
+function glassDialog(){
+ return `<dialog id="aero" aria-labelledby="aeroTitle">
+ <div class="a-body">
+  <div class="a-bar"><h2 id="aeroTitle">${L('Quick access','دسترسی سریع')}</h2>
+   <button type="button" class="a-close" aria-label="${L('Close','بستن')}" autofocus>×</button></div>
+  <div class="a-list"></div>
+  <div class="a-controls">
+   <div class="a-slider"><label for="aClarity">${L('Transparency','شفافیت')}<output for="aClarity" id="vClarity"></output></label>
+    <input type="range" id="aClarity" min="25" max="80" step="1" value="64"></div>
+   <div class="a-slider"><label for="aBlur">${L('Background blur','محوشدگی پس‌زمینه')}<output for="aBlur" id="vBlur"></output></label>
+    <input type="range" id="aBlur" min="2" max="22" step="1" value="8"></div>
+  </div>
+  <p class="a-note" hidden></p>
+ </div>
+ <div class="a-foot"><strong>NiceTunnel</strong>${socialLinks()}<button type="button" class="a-reset">${L('Restore glass defaults','بازنشانی شیشه')}</button></div>
+ </dialog>`;
+}
+function bindGlass(navigate,save){
+ const menu=$('#aero'),trigger=$('#aeroOpen');
+ if(!menu || !trigger || !menu.querySelector) return;
+ const find=key=>menu.querySelector(key),clarity=find('#aClarity'),blur=find('#aBlur');
+ const supported=window.CSS && (CSS.supports('backdrop-filter','blur(2px)')||CSS.supports('-webkit-backdrop-filter','blur(2px)'));
+ function sync(){
+  clarity.value=glassPrefs.clarity;blur.value=glassPrefs.blur;
+  find('#vClarity').textContent=glassPrefs.clarity+'%';
+  find('#vBlur').textContent=glassPrefs.blur+' px';
+ }
+ function edit(){setGlass({clarity:Number(clarity.value),blur:Number(blur.value)});sync()}
+ for(const field of [clarity,blur]){
+  field.oninput=edit;
+  field.onchange=()=>{edit();save(glassPrefs)};
+ }
+ find('.a-reset').onclick=()=>{setGlass(glassDefaults);sync();save(glassPrefs)};
+ const dismiss=()=>{if(menu.close)menu.close();else menu.removeAttribute('open')};
+ find('.a-close').onclick=dismiss;
+ menu.onclick=e=>{
+  if(e.target===menu){
+   const box=menu.getBoundingClientRect();
+   if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dismiss();
+  }
+ };
+ trigger.onclick=()=>{
+  if(menu.hasAttribute('open'))return;
+  const list=find('.a-list');
+  list.textContent='';
+  for(const item of document.querySelectorAll('#side .nav[data-p]')){
+   if(!item.getClientRects().length || getComputedStyle(item).visibility==='hidden')continue;
+   const key=item.dataset.p;
+   const tile=document.createElement('button');
+   tile.type='button';tile.className='a-tile';tile.dataset.page=key;
+   if(item.classList.contains('on'))tile.setAttribute('aria-current','page');
+   const icon=document.createElement('span');icon.className='a-icon';icon.setAttribute('aria-hidden','true');
+   icon.appendChild(item.querySelector('svg').cloneNode(true));
+   const title=document.createElement('span');title.textContent=item.querySelector('span').textContent;
+   tile.append(icon,title);
+   tile.onclick=()=>{dismiss();if(!item.classList.contains('on'))navigate(key)};
+   list.appendChild(tile);
+  }
+  const reduced=window.matchMedia && window.matchMedia('(prefers-reduced-transparency:reduce)').matches;
+  const note=find('.a-note');
+  note.hidden=supported&&!reduced;
+  note.textContent=reduced?L('Reduced transparency is enabled on this device.','کاهش شفافیت در تنظیمات دستگاه فعال است.'):L('This browser does not support background blur.','این مرورگر از محوشدگی پس‌زمینه پشتیبانی نمی‌کند.');
+  blur.disabled=!supported||reduced;clarity.disabled=!!reduced;
+  sync();
+  if(menu.showModal) menu.showModal();else menu.setAttribute('open','');
+ };
+}
+
+function rememberGlass(prefs){
+ try{localStorage.setItem('nt_acrylic',JSON.stringify(prefs))}catch(_){}
+}
+try{setGlass(JSON.parse(localStorage.getItem('nt_acrylic')))}catch(_){}
 function loginView(){ window._sp=true;
   const lg=s=>'<svg viewBox="0 0 64 64" width="'+s+'" height="'+s+'"><defs><linearGradient id="ntl'+s+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1226" stroke="url(#ntl'+s+')" stroke-width="2.5"/><path d="M12 52V32a20 20 0 0 1 40 0v20" fill="none" stroke="url(#ntl'+s+')" stroke-width="4" stroke-linecap="round"/><path d="M20 52V33a12 12 0 0 1 24 0v19" fill="none" stroke="url(#ntl'+s+')" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M27 52V34a5 5 0 0 1 10 0v18z" fill="url(#ntl'+s+')" opacity=".9"/><path d="M6 52h52" stroke="url(#ntl'+s+')" stroke-width="3" stroke-linecap="round"/></svg>';
   const ICK='<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg>';
   const ICU='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
   const ICL='<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
   const ICE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const ICT='<svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 3z"/></svg>';
   const TUN='M1250 194 C700 206 300 198 -50 208';
   const node=x=>'<g transform="translate('+x+',100)"><line class="k" x1="0" y1="0" x2="0" y2="102" stroke="#8a7340" opacity=".8"/><path class="k" d="M-22 0V-16a22 22 0 0 1 44 0V0" stroke="url(#ntGold)"/><path class="k" d="M-14 0V-15a14 14 0 0 1 28 0V0" stroke="url(#ntGold)" opacity=".7"/><path d="M-6 0V-14a6 6 0 0 1 12 0V0z" fill="url(#ntGold)" opacity=".9"/><circle class="nl-pulse" cx="0" cy="102" r="7" fill="#34d0c3" style="animation-delay:'+(x%3)*0.6+'s"/><circle cx="0" cy="102" r="5" fill="#34d0c3"/></g>';
   const scene='<svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ntGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c33"/><stop offset="1" stop-color="#050d18"/></linearGradient><linearGradient id="ntGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d58a"/><stop offset="1" stop-color="#d9a441"/></linearGradient><linearGradient id="ntTun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d0c3"/><stop offset="1" stop-color="#1b9aa8"/></linearGradient><filter id="ntGlow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
@@ -1272,27 +2437,44 @@ function loginView(){ window._sp=true;
     +'</svg>';
   const ok = state.needSetup;
   $('#app').innerHTML = `<div class="nl"><div class="nl-stars"></div><div class="nl-stars b"></div>
-  <div class="nl-top"><div class="nl-brand">${lg(34)}<span>NiceTunnel</span></div>
-   <div class="nl-chips"><a class="nl-chip" href="https://t.me/DarkCore_Vpn" target="_blank" rel="noopener" title="Telegram">${ICT}</a><a class="nl-chip" href="#" id="ltheme" title="Theme">${themeIcon()}</a><a class="nl-chip" href="#" id="llang">${lang==='fa'?'English':'فارسی'}</a></div></div>
+  <div class="nl-top">${socialLinks()}<div class="nl-brand">${lg(34)}<span>NiceTunnel</span></div>
+   <div class="nl-chips"><a class="nl-chip" href="#" id="ltheme" title="${L('Switch theme','تغییر پوسته')}">${themeIcon()}</a><a class="nl-chip" href="#" id="llang">${lang==='fa'?'English':'فارسی'}</a></div></div>
   <div class="nl-main"><div class="nl-card">
+   <svg class="portal" aria-hidden="true" viewBox="0 0 112 86">
+    <defs>
+     <linearGradient id="pRim" x2=".32" y2="1"><stop stop-color="#fff5c3"/><stop offset=".46" stop-color="#ffcb62"/><stop offset="1" stop-color="#e88e29"/></linearGradient>
+     <linearGradient id="pWall" x2="0" y2="1"><stop stop-color="#34587b"/><stop offset=".6" stop-color="#102440"/><stop offset="1" stop-color="#08152e"/></linearGradient>
+     <linearGradient id="pRoad" x2="0" y2="1"><stop stop-color="#57ffef"/><stop offset="1" stop-color="#1b7597" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="#08172e" d="M6 65h100v6l-16 9H22L6 71Z"/>
+    <path fill="#365575" d="M6 65l20-11h60l20 11-16 9H22Z"/>
+    <path fill="url(#pWall)" d="M16 67V43a40 40 0 0 1 80 0v24Z"/>
+    <path fill="none" stroke="#805323" stroke-width="7" d="M20 69V46a36 36 0 0 1 72 0v23"/>
+    <path fill="none" stroke="url(#pRim)" stroke-width="6" d="M19 65V43a37 37 0 0 1 74 0v22"/>
+    <path fill="#071126" stroke="#6489a4" stroke-width="2" d="M29 65V44a27 27 0 0 1 54 0v21"/>
+    <path fill="none" stroke="#46dfdb" stroke-width="3" d="M36 64V46a20 20 0 0 1 40 0v18"/>
+    <path fill="#10758a" stroke="#88ffed" stroke-width="2" d="M45 63V50a11 11 0 0 1 22 0v13"/>
+    <path fill="url(#pRoad)" d="M46 55h20l32 30H14Z"/>
+    <path stroke="#b2fffb" stroke-width="1.5" d="M46 55 24 79m42-24 22 24M56 57v4m0 5v7"/>
+   </svg>
    <h1 class="nl-title">${L('NiceTunnel','نایس‌تانل')}</h1>
-   <div class="nl-sub">${ok?L('Create your admin password','ساخت رمز مدیر'):L('Secure paths. Stable connections.','مسیر امن، اتصال پایدار.')}</div>
+   <div class="nl-sub">${ok?L('Create your admin password','تعیین رمز عبور مدیر'):L('Sign in to your control panel','برای دسترسی به پنل وارد شوید.')}</div>
    ${ok?'':`<div class="nl-seg" id="lsw"><button type="button" data-m="pw">${ICK}${L('Password','رمز عبور')}</button><button type="button" data-m="link">${ICL}${L('One-time link','لینک یک‌بارمصرف')}</button></div>`}
    <div id="msg"></div>
    <div class="nl-f" id="fun"><label for="un">${L('Username','نام کاربری')}</label><div class="nl-in"><span class="nl-ic">${ICU}</span><input id="un" value="admin" autocomplete="username" autocapitalize="off" spellcheck="false"></div></div>
-   <div class="nl-f" id="fpw"><label for="pw">${ok?L('Create admin password','ساخت رمز مدیر'):L('Admin password','رمز مدیر')}</label><div class="nl-in"><span class="nl-ic">${ICK}</span><input id="pw" type="password" autocomplete="${ok?'new-password':'current-password'}"><button type="button" id="pwtog" class="nl-eye" aria-label="Show password">${ICE}</button></div></div>
+   <div class="nl-f" id="fpw"><label for="pw">${ok?L('Create admin password','تعیین رمز عبور مدیر'):L('Password','رمز عبور')}</label><div class="nl-in"><span class="nl-ic">${ICK}</span><input id="pw" type="password" autocomplete="${ok?'new-password':'current-password'}"><button type="button" id="pwtog" class="nl-eye" aria-label="${L('Show password','نمایش رمز عبور')}">${ICE}</button></div></div>
    <div class="nl-f hide" id="fotp"><label for="otp">${L('Verification code','کد تأیید')}</label><div class="nl-in"><span class="nl-ic">${ICK}</span><input id="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="14"></div></div>
-   <div id="pwhint" class="nl-hint" style="display:${ok?'block':'none'}"></div>
+   <div id="pwhint" class="nl-hint" style="display:${ok?'block':'none'}">${L('Use 10 or more characters with uppercase and lowercase letters, a number and a symbol.','حداقل ۱۰ نویسه شامل حروف بزرگ و کوچک انگلیسی، عدد و نماد وارد کنید.')}</div>
    <div class="nl-f hide" id="lkbox"><label for="lk">${L('One-time link or code','لینک یا کد یک‌بارمصرف')}</label><div class="nl-in"><span class="nl-ic">${ICL}</span><input id="lk" dir="ltr" autocomplete="off"></div></div>
-   <button class="nl-go" id="go" type="button">${ok?L('Save password','ذخیره رمز'):L('Login','ورود')}</button>
-   <div class="nl-foot">© NiceTunnel · <a href="https://t.me/DarkCore_Vpn" target="_blank" rel="noopener">@DarkCore_Vpn</a></div>
+   <button class="nl-go" id="go" type="button">${ok?L('Save password','ذخیره رمز عبور'):L('Login','ورود')}</button>
+   <div class="nl-foot">© NiceTunnel · <span class="profiles plain"><a class="channel-name profile plane" href="${channelURL}" target="_blank" rel="noopener noreferrer">${channelURL}</a></span></div>
   </div></div>
   <div class="nl-scene">${scene}</div></div>`;
   $('#ltheme').onclick=e=>{e.preventDefault();toggleTheme();$('#ltheme').innerHTML=themeIcon();};
   $('#llang').onclick=e=>{e.preventDefault();toggleLang();};
   if(!state.needSetup){ lmode(new URLSearchParams(location.search).get('otl')?'link':'pw'); }
   if(state.needSetup) $('#pw').oninput = () => { const v=$('#pw').value, ok=(c,t)=>(c?'✓ ':'✗ ')+t;
-    $('#pwhint').innerHTML=[ok(v.length>=10,'10+ chars'),ok(/[a-z]/.test(v)&&/[A-Z]/.test(v),'Aa'),ok(/\d/.test(v),'0-9'),ok(/[^A-Za-z0-9]/.test(v),'!@#')].join(' &nbsp; '); };
+    $('#pwhint').innerHTML=[ok(v.length>=10,L('10+ characters','حداقل ۱۰ نویسه')),ok(/[a-z]/.test(v)&&/[A-Z]/.test(v),'Aa'),ok(/\d/.test(v),'0-9'),ok(/[^A-Za-z0-9]/.test(v),'!@#')].join(' &nbsp; '); };
   $('#go').onclick = async () => { try {
       if(!state.needSetup && window._lm==='link'){ let v=$('#lk').value.trim(); const m=v.match(/otl=([^&\s]+)/); if(m) v=m[1];
         await api('/api/login',{link:v}); history.replaceState(null,'',BASE+'/'); await load(); return; }
@@ -1302,7 +2484,7 @@ function loginView(){ window._sp=true;
       if(rr.s!==200) throw new Error(rr.j.error||'error');
       await load(); } catch(e){ msg(e.message,false); } };
   $('#pw').onkeydown = e => { if(e.key==='Enter') $('#go').click(); }; if($('#otp')) $('#otp').onkeydown = e => { if(e.key==='Enter') $('#go').click(); };
-  $('#pwtog').onclick = () => { const p=$('#pw'); p.type = p.type==='password' ? 'text' : 'password'; p.focus(); };
+  $('#pwtog').onclick = () => { const p=$('#pw'); p.type = p.type==='password' ? 'text' : 'password'; $('#pwtog').setAttribute('aria-label',p.type==='text'?L('Hide password','پنهان کردن رمز عبور'):L('Show password','نمایش رمز عبور')); p.focus(); };
 }
 const IC={dash:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>',rev:'<svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',spoof:'<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',out:'<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>',sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'};
 const ICSH='<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>',
@@ -1315,19 +2497,53 @@ IC.logs='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
 const PAGES = [['dash',IC.dash,'Dashboard'],['srv',IC.srv,'Servers'],['tun',IC.rev,'Tunnels'],['logs',IC.logs,'Logs'],['set',IC.set,'Settings']];
   let tsel = 'rev';
 const LOGO = '<svg viewBox="0 0 64 64" width="34" height="34"><defs><linearGradient id="ntg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1226" stroke="url(#ntg)" stroke-width="2.5"/><path d="M12 52V32a20 20 0 0 1 40 0v20" fill="none" stroke="url(#ntg)" stroke-width="4" stroke-linecap="round"/><path d="M20 52V33a12 12 0 0 1 24 0v19" fill="none" stroke="url(#ntg)" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M27 52V34a5 5 0 0 1 10 0v18z" fill="url(#ntg)" opacity=".9"/><path d="M6 52h52" stroke="url(#ntg)" stroke-width="3" stroke-linecap="round"/></svg>';
+// Track the reflection on desktop. Dashboard refreshes replace the cards, so
+// delegate once and discard any pending update for a detached card.
+function enableGlassMotion(grid){
+ if(!grid || !window.matchMedia || !grid.addEventListener) return;
+ const enabled=window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+ let card=null,frame=0,x=0,y=0;
+ function clear(){
+  if(frame) cancelAnimationFrame(frame);
+  frame=0;
+  if(card) for(const k of ['--rx','--ry','--px','--py']) card.style.removeProperty(k);
+  card=null;
+ }
+ function paint(){
+  frame=0;
+  if(!card || !card.isConnected) return;
+  const r=card.getBoundingClientRect();
+  if(!r.width || !r.height) return;
+  const u=Math.max(0,Math.min(1,(x-r.left)/r.width)),v=Math.max(0,Math.min(1,(y-r.top)/r.height));
+  card.style.setProperty('--rx',((.5-v)*7).toFixed(2)+'deg');
+  card.style.setProperty('--ry',((u-.5)*7).toFixed(2)+'deg');
+  card.style.setProperty('--px',Math.round(100*u)+'%');
+  card.style.setProperty('--py',Math.round(100*v)+'%');
+ }
+ grid.addEventListener('pointermove',event=>{
+  if(!enabled.matches || document.documentElement.classList.contains('lowmo') || event.pointerType==='touch'){clear();return}
+  const node=event.target.closest('.dc');
+  if(node!==card){clear();card=node}
+  if(!card) return;
+  x=event.clientX;y=event.clientY;
+  if(!frame) frame=requestAnimationFrame(paint);
+ },{passive:true});
+ grid.addEventListener('pointerleave',clear);
+ grid.addEventListener('pointercancel',clear);
+}
 function shell(){
   const nm = state.username || 'admin';
   $('#app').innerHTML = `<div id="shell"><div id="side" class="glass">
     <div class="brand" style="display:flex;align-items:center;gap:10px;padding:2px 6px 16px">${LOGO}<div><div style="font-size:15px;-webkit-text-fill-color:#fff;background:none;color:#fff">NiceTunnel</div><small style="-webkit-text-fill-color:#9aa6d6">v1.8.0</small></div></div>
-    ${PAGES.map(p=>`<div class="nav" data-p="${p[0]}"><i>${p[1]}</i><span>${p[2]}</span></div>`).join('')}
-    <div class="sp"></div><div class="nav" id="lo"><i>${IC.out}</i><span>Logout</span></div></div>
-  <div id="fly" class="fly"></div><div id="main"><div id="top" class="glass"><div class="hdr">${LOGO}<span class="nm">NiceTunnel</span><span class="vv">v1.8.0</span><h1 id="ttl" style="margin:0 0 0 6px"></h1></div>
-    <div style="display:flex;align-items:center;gap:10px"><span id="live" class="live"><i></i><b>${L("Online","آنلاین")}</b></span><span id="host" style="color:#9aa6d6;font-size:12px"></span>${themeBtn()}${langBtn()}</div></div><div id="msg"></div>
+    ${PAGES.map(p=>`<button type="button" class="nav" data-p="${p[0]}"><i>${p[1]}</i><span>${p[2]}</span></button>`).join('')}
+    <div class="sp"></div><button type="button" class="nav" id="lo"><i>${IC.out}</i><span>Logout</span></button></div>
+  ${glassDialog()}<div id="fly" class="fly"></div><div id="main"><div id="top" class="glass">${socialLinks()}<div class="hdr"><span class="nm">NiceTunnel</span><span class="vv">v1.8.0</span><h1 id="ttl" style="margin:0 0 0 6px"></h1></div>
+    <div style="display:flex;align-items:center;gap:10px">${glassButton()}<span id="live" class="live"><i></i><b>${L("Online","آنلاین")}</b></span><span id="host" style="color:#9aa6d6;font-size:12px"></span>${themeBtn()}${langBtn()}</div></div><div id="msg"></div>
   <div class="page" id="p-dash">
     <div class="dgrid" id="dstats"></div>
-    <div class="dpanel"><div class="dph"><div><h3>${L("Network map","نقشهٔ شبکه")}</h3><p>${L("Servers are wells, tunnels are channels. Click one to open it.","سرورها چاه‌اند و تونل‌ها کانال. برای باز کردن هرکدام روی آن کلیک کنید.")}</p></div><div class="dleg"><span><i style="background:#34d0c3"></i>${L("flowing","جاری")}</span><span><i style="background:#f0707a"></i>${L("broken","قطع")}</span><span><i style="background:#6b7a93"></i>${L("stopped","خاموش")}</span></div></div><div id="map"></div></div>
+    <div class="dpanel"><div class="dph"><div><h3>${L("Network map","نقشهٔ شبکه")}</h3><p>${L("Select a tunnel to view its details.","برای دیدن جزئیات، یک تونل را روی نقشه انتخاب کنید.")}</p></div><div class="dleg"><span><i style="background:#34d0c3"></i>${L("Active","فعال")}</span><span><i style="background:#f0707a"></i>${L("Failed","قطع")}</span><span><i style="background:#6b7a93"></i>${L("Stopped","متوقف")}</span></div></div><div id="map"></div></div>
     <div class="dtwo">
-      <div class="dpanel"><div class="dph"><h3>${L("Tunnels","تونل‌ها")}</h3><button class="dlink" onclick="go('tun')">${L("See all","همه")}</button></div><div id="dtun"></div></div>
+      <div class="dpanel"><div class="dph"><h3>${L("Tunnels","تونل‌ها")}</h3><button class="dlink" onclick="go('tun')">${L("See all","مشاهده همه")}</button></div><div id="dtun"></div></div>
       <div class="dpanel"><div class="dph"><h3>${L("Needs attention","نیازمند توجه")}</h3></div><div id="dwarn"></div></div>
     </div>
   </div>
@@ -1351,8 +2567,8 @@ function shell(){
     </div><p><button class="ok" id="rcreate">Create and connect</button></p><div id="rnew"></div></div>
   </div>
   <div class="tsec" id="t-gaming">
-    <div class="sec glass"><h2>${L("Gaming tunnels on this server","تانل‌های گیمینگ روی این سرور")}</h2><div id="gamingtbl"></div></div>
-    <div class="sec glass"><h2>${L("Create gaming tunnel","ساخت تانل گیمینگ")}</h2>
+    <div class="sec glass"><h2>${L("Gaming tunnels on this server","تونل‌های گیمینگ روی این سرور")}</h2><div id="gamingtbl"></div></div>
+    <div class="sec glass"><h2>${L("Create gaming tunnel","ساخت تونل گیمینگ")}</h2>
     <p style="color:#b8c2ee;font-size:14px">${L("Low-latency UDP (and optional TCP) forward for games - no IP spoofing, just a fast relay. Always uses the Rust engine.","فوروارد کم‌تأخیر UDP (و اختیاری TCP) برای بازی‌ها - بدون جعل آی‌پی، فقط یک رله سریع. همیشه با موتور Rust.")}</p>
     <div class="row">
       <div><label>${L("This server is","این سرور")}</label><select id="grole">
@@ -1360,7 +2576,7 @@ function shell(){
         <option value="client">${L("Foreign (client: connects to Iran)","خارج (کلاینت: به ایران وصل می‌شود)")}</option></select></div>
       <div><label>${L("Bridge port (both sides)","پورت پل (هر دو سمت)")}</label><input id="gbridge" value="7001"></div>
       <div id="gports"><label>${L("Game TCP ports (optional)","پورت‌های TCP بازی (اختیاری)")}</label><input id="gport" placeholder="25565"></div>
-      <div id="gudp"><label>${L("Game UDP ports","پورت‌های UDP بازی")}</label><input id="gudpports" placeholder="19132 یا 27015:27016"></div>
+      <div id="gudp"><label>${L("Game UDP ports","پورت‌های UDP بازی")}</label><input id="gudpports" placeholder="${L('19132 or 27015:27016','19132 یا 27015:27016')}"></div>
       <div id="gsip" class="hide"><label>${L("Iran server real IP","آی‌پی واقعی سرور ایران")}</label><input id="gserver" placeholder="203.0.113.5"></div>
       <div id="gth" class="hide"><label>${L("Target host (no port)","آی‌پی/هاست مقصد (بدون پورت)")}</label><input id="gtarget" value="127.0.0.1" placeholder="127.0.0.1"></div>
       <div><label>${L("Engine","موتور")}</label><div class="dnote" style="padding-top:8px">${L("Rust (always, required for gaming)","Rust (همیشه، لازم برای گیمینگ)")}</div><small id="gengine_hint" class="dnote"></small></div>
@@ -1411,17 +2627,17 @@ function shell(){
     <div class="dpanel"><div class="dph"><div><h3>${L("Servers","سرورها")}</h3><p>${L("Other NiceTunnel panels you manage from here.","پنل‌های دیگر نایس‌تانل که از اینجا مدیریت می‌کنید.")}</p></div><button class="dlink" id="srvadd">+ ${L("Add server","افزودن سرور")}</button></div>
       <div id="srvform" class="srvform hide"><div class="efg"><div class="ef"><label>${L("Name","نام")}</label><input id="srvname" placeholder="Frankfurt"></div><div class="ef"><label>${L("Panel address","آدرس پنل")}</label><input id="srvurl" dir="ltr" placeholder="https://1.2.3.4:45152/k-abc123"></div><div class="ef"><label>${L("API key","کلید API")}</label><input id="srvkey" dir="ltr" placeholder="nt_..." autocomplete="off"></div></div><div class="nact"><button class="ok" id="srvsave">${L("Connect","اتصال")}</button> <span id="srvmsg" class="dnote"></span></div><p class="dnote">${L("Create the key on the other panel under Servers → Connect this server.","کلید را روی پنل مقابل در بخش سرورها ← «اتصال این سرور» بسازید.")}</p></div>
       <div id="srvlist"></div></div>
-    <div class="dpanel"><div class="dph"><div><h3>${L("Connect this server","اتصال این سرور")}</h3><p>${L("Let another NiceTunnel panel see and manage this server. The key allows stats, start/stop/restart and logs only.","به پنل دیگری اجازه دهید این سرور را ببیند و مدیریت کند. کلید فقط آمار، شروع/توقف/ری‌استارت و لاگ را اجازه می‌دهد.")}</p></div></div>
+    <div class="dpanel"><div class="dph"><div><h3>${L("Connect this server","اتصال این سرور")}</h3><p>${L("Let another NiceTunnel panel see and manage this server. The key allows stats, start/stop/restart and logs only.","به پنل دیگری اجازه دهید این سرور را ببیند و مدیریت کند. کلید فقط آمار، شروع/توقف/راه‌اندازی مجدد و لاگ را اجازه می‌دهد.")}</p></div></div>
       <div class="pa"><p>${L("This panel's address:","آدرس این پنل:")}</p><code class="scode" id="srvaddr" style="direction:ltr;display:block;word-break:break-all"></code><div class="row2"><button class="sm" id="srvaddrcopy">${L("Copy","کپی")}</button></div>
         <div class="row2" style="margin-top:16px"><input id="keyname" placeholder="${L("Key name (e.g. main panel)","نام کلید (مثلاً پنل اصلی)")}"><button class="ok" id="keymake">${L("Create key","ساخت کلید")}</button></div>
         <div class="row2" style="margin-top:8px"><input id="keyips" dir="ltr" placeholder="${L("Allowed addresses (optional), e.g. 1.2.3.4","آدرس‌های مجاز (اختیاری)، مثلاً 1.2.3.4")}"></div>
-        <label class="chk"><input type="checkbox" id="keyfull"> ${L("Allow creating and deleting tunnels (needed for one-click pairs). Only for a panel you fully trust.","اجازه ساخت و حذف تانل (برای ساخت یک‌کلیکی روی دو سرور). فقط برای پنلی که کاملاً به آن اعتماد دارید.")}</label>
+        <label class="chk"><input type="checkbox" id="keyfull"> ${L("Allow creating and deleting tunnels (needed for one-click pairs). Only for a panel you fully trust.","اجازه ساخت و حذف تونل (برای ساخت یک‌کلیکی روی دو سرور). فقط برای پنلی که کاملاً به آن اعتماد دارید.")}</label>
         <div id="keynew" class="keybox hide"><p class="dnote" style="margin-top:0">${L("Copy this key now. It will not be shown again.","این کلید را همین حالا کپی کنید. دیگر نمایش داده نمی‌شود.")}</p><code id="keynewv"></code><button class="sm" id="keycopy">${L("Copy key","کپی کلید")}</button></div></div>
       <div id="keylist"></div></div>
   </div>
   <div class="page" id="p-logs">
     <div class="dpanel"><div class="dph"><div><h3>${L("Logs","لاگ‌ها")}</h3><p>${L("Live service logs of your tunnels, refreshed every few seconds.","لاگ زندهٔ سرویس تونل‌ها، هر چند ثانیه به‌روز می‌شود.")}</p></div><button class="dlink" id="lgcopy">${L("Copy","کپی")}</button></div>
-    <div class="lgbar"><div class="lgseg" id="lgmode"><button data-m="svc" class="on">${L("Tunnel logs","لاگ تانل‌ها")}</button><button data-m="aud">${L("Activity","فعالیت‌ها")}</button></div><select id="lgsel"></select><input id="lgq" placeholder="${L("Filter…","فیلتر…")}"><div class="lgseg" id="lgl"><button data-l="all" class="on">${L("All","همه")}</button><button data-l="w">${L("Warnings","هشدار")}</button><button data-l="e">${L("Errors","خطا")}</button></div></div>
+    <div class="lgbar"><div class="lgseg" id="lgmode"><button data-m="svc" class="on">${L("Tunnel logs","گزارش تونل‌ها")}</button><button data-m="aud">${L("Activity","فعالیت‌ها")}</button></div><select id="lgsel"></select><input id="lgq" placeholder="${L("Filter…","فیلتر…")}"><div class="lgseg" id="lgl"><button data-l="all" class="on">${L("All","همه")}</button><button data-l="w">${L("Warnings","هشدار")}</button><button data-l="e">${L("Errors","خطا")}</button></div></div>
     <div class="lg" id="lgbox"></div></div>
   </div>
   <div class="page" id="p-set">
@@ -1436,90 +2652,94 @@ function shell(){
       <div class="nav" data-anchor="sec-app"><i>${ICAP}</i><span>${L('Appearance','ظاهر')}</span></div>
     </div>
     <div class="set-main">
-    <div class="sec glass sset" id="sec-sec"><h2>${L('Security','امنیت')}</h2>
+    <div class="sec glass sset" id="sec-sec"><h2>${ICSH}${L('Security','امنیت')}</h2>
       <div class="srow"><div class="st"><b>${L('Username','نام کاربری')}</b><p>${L('Name used to sign in to the panel.','نامی که برای ورود به پنل استفاده می‌شود.')}</p></div><input id="sun" value="${esc(nm)}"></div>
-      <div class="srow"><div class="st"><b>${L('Current password','رمز فعلی')}</b><p>${L('Required to confirm any change.','برای تأیید هر تغییری لازم است.')}</p></div><input id="scur" type="password"></div>
-      <div class="srow"><div class="st"><b>${L('New password','رمز جدید')}</b><p>${L('Leave empty to keep the current one. Changing it logs out every other browser session.','خالی بگذارید تا رمز فعلی بماند. تغییرش، سایر مرورگرها را از پنل خارج می‌کند.')}</p></div><input id="snew" type="password" placeholder="10+ chars, Aa, 1, !"></div>
-      <div class="srow"><div></div><button class="ok" id="ssave">${L('Save changes','ذخیره تغییرات')}</button></div>
-      <div class="srow"><div class="st"><b>${L('One-time login link','لینک ورود یکبار مصرف')}</b><p>${L('Valid for 40 minutes, works once. Useful when you forget the password.','۴۰ دقیقه اعتبار دارد و فقط یک بار کار می‌کند.')}</p></div><button class="ok" id="otlbtn">${L('Generate link','ساخت لینک')}</button></div>
+      <div class="srow"><div class="st"><b>${L('Current password','رمز عبور فعلی')}</b><p>${L('Required to confirm any change.','برای تأیید هر تغییری لازم است.')}</p></div><input id="scur" type="password"></div>
+      <div class="srow"><div class="st"><b>${L('New password','رمز عبور جدید')}</b><p>${L('Leave empty to keep the current one. Changing it logs out every other browser session.','خالی بگذارید تا رمز عبور فعلی بماند. با تغییر رمز، از پنل در سایر مرورگرها خارج می‌شوید.')}</p></div><input id="snew" type="password" placeholder="${L('10+ characters, Aa, 1, !','حداقل ۱۰ نویسه، Aa، عدد و نماد')}"></div>
+      <div class="srow actions-only"><button class="ok" id="ssave">${L('Save changes','ذخیره تغییرات')}</button></div>
+      <div class="srow"><div class="st"><b>${L('One-time login link','لینک یک‌بارمصرف ورود')}</b><p>${L('Valid for 40 minutes, works once. Useful when you forget the password.','۴۰ دقیقه اعتبار دارد و فقط یک بار کار می‌کند.')}</p></div><button class="ok" id="otlbtn">${L('Generate link','ساخت لینک')}</button></div>
       <div id="otlout" class="hide" style="padding:8px 0"><code class="scode" id="otlurl" style="word-break:break-all;display:block;direction:ltr"></code><button id="otlcopy" style="margin-top:6px">${L('Copy','کپی')}</button> <small id="otlexp"></small></div>
-      <div class="srow"><div class="st"><b>${L('Logged-in devices','دستگاه‌های واردشده')}</b><p>${L('Every active session with its device and IP.','هر نشست فعال با دستگاه و آی‌پی.')}</p></div><button id="devout">${L('Log out others','خروج بقیه')}</button></div>
+      <div class="srow"><div class="st"><b>${L('Logged-in devices','دستگاه‌های متصل')}</b><p>${L('Every active session with its device and IP.','نام دستگاه و نشانی IP هر نشست فعال را ببینید.')}</p></div><button id="devout">${L('Log out others','خروج از سایر دستگاه‌ها')}</button></div>
       <div id="devs"></div>
     </div>
-    <div class="sec glass sset" id="sec-2fa"><h2>${L('Two-factor login','ورود دو مرحله‌ای')}</h2>
-      <div class="srow"><div class="st"><b>${L('Authenticator app (TOTP)','برنامه احراز هویت (TOTP)')}</b><p id="tfastate"></p></div><div><button class="ok" id="tfaon">${L('Enable','فعال‌سازی')}</button><button id="tfaoff" class="hide">${L('Disable','غیرفعال‌سازی')}</button></div></div>
+    <div class="sec glass sset" id="sec-2fa"><h2>${IClock}${L('Two-factor login','ورود دو مرحله‌ای')}</h2>
+      <div class="srow"><div class="st"><b>${L('Authenticator app (TOTP)','برنامهٔ احراز هویت (TOTP)')}</b><p id="tfastate"></p></div><div class="s-actions"><button class="ok" id="tfaon">${L('Enable','فعال‌سازی')}</button><button id="tfaoff" class="hide">${L('Disable','غیرفعال‌سازی')}</button></div></div>
       <div id="tfasetup" class="tfabox hide"><p class="dnote" style="margin-top:0">1. ${L('Add an account in Google Authenticator, Authy or any TOTP app using this key:','در Google Authenticator یا Authy یا هر برنامه TOTP با این کلید حساب اضافه کنید:')}</p><code id="tfakey"></code><div class="row2" style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" id="tfacopy">${L('Copy key','کپی کلید')}</button><a class="sm lnk" id="tfauri" href="#">${L('Open in authenticator app','باز کردن در برنامه')}</a></div><p class="dnote">2. ${L('Enter the 6-digit code it shows:','کد ۶ رقمی نمایش‌داده‌شده را وارد کنید:')}</p><div class="efg"><div class="ef"><input id="tfacode" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="one-time-code"></div></div><div class="nact"><button class="ok" id="tfaconfirm">${L('Confirm & enable','تأیید و فعال‌سازی')}</button></div></div>
       <div id="tfacodes" class="tfabox hide"></div>
       <div id="tfadis" class="tfabox hide"><p class="dnote" style="margin-top:0">${L('Enter your password and a current code (or a recovery code) to turn it off.','برای خاموش کردن، رمز و یک کد فعلی (یا کد بازیابی) را وارد کنید.')}</p><div class="efg"><div class="ef"><label>${L('Password','رمز')}</label><input id="tfadpw" type="password"></div><div class="ef"><label>${L('Code','کد')}</label><input id="tfadcode" dir="ltr" maxlength="14"></div></div><div class="nact"><button class="ok" id="tfadisgo">${L('Turn off','خاموش کردن')}</button></div></div>
     </div>
-    <div class="sec glass sset" id="sec-up"><h2>${L('About & update','درباره و به‌روزرسانی')}</h2>
+    <div class="sec glass sset" id="sec-up"><h2>${ICIN}${L('About & update','درباره و به‌روزرسانی')}</h2>
       <div class="srow"><div class="st"><b>${L('Installed','نصب‌شده')}</b><p>NiceTunnel Panel</p></div><code class="scode">v1.8.0</code></div>
       <div class="srow"><div class="st"><b>${L('Panel address','آدرس پنل')}</b><p>${L('Secret path of this panel. Keep it private.','مسیر مخفی این پنل. آن را محرمانه نگه دارید.')}</p></div><code id="sinfo" class="scode"></code></div>
       <div class="srow"><div class="st"><b>${L('Creator','سازنده')}</b><p>Arsham Smok · آرشام اسموک</p></div></div>
-      <div class="srow"><div class="st"><b>${L('Updates','به‌روزرسانی')}</b><p id="updst">${L('Check if a newer version is available.','بررسی کنید نسخه جدیدتری هست یا نه.')}</p></div><div><button id="updchk">${L('Check for updates','بررسی به‌روزرسانی')}</button> <button class="ok hide" id="updgo">${L('Update now','به‌روزرسانی')}</button></div></div>
+      <div class="srow"><div class="st"><b>${L('Updates','به‌روزرسانی')}</b><p id="updst">${L('Check if a newer version is available.','در دسترس بودن نسخهٔ جدید را بررسی کنید.')}</p></div><div class="s-actions"><button id="updchk">${L('Check for updates','بررسی به‌روزرسانی')}</button> <button class="ok hide" id="updgo">${L('Update now','به‌روزرسانی')}</button></div></div>
     </div>
-    <div class="sec glass sset" id="sec-net"><h2>${L('Network & speed','شبکه و سرعت')} <span class="nbadge" id="nbadge"></span></h2>
+    <div class="sec glass sset" id="sec-net"><h2>${ICNT}${L('Network & speed','شبکه و سرعت')} <span class="nbadge" id="nbadge"></span></h2>
       <p class="nhint">${L('Tunes the Linux network stack (BBR, fq, big buffers) for faster, steadier transfers on long or lossy routes. Reversible at any time.','پشته‌ی شبکه‌ی لینوکس (BBR، fq، بافرهای بزرگ) را برای انتقال سریع‌تر و پایدارتر روی مسیرهای دور یا پرافت تنظیم می‌کند. هر لحظه قابل برگشت است.')}</p>
       <div class="nprof" id="nprof"></div>
       <div class="ntable" id="ntable"></div>
       <div class="nact"><button class="ok" id="napply">${L('Apply profile','اعمال پروفایل')}</button> <button id="nrevert">${L('Restore defaults','بازگشت به پیش‌فرض')}</button> <span class="nkern" id="nkern"></span></div>
     </div>
-    <div class="sec glass sset" id="sec-dom"><h2>${L('Domain & SSL','دامنه و SSL')}</h2>
+    <div class="sec glass sset" id="sec-dom"><h2>${ICDM}${L('Domain & SSL','دامنه و SSL')}</h2>
       <p class="nhint" id="domcur"></p>
       <div class="srow"><div class="st"><b>${L('Domain','دامنه')}</b><p>${L('Add an A record pointing to this server first. Port 80 must be free when issuing and renewing.','ابتدا یک A رکورد به IP همین سرور بسازید. پورت ۸۰ هنگام دریافت و تمدید گواهی باید آزاد باشد.')}</p></div><input id="domname" dir="ltr" placeholder="panel.example.com" autocomplete="off"></div>
       <div class="srow"><div class="st"><b>${L('Email','ایمیل')}</b><p>${L('Optional, for certificate expiry notices.','اختیاری، برای اطلاع از انقضای گواهی.')}</p></div><input id="domemail" dir="ltr" placeholder="you@example.com" autocomplete="off"></div>
       <div class="nact"><button class="ok" id="domgo">${L('Get SSL & switch','دریافت SSL و فعال‌سازی')}</button></div>
     </div>
-    <div class="sec glass sset" id="sec-tg"><h2>${L('Telegram bot','ربات تلگرام')}</h2>
+    <div class="sec glass sset" id="sec-tg"><h2>${ICTG}${L('Telegram bot','ربات تلگرام')}</h2>
       <div class="srow"><div class="st"><b>${L('Bot token','توکن ربات')}</b><p id="tgcur">${L('Get it from @BotFather.','از @BotFather بگیرید.')}</p></div><input id="tgtok" dir="ltr" placeholder="123456:ABC..." autocomplete="off"></div>
       <div class="srow"><div class="st"><b>Chat ID</b><p>${L('Your numeric ID (from @userinfobot) or a group ID.','آیدی عددی شما (از @userinfobot) یا گروه.')}</p></div><input id="tgchat" dir="ltr"></div>
       <div class="srow"><div class="st"><b>${L('API address (optional)','آدرس API (اختیاری)')}</b><p>${L('Mirror/proxy for Telegram if blocked. Default: api.telegram.org','اگر تلگرام فیلتر است، آدرس پروکسی/میرور. پیش‌فرض: api.telegram.org')}</p></div><input id="tgapi" dir="ltr" placeholder="https://api.telegram.org"></div>
       <div class="srow"><div class="st"><b>${L('Proxy (optional)','پراکسی (اختیاری)')}</b><p>${L('If Telegram is blocked on this server: socks5://host:1080 or http://host:8080 (add user:pass@ if needed).','اگر تلگرام روی این سرور فیلتر است: socks5://host:1080 یا http://host:8080 (در صورت نیاز user:pass@ را اضافه کنید).')}</p></div><input id="tgproxy" dir="ltr" placeholder="socks5://host:1080" autocomplete="off"></div>
-      <div class="srow"><div></div><div><button class="ok" id="tgsave">${L('Save','ذخیره')}</button> <button id="tgtest">${L('Send test','ارسال تست')}</button> <button id="tgdel">${L('Remove','حذف')}</button></div></div>
+      <div class="srow actions-only"><div class="s-actions"><button class="ok" id="tgsave">${L('Save','ذخیره')}</button> <button id="tgtest">${L('Send test','ارسال آزمایشی')}</button> <button id="tgdel" class="danger">${L('Remove','حذف')}</button></div></div>
     </div>
-    <div class="sec glass sset" id="sec-alerts"><h2>${L('Alerts','هشدارها')}</h2>
-      <div class="srow"><div class="st"><b>${L('Notify about','اعلان برای')}</b><p>${L('Applies to Telegram, webhook and email.','برای تلگرام، وب‌هوک و ایمیل.')}</p></div><div class="alevs" id="alevs"></div></div>
+    <div class="sec glass sset" id="sec-alerts"><h2>${ICbell}${L('Alerts','هشدارها')}</h2>
+      <div class="srow full"><div class="st"><b>${L('Notify about','موضوع هشدارها')}</b><p>${L('Applies to Telegram, webhook and email.','برای تلگرام، وب‌هوک و ایمیل.')}</p></div><div class="alevs" id="alevs"></div></div>
       <div class="srow"><div class="st"><b>${L('Alert threshold','حد هشدار')}</b><p>${L('CPU, RAM and disk usage in percent.','مصرف CPU، رم و دیسک به درصد.')}</p></div><input id="alth" type="number" min="50" max="99" value="90"></div>
-      <div class="srow"><div class="st"><b>Webhook</b><p>${L('Discord, Slack, or any address that accepts JSON.','دیسکورد، اسلک یا هر آدرسی که JSON می‌پذیرد.')}</p></div><div class="alf"><input id="whurl" dir="ltr" placeholder="https://..."><select id="whfmt"><option value="generic">JSON</option><option value="discord">Discord</option><option value="slack">Slack</option></select><label class="chk" style="margin:0"><input type="checkbox" id="whon"> ${L('On','فعال')}</label><button id="whtest">${L('Send test','ارسال تست')}</button></div></div>
-      <div class="srow"><div class="st"><b>${L('Email','ایمیل')}</b><p>${L('Any SMTP server. Port 587 with STARTTLS or 465 with SSL.','هر سرور SMTP. پورت ۵۸۷ با STARTTLS یا ۴۶۵ با SSL.')}</p></div><div class="alf"><input id="emhost" dir="ltr" placeholder="smtp.example.com"><input id="emport" type="number" placeholder="587" style="max-width:90px"><select id="emsec"><option value="starttls">STARTTLS</option><option value="ssl">SSL</option><option value="none">${L('None','بدون')}</option></select><input id="emuser" dir="ltr" placeholder="${L('user','کاربر')}" autocomplete="off"><input id="empass" type="password" placeholder="${L('password','رمز')}" autocomplete="new-password"><input id="emfrom" dir="ltr" placeholder="from@example.com"><input id="emto" dir="ltr" placeholder="you@example.com"><label class="chk" style="margin:0"><input type="checkbox" id="emon"> ${L('On','فعال')}</label><button id="emtest">${L('Send test','ارسال تست')}</button></div></div>
-      <div class="srow"><div></div><div><button class="ok" id="alsave">${L('Save','ذخیره')}</button> <span id="almsg" class="dnote"></span></div></div>
+      <div class="srow full"><div class="st"><b>Webhook</b><p>${L('Discord, Slack, or any address that accepts JSON.','دیسکورد، اسلک یا هر آدرسی که JSON می‌پذیرد.')}</p></div><div class="alf webhook"><input id="whurl" aria-label="${L('Webhook address','نشانی وب\u200cهوک')}" dir="ltr" placeholder="https://..."><select id="whfmt" aria-label="${L('Message format','قالب پیام')}"><option value="generic">JSON</option><option value="discord">Discord</option><option value="slack">Slack</option></select><label class="chk" style="margin:0"><input type="checkbox" id="whon"> ${L('On','فعال')}</label><button id="whtest">${L('Send test','ارسال آزمایشی')}</button></div></div>
+      <div class="srow full"><div class="st"><b>${L('Email','ایمیل')}</b><p>${L('Any SMTP server. Port 587 with STARTTLS or 465 with SSL.','هر سرور SMTP. پورت ۵۸۷ با STARTTLS یا ۴۶۵ با SSL.')}</p></div><div class="alf mail"><input id="emhost" aria-label="${L('SMTP host','سرور ایمیل')}" dir="ltr" placeholder="smtp.example.com"><input id="emport" aria-label="${L('Port','پورت')}" type="number" placeholder="587"><select id="emsec" aria-label="${L('Connection security','امنیت اتصال')}"><option value="starttls">STARTTLS</option><option value="ssl">SSL</option><option value="none">${L('None','بدون')}</option></select><input id="emuser" aria-label="${L('Username','نام کاربری')}" dir="ltr" placeholder="${L('user','کاربر')}" autocomplete="off"><input id="empass" aria-label="${L('Password','رمز عبور')}" type="password" placeholder="${L('password','رمز')}" autocomplete="new-password"><input id="emfrom" aria-label="${L('Sender','فرستنده')}" dir="ltr" placeholder="from@example.com"><input id="emto" aria-label="${L('Recipient','گیرنده')}" dir="ltr" placeholder="you@example.com"><label class="chk" style="margin:0"><input type="checkbox" id="emon"> ${L('On','فعال')}</label><button id="emtest">${L('Send test','ارسال آزمایشی')}</button></div></div>
+      <div class="srow actions-only"><div class="s-actions"><button class="ok" id="alsave">${L('Save','ذخیره')}</button> <span id="almsg" class="dnote"></span></div></div>
     </div>
-    <div class="sec glass sset" id="sec-access"><h2>${L('Access','دسترسی')}</h2>
-      <div class="srow"><div class="st"><b>${L('Allowed IP addresses','آی‌پی‌های مجاز')}</b><p>${L('Only these addresses can open the panel. Leave empty to allow everyone. Your address: ','فقط این آدرس‌ها می‌توانند پنل را باز کنند. خالی = همه. آدرس شما: ')}<code id="myip"></code></p></div><div class="alf"><input id="allowips" dir="ltr" placeholder="1.2.3.4, 10.0.0.0/8, fd00::/8"><button class="ok" id="allowsave">${L('Save','ذخیره')}</button></div></div>
-      <div class="srow"><div class="st"><b>${L('Viewer accounts','حساب‌های بیننده')}</b><p>${L('See everything, change nothing. Good for teammates and checking from a phone.','همه‌چیز را می‌بینند ولی چیزی را تغییر نمی‌دهند. مناسب همکار یا مشاهده با گوشی.')}</p></div><div class="alf"><input id="vwname" placeholder="${L('name','نام')}" autocomplete="off"><input id="vwpass" type="password" placeholder="${L('password (8+)','رمز (حداقل ۸)')}" autocomplete="new-password"><button class="ok" id="vwadd">${L('Add','افزودن')}</button></div></div>
+    <div class="sec glass sset" id="sec-access"><h2>${ICusers}${L('Access','دسترسی')}</h2>
+      <div class="srow full"><div class="st"><b>${L('Allowed IP addresses','آی‌پی‌های مجاز')}</b><p>${L('Only these addresses can open the panel. Leave empty to allow everyone. Your address: ','فقط این آدرس‌ها می‌توانند پنل را باز کنند. اگر خالی بماند، همهٔ نشانی‌ها مجازند. نشانی شما: ')}<code id="myip"></code></p></div><div class="alf address"><input id="allowips" dir="ltr" placeholder="1.2.3.4, 10.0.0.0/8, fd00::/8"><button class="ok" id="allowsave">${L('Save','ذخیره')}</button></div></div>
+      <div class="srow full"><div class="st"><b>${L('Viewer accounts','حساب‌های بیننده')}</b><p>${L('See everything, change nothing. Good for teammates and checking from a phone.','این حساب‌ها فقط می‌توانند اطلاعات پنل را ببینند و امکان تغییر آن‌ها را ندارند.')}</p></div><div class="alf viewers"><input id="vwname" aria-label="${L('Name','نام')}" placeholder="${L('name','نام')}" autocomplete="off"><input id="vwpass" aria-label="${L('Password','رمز عبور')}" type="password" placeholder="${L('password (8+)','رمز (حداقل ۸)')}" autocomplete="new-password"><button class="ok" id="vwadd">${L('Add','افزودن')}</button></div></div>
       <div id="vwlist"></div>
     </div>
-    <div class="sec glass sset" id="sec-adv"><h2>${L('Advanced','پیشرفته')}</h2>
-      <div class="srow"><div class="st"><b>${L('Tunnels on this server','تعداد تانل‌های این سرور')}</b><p>${L('Highest number of tunnels (1 to 100). Make sure the core supports it.','حداکثر تعداد تانل (۱ تا ۱۰۰). مطمئن شوید هسته آن را پشتیبانی می‌کند.')}</p></div><div class="alf"><input id="advmax" type="number" min="1" max="100" style="max-width:110px"><button class="ok" id="advsave">${L('Save','ذخیره')}</button></div></div>
+    <div class="sec glass sset" id="sec-adv"><h2>${IC.set}${L('Advanced','پیشرفته')}</h2>
+      <div class="srow"><div class="st"><b>${L('Tunnels on this server','تعداد تونل‌های این سرور')}</b><p>${L('Highest number of tunnels (1 to 100). Make sure the core supports it.','حداکثر تعداد تونل (۱ تا ۱۰۰). مطمئن شوید هسته آن را پشتیبانی می‌کند.')}</p></div><div class="alf compact"><input id="advmax" type="number" min="1" max="100"><button class="ok" id="advsave">${L('Save','ذخیره')}</button></div></div>
       <div class="srow"><div class="st"><b>Prometheus</b><p>${L('Metrics for Grafana. Use an API key as the Bearer token.','آمار برای گرافانا. کلید API را به‌عنوان توکن Bearer بگذارید.')}</p></div><code class="scode" id="metricsurl" style="direction:ltr;word-break:break-all"></code></div>
       <div class="srow"><div class="st"><b>${L('Speed caps','سقف سرعت')}</b><p id="nftst"></p></div></div>
     </div>
-    <div class="sec glass sset" id="sec-time"><h2>${L('Date & time','تاریخ و ساعت')}</h2>
-      <div class="srow"><div class="st"><b>${L('Now','اکنون')}</b></div><code class="scode" id="clock"></code></div>
+    <div class="sec glass sset" id="sec-time"><h2>${ICUS}${L('Date & time','تاریخ و ساعت')}</h2>
+      <div class="srow"><div class="st"><b>${L('Now','اکنون')}</b></div><code class="scode" id="clock" dir="auto"></code></div>
       <div class="srow"><div class="st"><b>${L('Calendar','تقویم')}</b></div><div class="segm" id="sgcal"><button data-v="persian">${L('Jalali','شمسی')}</button><button data-v="gregory">${L('Gregorian','میلادی')}</button></div></div>
       <div class="srow"><div class="st"><b>${L('Time zone','منطقه زمانی')}</b></div><select id="stz">${TZS.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join('')}</select></div>
     </div>
-    <div class="sec glass sset" id="sec-backup"><h2>${L('Backup & restore','پشتیبان و بازیابی')}</h2>
-      <div class="srow"><div class="st"><b>${L('Create backup now','بکاپ فوری')}</b><p>${L('Saves all tunnels. Include panel settings (password, Telegram) for a full copy. Sent to Telegram too, so you still have it if this server dies.','همه تونل‌ها ذخیره می‌شود. «کامل» شامل تنظیمات پنل (رمز، تلگرام) هم هست. به تلگرام هم ارسال می‌شود تا با از دست رفتن سرور، بکاپ را داشته باشید.')}</p></div><div><label><input type="checkbox" id="bkfull"> ${L('Full','کامل')}</label> <label><input type="checkbox" id="bktg" checked> Telegram</label> <button class="ok" id="bknow">${L('Backup','بکاپ')}</button></div></div>
-      <div class="srow"><div class="st"><b>${L('Automatic backup','بکاپ خودکار')}</b><p>${L('Keeps the last 10 copies.','۱۰ نسخه آخر نگه داشته می‌شود.')}</p></div><div><label><input type="checkbox" id="abon"> ${L('On','فعال')}</label> ${L('every','هر')} <input id="abh" type="number" min="1" max="168" style="width:70px"> ${L('hours','ساعت')} <label><input type="checkbox" id="abfull"> ${L('Full','کامل')}</label> <button id="absave">${L('Save','ذخیره')}</button></div></div>
-      <div class="srow"><div class="st"><b>${L('Restore from file','بازیابی از فایل')}</b><p>${L('On a new server: install the panel, upload the backup file here. Tunnels are rebuilt and started. Then update the OTHER server of each tunnel with this server\'s new IP.','روی سرور جدید: پنل را نصب کنید و فایل بکاپ را اینجا آپلود کنید. تونل‌ها ساخته و اجرا می‌شوند. سپس در سرور مقابل هر تونل، آی‌پی جدید این سرور را جایگزین کنید.')}</p></div><div><input type="file" id="bkfile" accept=".json"> <label><input type="checkbox" id="bkpanel"> ${L('Also panel settings','تنظیمات پنل هم')}</label> <button class="ok" id="bkrest">${L('Restore','بازیابی')}</button></div></div>
-      <div class="srow"><div class="st"><b>${L('Backup passphrase','رمز بکاپ')}</b><p id="bkpst"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="bkpass" type="password" autocomplete="new-password" placeholder="${L('8+ characters','حداقل ۸ کاراکتر')}"><button class="ok" id="bkpsave">${L('Save','ذخیره')}</button><button id="bkpclear" class="hide">${L('Turn off','خاموش')}</button></div></div>
+    <div class="sec glass sset" id="sec-backup"><h2>${ICBK}${L('Backup & restore','پشتیبان‌گیری و بازیابی')}</h2>
+      <div class="srow"><div class="st"><b>${L('Create backup now','تهیه نسخهٔ پشتیبان')}</b><p>${L('All tunnels are included. Select Full to include panel settings or Telegram to send a copy there.','همهٔ تونل‌ها ذخیره می‌شوند. برای ذخیرهٔ تنظیمات پنل هم «کامل» را انتخاب کنید. با فعال کردن تلگرام، یک نسخه به تلگرام ارسال می‌شود.')}</p></div><div class="s-actions"><label><input type="checkbox" id="bkfull"> ${L('Full','کامل')}</label> <label><input type="checkbox" id="bktg" checked> ${L('Telegram','تلگرام')}</label> <button class="ok" id="bknow">${L('Backup','پشتیبان‌گیری')}</button></div></div>
+      <div class="srow"><div class="st"><b>${L('Automatic backup','پشتیبان‌گیری خودکار')}</b><p>${L('Keeps the last 10 copies.','۱۰ نسخهٔ آخر نگه داشته می‌شود.')}</p></div><div class="s-actions"><label><input type="checkbox" id="abon"> ${L('On','فعال')}</label> <label class="interval" for="abh">${L('Every','هر')} <input id="abh" type="number" min="1" max="168"> ${L('hours','ساعت')}</label> <label><input type="checkbox" id="abfull"> ${L('Full','کامل')}</label> <button id="absave">${L('Save','ذخیره')}</button></div></div>
+      <div class="srow"><div class="st"><b>${L('Restore from file','بازیابی از فایل')}</b><p>${L('On a new server: install the panel, upload the backup file here. Tunnels are rebuilt and started. Then update the OTHER server of each tunnel with this server\'s new IP.','روی سرور جدید: پنل را نصب کنید و فایل پشتیبان را اینجا آپلود کنید. تونل‌ها ساخته و اجرا می‌شوند. سپس در سرور مقابل هر تونل، آی‌پی جدید این سرور را جایگزین کنید.')}</p></div><div class="s-actions"><input type="file" id="bkfile" aria-label="${L('Backup file','فایل پشتیبان')}" accept=".json"> <label><input type="checkbox" id="bkpanel"> ${L('Also panel settings','بازیابی تنظیمات پنل')}</label> <button class="ok" id="bkrest">${L('Restore','بازیابی')}</button></div></div>
+      <div class="srow"><div class="st"><b>${L('Backup passphrase','رمز نسخهٔ پشتیبان')}</b><p id="bkpst"></p></div><div class="s-actions"><input id="bkpass" type="password" autocomplete="new-password" placeholder="${L('8+ characters','حداقل ۸ کاراکتر')}"><button class="ok" id="bkpsave">${L('Save','ذخیره')}</button><button id="bkpclear" class="hide">${L('Turn off','خاموش')}</button></div></div>
       <div id="bklist"></div>
     </div>
-    <div class="sec glass sset" id="sec-app"><h2>${L('Appearance','ظاهر')}</h2>
+    <div class="sec glass sset" id="sec-app"><h2>${ICAP}${L('Appearance','ظاهر')}</h2>
       <div class="srow"><div class="st"><b>${L('Language','زبان')}</b><p>${L('Interface language.','زبان رابط کاربری.')}</p></div><div class="segm" id="sglang"><button data-v="fa">فارسی</button><button data-v="en">English</button></div></div>
       <div class="srow"><div class="st"><b>${L('Theme','تم')}</b><p>${L('Dark is the default look.','تم تاریک پیش‌فرض است.')}</p></div><div class="segm" id="sgtheme"><button data-v="dark">${L('Dark','تاریک')}</button><button data-v="light">${L('Light','روشن')}</button></div></div>
+      <div class="srow"><div class="st"><b>${L('Glass effect','جلوهٔ شیشه‌ای')}</b><p>${L('Adjust transparency and background blur for this browser.','شفافیت و محوشدگی پس‌زمینه را برای این مرورگر تنظیم کنید.')}</p></div><button type="button" id="glassSettings">${L('Adjust glass','تنظیم شیشه')}</button></div>
       <div class="srow"><div class="st"><b>${L('Motion','حرکت')}</b><p>${L('Reduced mode turns off animations on slow phones.','حالت کم‌مصرف، انیمیشن‌ها را روی گوشی‌های ضعیف خاموش می‌کند.')}</p></div><div class="segm" id="sgmotion"><button data-v="full">${L('Full','کامل')}</button><button data-v="low">${L('Reduced','کم‌مصرف')}</button></div></div>
-      <div class="srow"><div class="st"><b>${L('Telegram channel','کانال تلگرام')}</b><p>${L('News, updates and support.','اخبار، به‌روزرسانی و پشتیبانی.')}</p></div><a class="sbtn" href="https://t.me/DarkCore_Vpn" target="_blank" rel="noopener">@DarkCore_Vpn</a></div>
+      <div class="srow"><div class="st"><b>${L('Social media','شبکه‌های اجتماعی')}</b><p>${L('News, updates and support.','اخبار، به‌روزرسانی و پشتیبانی.')}</p></div>${socialLinks(true)}</div>
     </div>
     </div>
     </div>
   </div>
-  <div id="foot" class="glass"><span>NiceTunnel · by Arsham Smok</span><span>·</span><a href="https://t.me/DarkCore_Vpn" target="_blank" rel="noopener" style="color:var(--gold)">@DarkCore_Vpn</a></div>
+  <div id="foot" class="glass"><span>NiceTunnel</span>${socialLinks(true,true)}</div>
   </div></div>`;
   document.querySelectorAll('.nav[data-p]').forEach(e=>e.onclick=()=>navClick(e));
   document.querySelectorAll('.seg').forEach(e=>e.onclick=()=>go(e.dataset.s));
   document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>sub(e.dataset.t));
+  enableGlassMotion($('#dstats'));
+  bindGlass(go,rememberGlass);
+  $('#glassSettings').onclick=()=>$('#aeroOpen').click();
   $('#lo').onclick = logout;
   $('#role').onchange = () => { const s=$('#role').value==='server'; $('#lp').classList.toggle('hide',!s); $('#fw').classList.toggle('hide',s); };
   const rrVis = () => { const s=$('#rrole').value==='server';
@@ -1552,7 +2772,7 @@ async function domainSet(){
     const d=$('#domname').value.trim(); if(!d) return msg(L('Enter a domain','دامنه را وارد کنید'));
     $('#domgo').disabled=true; msg(L('Requesting certificate, please wait…','در حال دریافت گواهی، کمی صبر کنید…'),true);
     try{ const r=await api('/api/domain/apply',{domain:d,email:$('#domemail').value.trim()});
-      msg(L('Done. The panel restarts; open: ','انجام شد. پنل ری‌استارت می‌شود؛ آدرس جدید: ')+r.url,true);
+      msg(L('Done. The panel restarts; open: ','انجام شد. پنل راه‌اندازی مجدد می‌شود؛ آدرس جدید: ')+r.url,true);
       setTimeout(()=>{ location.href=r.url; },4000);
     }catch(e){ msg(e.message||String(e)); }
     $('#domgo').disabled=false;
@@ -1602,7 +2822,10 @@ function go(p){
   document.querySelectorAll('.tsec').forEach(e=>e.classList.toggle('on', e.id==='t-'+tsel));
   document.querySelectorAll('.seg').forEach(e=>e.classList.toggle('on', e.dataset.s===tsel));
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on', e.id==='p-'+p));
-  document.querySelectorAll('.nav[data-p]').forEach(e=>e.classList.toggle('on', e.dataset.p===p));
+  document.querySelectorAll('.nav[data-p]').forEach(e=>{
+    e.classList.toggle('on', e.dataset.p===p);
+    if(e.dataset.p===p) e.setAttribute('aria-current','page'); else e.removeAttribute('aria-current');
+  });
   $('#ttl').textContent = (p==='tun' ? L('Tunnels','تونل‌ها')+' · '+(tsel==='rev'?L('Reverse','معکوس'):tsel==='gaming'?L('Gaming','گیمینگ'):L('Spoof','اسپوف')) : PAGES.filter(x=>x[0]===p)[0][2]);
   refresh();
 }
@@ -1638,11 +2861,18 @@ function renderMap(st, slots){
 async function apiX(path, body){ const r=await fetch(BASE+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}); let j={}; try{ j=await r.json(); }catch(e){} return {s:r.status,j}; }
 const rateTxt=b=>b==null?'—':fmtR(b).join(' ');
 const ago=t=>{ if(!t) return '—'; const d=Math.max(0,Math.floor(Date.now()/1000-t)); if(d<60) return L('just now','هم‌اکنون'); if(d<3600) return Math.floor(d/60)+' '+L('min ago','دقیقه پیش'); if(d<86400) return Math.floor(d/3600)+' '+L('h ago','ساعت پیش'); return Math.floor(d/86400)+' '+L('d ago','روز پیش'); };
-const ICA='<svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>', ICT2='<svg viewBox="0 0 24 24"><path d="M3 19V11a9 9 0 0 1 18 0v8M7 19v-8a5 5 0 0 1 10 0v8"/></svg>', ICS2='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>', ICC2='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>', ICX2='<svg viewBox="0 0 24 24"><path d="M4 8h14m0 0l-3-3m3 3l-3 3M20 16H6m0 0l3-3m-3 3l3 3"/></svg>', ICL2='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const dashboardArt=[
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem0top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#86fff4"/><stop offset="1" stop-color="#23dcca"/></linearGradient> <linearGradient id="gem0mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#23dcca"/><stop offset="1" stop-color="#067793"/></linearGradient> <linearGradient id="gem0edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#067793"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem0ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#86fff4"/><stop offset=".69" stop-color="#23dcca"/><stop offset="1" stop-color="#067793"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem0top)" stroke="#86fff4"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><g transform="translate(28 54)" stroke-linejoin="round" stroke-width=".9"><path d="M-10 0v15l10 5v-15Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 5v15l10 -5v-15Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-10 0 0 -5 10 0 0 5Z" fill="url(#gem0top)" stroke="#86fff4"/></g><g transform="translate(51 37)" stroke-linejoin="round" stroke-width=".9"><path d="M-10 0v32l10 5v-32Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 5v32l10 -5v-32Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-10 0 0 -5 10 0 0 5Z" fill="url(#gem0top)" stroke="#86fff4"/></g><g transform="translate(74 18)" stroke-linejoin="round" stroke-width=".9"><path d="M-10 0v51l10 5v-51Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 5v51l10 -5v-51Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-10 0 0 -5 10 0 0 5Z" fill="url(#gem0top)" stroke="#86fff4"/></g><path d="M14 46 42 19 54 22 71 7m-12 1 12-1-1 12" fill="none" stroke="#86fff4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem1top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#a0dfff"/><stop offset="1" stop-color="#538fff"/></linearGradient> <linearGradient id="gem1mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#538fff"/><stop offset="1" stop-color="#3045b4"/></linearGradient> <linearGradient id="gem1edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3045b4"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem1ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#a0dfff"/><stop offset=".69" stop-color="#538fff"/><stop offset="1" stop-color="#3045b4"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem1mid)" stroke="#538fff"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem1edge)" stroke="#3045b4"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem1top)" stroke="#a0dfff"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><path d="M40 64.5v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#3045b4" stroke-width="9" stroke-linecap="round"/><path d="M35 67.0v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#538fff" stroke-width="9" stroke-linecap="round"/><path d="M29 70.0v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#3045b4" stroke-width="9" stroke-linecap="round"/><path d="M23 73.0v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#a0dfff" stroke-width="9" stroke-linecap="round"/><path d="M35 74V52a12 12 0 0 1 24 0v22" fill="#081734" stroke="#538fff" stroke-width="3"/><path d="M36 70 24 82h46L58 70Z" fill="url(#gem1top)"/><path d="M47 65v5m0 4v6" stroke="#fff" stroke-width="3"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem2top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ecd1ff"/><stop offset="1" stop-color="#ba87ff"/></linearGradient> <linearGradient id="gem2mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ba87ff"/><stop offset="1" stop-color="#653ac5"/></linearGradient> <linearGradient id="gem2edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#653ac5"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem2ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#ecd1ff"/><stop offset=".69" stop-color="#ba87ff"/><stop offset="1" stop-color="#653ac5"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem2mid)" stroke="#ba87ff"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem2edge)" stroke="#653ac5"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem2top)" stroke="#ecd1ff"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><path d="M23 63 55 19 87 63 55 78Z M23 63l64 0M55 19v59" fill="none" stroke="url(#gem2top)" stroke-width="4"/><circle cx="55" cy="19" r="14" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/><circle cx="23" cy="63" r="11" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/><circle cx="87" cy="63" r="11" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/><circle cx="55" cy="78" r="9" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem3top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fff2b5"/><stop offset="1" stop-color="#ffb84c"/></linearGradient> <linearGradient id="gem3mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ffb84c"/><stop offset="1" stop-color="#c85616"/></linearGradient> <linearGradient id="gem3edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c85616"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem3ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#fff2b5"/><stop offset=".69" stop-color="#ffb84c"/><stop offset="1" stop-color="#c85616"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem3mid)" stroke="#ffb84c"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem3edge)" stroke="#c85616"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem3top)" stroke="#fff2b5"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><g transform="rotate(-17 55 47)"><ellipse cx="60" cy="49" rx="31" ry="37" fill="url(#gem3mid)" stroke="#c85616" stroke-width="2"/><ellipse cx="51" cy="46" rx="31" ry="37" fill="url(#gem3top)" stroke="#fff2b5" stroke-width="2"/><ellipse cx="51" cy="46" rx="25" ry="31" fill="#1d2541" stroke="#c85616" stroke-width="2"/><path d="M51 21v5M51 67v5M31 46h4m32 0h4M51 32v15l11 10" stroke="#fff2b5" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="51" cy="47" r="4" fill="url(#gem3ball)" stroke="#fff2b5" stroke-width=".7"/></g></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem4top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b7ffde"/><stop offset="1" stop-color="#31e8ac"/></linearGradient> <linearGradient id="gem4mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#31e8ac"/><stop offset="1" stop-color="#047680"/></linearGradient> <linearGradient id="gem4edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#047680"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem4ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#b7ffde"/><stop offset=".69" stop-color="#31e8ac"/><stop offset="1" stop-color="#047680"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem4top)" stroke="#b7ffde"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><g transform="translate(55 58)" stroke-linejoin="round" stroke-width=".9"><path d="M-35 0v10l35 15v-10Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 15v10l35 -15v-10Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-35 0 0 -15 35 0 0 15Z" fill="url(#gem4top)" stroke="#b7ffde"/></g><path d="M27 66l12 5" stroke="#152647" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="69" r="2" fill="#c1fff4"/><circle cx="83" cy="66" r="1.5" fill="#fff"/><g transform="translate(55 42)" stroke-linejoin="round" stroke-width=".9"><path d="M-35 0v10l35 15v-10Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 15v10l35 -15v-10Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-35 0 0 -15 35 0 0 15Z" fill="url(#gem4top)" stroke="#b7ffde"/></g><path d="M27 50l12 5" stroke="#152647" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="53" r="2" fill="#c1fff4"/><circle cx="83" cy="50" r="1.5" fill="#fff"/><g transform="translate(55 26)" stroke-linejoin="round" stroke-width=".9"><path d="M-35 0v10l35 15v-10Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 15v10l35 -15v-10Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-35 0 0 -15 35 0 0 15Z" fill="url(#gem4top)" stroke="#b7ffde"/></g><path d="M27 34l12 5" stroke="#152647" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="37" r="2" fill="#c1fff4"/><circle cx="83" cy="34" r="1.5" fill="#fff"/></svg>`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem5top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#c9eeff"/><stop offset="1" stop-color="#4bc9ff"/></linearGradient> <linearGradient id="gem5mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#4bc9ff"/><stop offset="1" stop-color="#1556a1"/></linearGradient> <linearGradient id="gem5edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1556a1"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem5ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#c9eeff"/><stop offset=".69" stop-color="#4bc9ff"/><stop offset="1" stop-color="#1556a1"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem5mid)" stroke="#4bc9ff"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem5edge)" stroke="#1556a1"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem5top)" stroke="#c9eeff"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><path d="M21 53l-13 7M89 53l13 7M21 34l-13 -7M89 34l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><path d="M30 58l-13 7M80 58l13 7M30 39l-13 -7M80 39l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><path d="M39 63l-13 7M71 63l13 7M39 44l-13 -7M71 44l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><path d="M48 68l-13 7M62 68l13 7M48 49l-13 -7M62 49l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><g transform="translate(55 42)" stroke-linejoin="round" stroke-width=".9"><path d="M-40 0v13l40 21v-13Z" fill="url(#gem5mid)" stroke="#4bc9ff"/><path d="M0 21v13l40 -21v-13Z" fill="url(#gem5edge)" stroke="#1556a1"/><path d="M-40 0 0 -21 40 0 0 21Z" fill="url(#gem5top)" stroke="#c9eeff"/></g><g transform="translate(55 31)" stroke-linejoin="round" stroke-width=".9"><path d="M-24 0v10l24 13v-10Z" fill="url(#gem5mid)" stroke="#4bc9ff"/><path d="M0 13v10l24 -13v-10Z" fill="url(#gem5edge)" stroke="#1556a1"/><path d="M-24 0 0 -13 24 0 0 13Z" fill="url(#gem5top)" stroke="#c9eeff"/></g><path d="M40 31l15-8 15 8-15 8Z" fill="#123a6c" stroke="#fff"/><path d="M47 31l8-4 8 4-8 4Z" fill="#aefbff"/></svg>`
+];
 function fmtR(b){ const x=(+b||0)*8; if(x>=1e9) return [(x/1e9).toFixed(2),'Gbps']; if(x>=1e6) return [(x/1e6).toFixed(x>=1e8?0:1),'Mbps']; if(x>=1e3) return [(x/1e3).toFixed(0),'Kbps']; return [Math.round(x),'bps']; }
 function peerOf(s){ return s.peer_ip || ((s.kind==='reverse'||s.kind==='gaming') ? (s.server_ip||s.target_host) : s.peer) || 'remote'; }
 function stCls(s){ return s==='active'?'active':s==='failed'?'failed':'off'; }
-function stTxt(s){ return s==='active'?L('Flowing','جاری'):s==='failed'?L('Broken','قطع'):(s==='inactive'||s==='unknown')?L('Stopped','خاموش'):esc(s); }
+function stTxt(s){ return s==='active'?L('Active','فعال'):s==='failed'?L('Failed','قطع'):(s==='inactive'||s==='unknown')?L('Stopped','متوقف'):esc(s); }
 function slotProto(s){ return (s.kind==='reverse'||s.kind==='gaming') ? 'tcp:'+(s.bridge||'') : (s.transport||'spoof')+':'+(s.port||''); }
 function gamingPorts(s){ const p=[]; if(s.ports) p.push('tcp '+s.ports); if(s.udp_ports) p.push('udp '+s.udp_ports); return p.join(' · ')||'-'; }
 function slotDetail(s){
@@ -1676,12 +2906,12 @@ function dashRender(st, slots){
   const R=fmtR((st.rx_rate||0)+(st.tx_rate||0)), seg=(n,c)=>n?`<i style="flex:${n};background:${c}"></i>`:'';
   const mini=(k,p)=>`<div class="dm"><span>${k}</span><em><b style="width:${Math.max(0,Math.min(100,p||0))}%"></b></em><span>${(p||0).toFixed(0)}%</span></div>`;
   $('#dstats').innerHTML=`
-   <div class="dc"><div class="dk">${ICA}${L('Throughput now','ترافیک همین حالا')}</div><div class="dv">${R[0]}<small>${R[1]}</small></div><canvas id="cth"></canvas><div class="ds"><bdi dir="ltr">↓ ${fmtB(st.rx_rate)}/s · ↑ ${fmtB(st.tx_rate)}/s</bdi></div></div>
-   <div class="dc"><div class="dk">${ICT2}${L('Tunnels flowing','تونل‌های جاری')}</div><div class="dv">${rAct}<small>${L('of','از')} ${rAll.length}</small></div><div class="dseg">${seg(rAct,'#34d0c3')}${seg(rBad,'#f0707a')}${seg(rOff,'#6b7a93')}${rAll.length?'':'<i style="flex:1;background:#1d2e4a"></i>'}</div><div class="ds">${rBad?`<span class="bd">${rBad} ${L('broken','قطع')}</span>`:(rAll.length?L('All healthy','همه سالم'):L('No tunnel yet','هنوز تونلی نیست'))}</div></div>
-   <div class="dc"><div class="dk">${ICX2}${L('Open connections','اتصال‌های باز')}</div><div class="dv">${conns}</div><div class="ds">${L('across','در')} ${rAct} ${L('flowing tunnels','تونل جاری')}</div></div>
-   <div class="dc"><div class="dk">${ICL2}${L('Latency to peers','تأخیر تا سرورهای مقصد')}</div><div class="dv">${avg==null?'—':avg.toFixed(0)}<small>ms</small></div><div class="ds">${worst==null?L('no ping data yet','هنوز داده‌ای نیست'):L('worst','بدترین')+' '+worst.toFixed(0)+' ms'}</div></div>
-   <div class="dc"><div class="dk">${ICS2}${L('Servers online','سرورهای آنلاین')}</div><div class="dv">${online}<small>${L('of','از')} ${total}</small></div><div class="dseg">${seg(online,'#34d0c3')}${seg(total-online,'#f0707a')}</div><div class="ds">${fl.filter(f=>!f.ok).map(f=>esc(f.name)).join(', ')||L('all reachable','همه در دسترس')}</div></div>
-   <div class="dc"><div class="dk">${ICC2}${L('This server','این سرور')}</div>${mini('CPU',st.cpu)}${mini('RAM',st.mem_pct)}${mini('Disk',st.disk_pct)}<div class="ds">${L('Uptime','آپتایم')} ${fmtUp(st.uptime)}</div></div>`;
+   <div class="dc">${dashboardArt[0]}<div class="dk">${L('Network speed','سرعت لحظه‌ای شبکه')}</div><div class="dv">${R[0]}<small>${R[1]}</small></div><canvas id="cth"></canvas><div class="ds"><bdi dir="ltr">↓ ${fmtB(st.rx_rate)}/s · ↑ ${fmtB(st.tx_rate)}/s</bdi></div></div>
+   <div class="dc">${dashboardArt[1]}<div class="dk">${L('Active tunnels','تونل‌های فعال')}</div><div class="dv">${rAct}<small>${L('of','از')} ${rAll.length}</small></div><div class="dseg">${seg(rAct,'#34d0c3')}${seg(rBad,'#f0707a')}${seg(rOff,'#6b7a93')}${rAll.length?'':'<i style="flex:1;background:#1d2e4a"></i>'}</div><div class="ds">${rBad?`<span class="bd">${rBad} ${L('failed','قطع')}</span>`:(rOff?rOff+' '+L('stopped','متوقف'):rAll.length?L('All active','همه فعال‌اند'):L('No tunnel yet','هنوز تونلی ثبت نشده'))}</div></div>
+   <div class="dc">${dashboardArt[2]}<div class="dk">${L('Open connections','اتصال‌های باز')}</div><div class="dv">${conns}</div><div class="ds">${L('across','در')} ${rAct} ${L('active tunnels','تونل فعال')}</div></div>
+   <div class="dc">${dashboardArt[3]}<div class="dk">${L('Average latency','میانگین تأخیر')}</div><div class="dv">${avg==null?'—':avg.toFixed(0)}<small>ms</small></div><div class="ds">${worst==null?L('no ping data yet','هنوز اندازه‌گیری نشده'):L('worst','بیشترین تأخیر')+' '+worst.toFixed(0)+' ms'}</div></div>
+   <div class="dc">${dashboardArt[4]}<div class="dk">${L('Servers online','سرورهای آنلاین')}</div><div class="dv">${online}<small>${L('of','از')} ${total}</small></div><div class="dseg">${seg(online,'#34d0c3')}${seg(total-online,'#f0707a')}</div><div class="ds">${fl.filter(f=>!f.ok).map(f=>esc(f.name)).join(', ')||L('all reachable','همه در دسترس‌اند')}</div></div>
+   <div class="dc">${dashboardArt[5]}<div class="dk">${L('This server','سرور فعلی')}</div>${mini('CPU',st.cpu)}${mini('RAM',st.mem_pct)}${mini('Disk',st.disk_pct)}<div class="ds">${L('Uptime','مدت فعالیت')} <bdi dir="ltr">${fmtUp(st.uptime)}</bdi></div></div>`;
   spark('#cth', hist.rx.map((v,i)=>v+(hist.tx[i]||0)), '#34d0c3');
   const W=[], go2=s=>s.kind==='reverse'?'rev':s.kind==='gaming'?'gaming':'spoof', nm=(o)=>o?esc(o)+' · ':'';
   const addW=(cls,ico,txt,btn)=>W.push(`<div class="wr"><i class="${cls}">${ico}</i><span>${txt}</span>${btn||''}</div>`);
@@ -1691,24 +2921,24 @@ function dashRender(st, slots){
     else if(s.state!=='active') addW('y', '•', `${nm(s._o)}${L('Tunnel','تونل')} #${s.slot} · ${esc(peerOf(s))} ${L('is stopped','خاموش است')}`, s._o?'':`<button class="dlink" onclick="openDetail(${s.slot})">${L('Open','باز کردن')}</button>`);
     else if(s.loss>=20||s.lat>300) addW('y', '⏱', `${nm(s._o)}${L('Tunnel','تونل')} #${s.slot}: ${s.lat!=null?s.lat.toFixed(0)+' ms':''}${s.loss>0?' · '+s.loss.toFixed(0)+'% '+L('packet loss','افت بسته'):''}`, s._o?'':`<button class="dlink" onclick="openDetail(${s.slot})">${L('Open','باز کردن')}</button>`);
   });
-  if((st.cpu||0)>85) addW('y','%',`${L('High CPU','پردازنده شلوغ است')} ${st.cpu.toFixed(0)}%`);
-  if((st.mem_pct||0)>90) addW('y','%',`${L('High memory','حافظه پر است')} ${st.mem_pct.toFixed(0)}%`);
+  if((st.cpu||0)>85) addW('y','%',`${L('High CPU','مصرف پردازنده بالاست')} ${st.cpu.toFixed(0)}%`);
+  if((st.mem_pct||0)>90) addW('y','%',`${L('High memory','مصرف حافظه بالاست')} ${st.mem_pct.toFixed(0)}%`);
   if((st.disk_pct||0)>90) addW('y','%',`${L('Disk almost full','دیسک تقریباً پر است')} ${st.disk_pct.toFixed(0)}%`);
-  if(!W.length) addW('g','✓',rAll.length?L('Everything is on track: all tunnels are flowing.','همه‌چیز روبه‌راه است: همه تونل‌ها جاری‌اند.'):L('Create your first tunnel to get started.','اولین تونل خود را بسازید.'), rAll.length?'':`<button class="dlink" onclick="go('rev')">${L('Create','ساخت')}</button>`);
+  if(!W.length) addW('g','✓',rAll.length?L('All tunnels are active.','همهٔ تونل‌ها فعال‌اند.'):L('Create your first tunnel to get started.','اولین تونل خود را بسازید.'), rAll.length?'':`<button class="dlink" onclick="go('rev')">${L('Create','ساخت')}</button>`);
   $('#dwarn').innerHTML=W.join('');
   const cw=($('#map')||{}).clientWidth||0, sig=lang+'|'+cw+'|'+(st.hostname||'')+'|'+JSON.stringify(rAll.map(s=>[s.slot,s.state,peerOf(s),s.port,s.bridge,s.rx_rate==null?0:Math.round(s.rx_rate/1e5)]))+JSON.stringify(fl.map(f=>[f.id,f.ok]));
   if(sig===_dsig) return; _dsig=sig;
   dashMap(st, slots);
-  $('#dtun').innerHTML = rAll.length ? slotRows(slots) + fl.map(f=>(f.slots||[]).map(s=>slotRow(Object.assign({_o:f.name},s))).join('')).join('') : `<div class="dempty">${L('No tunnels yet. Create one from the Tunnels page.','هنوز تونلی نیست. از صفحه تونل‌ها یکی بسازید.')}<br><br><button class="dlink" onclick="go('rev')">${L('Create tunnel','ساخت تونل')}</button></div>`;
+  $('#dtun').innerHTML = rAll.length ? slotRows(slots) + fl.map(f=>(f.slots||[]).map(s=>slotRow(Object.assign({_o:f.name},s))).join('')).join('') : `<div class="dempty">${L('No tunnels yet. Create one from the Tunnels page.','هنوز تونلی نساخته‌اید.')}<br><br><button class="dlink" onclick="go('rev')">${L('Create tunnel','ساخت تونل')}</button></div>`;
 }
 function slotRow(s){ return `<div class="tr" onclick="${s._o?"go('srv')":'openDetail('+s.slot+')'}"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>${s._o?esc(s._o)+' · ':''}#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em></b><span>${esc(slotDetail(s))}</span>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}</div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div></div>`; }
 function slotRows(slots){ return slots.map(slotRow).join(''); }
 function dashMap(st, slots){
   const el=$('#map'); if(!el) return;
-  const {nodes,tuns}=fleetNodes(st,slots), n=nodes.length-1, cw=Math.max(el.clientWidth||320,300), W=Math.max(cw,(n+1)*150), H0=96, X0=Math.min(86,W*.15), XR=W-70;
+  const {nodes,tuns}=fleetNodes(st,slots), n=nodes.length-1, cw=Math.max(el.clientWidth||320,184), W=Math.max(cw,n*186+184), H0=121, X0=n?92:W/2, XR=W-92;
   nodes.forEach((nd,i)=>{ nd.x=i===0?X0:X0+i*((XR-X0)/Math.max(n,1)); });
   const yy=j=>H0+48+j*40, H=H0+48+Math.max(tuns.length,1)*40+16, cut=(t,m)=>{ t=String(t); return t.length>m?t.slice(0,m-1)+'…':t; };
-  let g=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="dgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1c33"/><stop offset="1" stop-color="#050d18"/></linearGradient><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b17"/><stop offset="1" stop-color="#112340"/></linearGradient></defs>`;
+  let g=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="rackGlass" x2=".85" y2="1"><stop stop-color="#f3ffff"/><stop offset=".5" stop-color="#81d5ff"/><stop offset="1" stop-color="#587cec"/></linearGradient><linearGradient id="dgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1c33"/><stop offset="1" stop-color="#050d18"/></linearGradient><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b17"/><stop offset="1" stop-color="#112340"/></linearGradient></defs>`;
   g+=`<rect width="${W}" height="${H0}" fill="url(#dsk)"/><rect y="${H0}" width="${W}" height="${H-H0}" fill="url(#dgd)"/>`;
   for(let k=0;k<46;k++) g+=`<circle cx="${((k*137.5)%W).toFixed(0)}" cy="${((k*61.8)%(H0-10)+4).toFixed(0)}" r="${k%5?0.8:1.3}" fill="#fff" opacity="${(0.25+(k%4)*0.18).toFixed(2)}"/>`;
   g+=`<line x1="0" y1="${H0}" x2="${W}" y2="${H0}" stroke="#e9c46a" stroke-width="1.6" opacity=".9"/>`;
@@ -1717,14 +2947,21 @@ function dashMap(st, slots){
   tuns.forEach((t,j)=>{
     const s=t.s, y=yy(j), x1=t.a.x, x2=t.b.x, dx=(x2-x1)*.4, col=s.state==='active'?'#34d0c3':s.state==='failed'?'#f0707a':'#6b7a93';
     const d=`M${x1} ${y} C${x1+dx} ${y+12} ${x2-dx} ${y+12} ${x2} ${y}`, r=s.state==='active'&&s.rx_rate!=null?' · '+rateTxt((s.rx_rate||0)+(s.tx_rate||0)):'', tx=(t.remote?cut(t.own,7)+' ':'')+'#'+s.slot+' · '+slotProto(s)+r, pw=tx.length*6.1+30, xm=(x1+x2)/2, ym=y+9;
-    g+=`<g style="cursor:pointer" onclick="${t.remote?"go('srv')":'openDetail('+s.slot+')'}"><path d="${d}" fill="none" stroke="transparent" stroke-width="22"/><path d="${d}" fill="none" stroke="${col}" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${s.state==='active'?4:3}" stroke-linecap="round" ${s.state==='active'?'':'stroke-dasharray="5 6" opacity=".8"'}/>${s.state==='active'?`<path class="mdash" d="${d}" fill="none" stroke="#e8fffd" stroke-opacity=".8" stroke-width="1.6"/>`:''}<circle cx="${x1}" cy="${y}" r="4" fill="${col}"/><circle cx="${x2}" cy="${y}" r="4" fill="${col}"/><rect x="${(xm-pw/2).toFixed(1)}" y="${ym-10}" width="${pw.toFixed(1)}" height="20" rx="10" fill="#0a1a30" stroke="${col}" stroke-opacity=".5"/><circle cx="${(xm-pw/2+12).toFixed(1)}" cy="${ym}" r="3" fill="${col}"/><text class="dpl" x="${(xm-pw/2+20).toFixed(1)}" y="${ym+3.6}">${esc(tx)}</text></g>`;
+    g+=`<g style="cursor:pointer" onclick="${t.remote?"go('srv')":'openDetail('+s.slot+')'}"><path d="${d}" fill="none" stroke="transparent" stroke-width="22"/><path d="${d}" fill="none" stroke="${col}" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${s.state==='active'?4:3}" stroke-linecap="round" ${s.state==='active'?'':'stroke-dasharray="5 6" opacity=".8"'}/>${s.state==='active'?`<path class="mdash" d="${d}" fill="none" stroke="#e8fffd" stroke-opacity=".8" stroke-width="1.6"/>`:''}<circle cx="${x1}" cy="${y}" r="4" fill="${col}"/><circle cx="${x2}" cy="${y}" r="4" fill="${col}"/><rect x="${(xm-pw/2).toFixed(1)}" y="${ym-10}" width="${pw.toFixed(1)}" height="20" rx="10" fill="#0a1a30" fill-opacity=".82" stroke="${col}" stroke-opacity=".5"/><circle cx="${(xm-pw/2+12).toFixed(1)}" cy="${ym}" r="3" fill="${col}"/><text class="dpl" x="${(xm-pw/2+20).toFixed(1)}" y="${ym+3.6}">${esc(tx)}</text></g>`;
   });
-  if(!tuns.length) g+=`<text class="dn2" x="${W/2}" y="${H0+50}" text-anchor="middle">${L('No tunnel yet','هنوز تونلی نیست')}</text>`;
+  if(!tuns.length) g+=`<text class="dn2" x="${W/2}" y="${H0+50}" text-anchor="middle">${L('No tunnel yet','هنوز تونلی ثبت نشده')}</text>`;
   nodes.forEach((nd,i)=>{
     const mine=tuns.filter(t=>t.a===nd||t.b===nd), col=nd.kind==='local'?'#34d0c3':nd.kind==='remote'?(nd.ok?'#34d0c3':'#f0707a'):(mine.some(t=>t.s.state==='active')?'#34d0c3':mine.some(t=>t.s.state==='failed')?'#f0707a':'#6b7a93');
     const sub=nd.kind==='local'?(nd.ip||''):nd.kind==='remote'?(nd.ok?'CPU '+((nd.f.stats||{}).cpu||0).toFixed(0)+'% · '+(nd.f.slots||[]).length+' '+L('tunnel','تونل'):L('offline','آفلاین')):((mine[0]&&mine[0].s.role==='server'?L('Foreign','خارج'):L('Iran','ایران'))+' · '+mine.length+' '+L('tunnel','تونل'));
-    const anc=i===0?'start':'middle', x=nd.x;
-    g+=`<path d="M${x-9} ${H0} a9 9 0 0 1 18 0z" fill="#e9c46a"/><circle cx="${anc==='start'?x-6:x-(String(nd.name).length*3.2+9)}" cy="${H0-34}" r="3" fill="${col}"/><text class="dn" x="${anc==='start'?x+2:x+4}" y="${H0-30}" text-anchor="${anc}">${esc(cut(nd.name,24))}</text><text class="dn2" x="${anc==='start'?x-6:x}" y="${H0-16}" text-anchor="${anc}">${esc(cut(sub,34))}</text>`;
+    const anc='middle', x=nd.x;
+    g+=`<g transform="translate(${x},${H0-86}) scale(1.47)" aria-hidden="true">
+      <path d="M-17 -6 0 -13 17 -6 0 1Z" fill="url(#rackGlass)" stroke="#bef2ff" stroke-width=".7"/>
+      <path d="M-17 -6 0 1V17L-17 10Z" fill="#244b7a" stroke="#7fbcfa" stroke-width=".7"/>
+      <path d="M17 -6 0 1V17L17 10Z" fill="#091729" stroke="#496580" stroke-width=".7"/>
+      <path d="M-17 2 0 9 17 2" stroke="#091424" stroke-width="2" fill="none"/>
+      <path d="M-13 0l6 2.5m-6 5.5 6 2.5" stroke="#b2d1ee" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="11" cy="1" r="1.8" fill="${col}"/><circle cx="11" cy="9" r="1.8" fill="${col}"/>
+    </g><path d="M${x-9} ${H0} a9 9 0 0 1 18 0z" fill="#e9c46a"/><circle cx="${x-Math.min(76,cut(nd.name,19).length*3.7+9)}" cy="${H0-34}" r="3" fill="${col}"/><text class="dn" x="${x+4}" y="${H0-30}" text-anchor="${anc}"><title>${esc(nd.name)}</title>${esc(cut(nd.name,19))}</text><text class="dn2" x="${x}" y="${H0-16}" text-anchor="${anc}"><title>${esc(sub)}</title>${esc(cut(sub,25))}</text>`;
   });
   el.innerHTML=g+'</svg>';
 }
@@ -1732,7 +2969,10 @@ function dashMap(st, slots){
 window._sp = true;
 const ICRV='<svg viewBox="0 0 24 24"><path d="M4 8h14m0 0l-3-3m3 3l-3 3M20 16H6m0 0l3-3m-3 3l3 3"/></svg>', ICSF='<svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V7z"/></svg>',
   ICNT='<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>', ICDM='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>', ICIN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
-const SETSECS=[['sec-sec',ICSH,'Security','امنیت'],['sec-2fa',ICSH,'Two-factor login','ورود دو مرحله‌ای'],['sec-up',ICIN,'About & update','درباره و به‌روزرسانی'],['sec-net',ICNT,'Network & speed','شبکه و سرعت'],['sec-dom',ICDM,'Domain & SSL','دامنه و SSL'],['sec-tg',ICTG,'Telegram','تلگرام'],['sec-alerts',ICNT,'Alerts','هشدارها'],['sec-access',ICSH,'Access','دسترسی'],['sec-adv',ICIN,'Advanced','پیشرفته'],['sec-time',ICUS,'Date & time','تاریخ و ساعت'],['sec-backup',ICBK,'Backup','پشتیبان'],['sec-app',ICAP,'Appearance','ظاهر']];
+const IClock='<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>',
+ ICbell='<svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0c0 5 2 6 2 8H3c0-2 2-3 2-8m4 11a4 4 0 0 0 6 0"/></svg>',
+ ICusers='<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>';
+const SETSECS=[['sec-sec',ICSH,'Security','امنیت'],['sec-2fa',IClock,'Two-factor login','ورود دو مرحله‌ای'],['sec-up',ICIN,'About & update','درباره و به‌روزرسانی'],['sec-net',ICNT,'Network & speed','شبکه و سرعت'],['sec-dom',ICDM,'Domain & SSL','دامنه و SSL'],['sec-tg',ICTG,'Telegram','تلگرام'],['sec-alerts',ICbell,'Alerts','هشدارها'],['sec-access',ICusers,'Access','دسترسی'],['sec-adv',IC.set,'Advanced','پیشرفته'],['sec-time',ICUS,'Date & time','تاریخ و ساعت'],['sec-backup',ICBK,'Backup','پشتیبان'],['sec-app',ICAP,'Appearance','ظاهر']];
 function flyItems(p){
   if(p==='tun') return [['rev',ICRV,L('Reverse tunnel','تونل معکوس'),tsel==='rev'],['spoof',ICSF,L('Spoof tunnel','تونل اسپوف'),tsel==='spoof']];
   const a=((document.querySelector('#setnav .nav.on')||{}).dataset||{}).anchor||'sec-sec';
@@ -1757,7 +2997,7 @@ document.addEventListener('click',e=>{
   if(b){ const p=f.dataset.p,k=b.dataset.k; closeFly(); if(p==='tun') go(k); else { const el=document.getElementById(k); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
   if(f.classList.contains('on') && !e.target.closest('#fly') && !e.target.closest('.nav[data-p="tun"]') && !e.target.closest('.nav[data-p="set"]')) closeFly();
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeFly(); dmClose(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#aero[open]')){ closeFly(); dmClose(); } });
 function ntLogo(s){ return '<svg viewBox="0 0 64 64" width="'+s+'" height="'+s+'"><defs><linearGradient id="ntsp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1226" stroke="url(#ntsp)" stroke-width="2.5"/><path d="M12 52V32a20 20 0 0 1 40 0v20" fill="none" stroke="url(#ntsp)" stroke-width="4" stroke-linecap="round"/><path d="M20 52V33a12 12 0 0 1 24 0v19" fill="none" stroke="url(#ntsp)" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M27 52V34a5 5 0 0 1 10 0v18z" fill="url(#ntsp)" opacity=".9"/><path d="M6 52h52" stroke="url(#ntsp)" stroke-width="3" stroke-linecap="round"/></svg>'; }
 function splash(){
   if(document.getElementById('splash')) return;
@@ -1765,18 +3005,18 @@ function splash(){
   document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),1000); setTimeout(()=>d.remove(),1550);
 }
 function goLogs(n){ dmClose(); _lgsel=String(n); _lgsig=''; const s=$('#lgsel'); if(s) s.dataset.o=''; go('logs'); }
-function slotBtns(n){ return `<button class="sm" onclick="openDetail(${n})">${L('Details','جزئیات')}</button><button class="sm ok" onclick="act(${n},'start')">${L('Connect','اتصال')}</button><button class="sm" onclick="act(${n},'restart')">${L('Restart','ری‌استارت')}</button><button class="sm" onclick="act(${n},'stop')">${L('Stop','توقف')}</button><button class="sm" onclick="goLogs(${n})">${L('Logs','لاگ')}</button><button class="sm danger" onclick="del(${n})">${L('Delete','حذف')}</button>`; }
+function slotBtns(n){ return `<button class="sm" onclick="openDetail(${n})">${L('Details','جزئیات')}</button><button class="sm ok" onclick="act(${n},'start')">${L('Connect','اتصال')}</button><button class="sm" onclick="act(${n},'restart')">${L('Restart','راه‌اندازی مجدد')}</button><button class="sm" onclick="act(${n},'stop')">${L('Stop','توقف')}</button><button class="sm" onclick="goLogs(${n})">${L('Logs','لاگ')}</button><button class="sm danger" onclick="del(${n})">${L('Delete','حذف')}</button>`; }
 function engineHints(){
   const ok = window._st && window._st.rust_available;
   const txt = ok ? '' : L('Rust is not installed on this server - the menu\'s update step installs it, or pick Python.',
                            'موتور Rust روی این سرور نصب نیست - از مرحله آپدیت منو نصبش کن، یا پایتون رو انتخاب کن.');
   const gtxt = ok ? '' : L('Rust is not installed on this server - gaming tunnels need it. Install it from the menu\'s update step.',
-                           'موتور Rust روی این سرور نصب نیست - تانل گیمینگ به آن نیاز دارد. از مرحله آپدیت منو نصبش کن.');
+                           'موتور Rust روی این سرور نصب نیست - تونل گیمینگ به آن نیاز دارد. از مرحله آپدیت منو نصبش کن.');
   ['rengine_hint','engine_hint'].forEach(id=>{ const e=$('#'+id); if(e) e.textContent = txt; });
   const ge=$('#gengine_hint'); if(ge) ge.textContent = gtxt;
 }
 function slotTable(slots, full){
-  if(!slots.length) return `<div class="dempty">${L('No tunnel yet. Open Create to add one.','هنوز تونلی نیست. از بخش ساخت یکی بسازید.')}</div>`;
+  if(!slots.length) return `<div class="dempty">${L('No tunnel yet. Open Create to add one.','هنوز تونلی نساخته‌اید.')}</div>`;
   return '<div class="tcards">'+slots.map(s=>`<div class="tcard"><div class="tch"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em>${s.kind==='gaming'?'<em class="tg">Gaming</em>':(s.engine==='rust'?'<em class="tg">Rust</em>':'')}</b><span>${esc(slotDetail(s))}</span></div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div></div>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}${full?`<div class="tact">${slotBtns(s.slot)}</div>`:''}</div>`).join('')+'</div>';
 }
 /* ---- charts ---- */
@@ -1820,7 +3060,7 @@ async function dmLoad(){
   const d=r.j, s=d.slot, st=d.stats||{}, h=d.health||{}, n=_dm.n;
   $('#dmt').innerHTML=`#${n} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em>`; $('#dms').className='tp '+stCls(s.state); $('#dms').textContent=stTxt(s.state);
   const cell=(k,v,sub)=>`<div class="dcell"><span>${k}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
-  const stats=`<div class="dgr">${cell(L('Speed','سرعت'),'↓ '+rateTxt(st.rx_rate),'↑ '+rateTxt(st.tx_rate))}${cell(L('Open connections','اتصال‌های باز'),st.acct?st.conns:'—',(s.kind==='reverse'||s.kind==='gaming')?'TCP':L('TCP only','فقط TCP'))}${cell(L('Today','امروز'),'↓ '+fmtB(st.day_rx||0),'↑ '+fmtB(st.day_tx||0))}${cell(L('Total','مجموع'),'↓ '+fmtB(st.rx_total||0),'↑ '+fmtB(st.tx_total||0))}${cell(L('Service uptime','آپتایم سرویس'),st.uptime==null?'—':fmtUp(st.uptime),(st.restarts||0)+' '+L('restarts','ری‌استارت'))}${cell(L('CPU / RAM','پردازنده / رم'),st.cpu==null?'—':st.cpu.toFixed(1)+'%',fmtB(st.mem||0))}</div>`+(st.acct?'':`<p class="dnote">${L('Traffic counters start after this tunnel restarts once.','شمارنده ترافیک بعد از یک بار ری‌استارت این تانل شروع می‌شود.')}</p>`);
+  const stats=`<div class="dgr">${cell(L('Speed','سرعت'),'↓ '+rateTxt(st.rx_rate),'↑ '+rateTxt(st.tx_rate))}${cell(L('Open connections','اتصال‌های باز'),st.acct?st.conns:'—',(s.kind==='reverse'||s.kind==='gaming')?'TCP':L('TCP only','فقط TCP'))}${cell(L('Today','امروز'),'↓ '+fmtB(st.day_rx||0),'↑ '+fmtB(st.day_tx||0))}${cell(L('Total','مجموع'),'↓ '+fmtB(st.rx_total||0),'↑ '+fmtB(st.tx_total||0))}${cell(L('Service uptime','مدت فعالیت سرویس'),st.uptime==null?'—':fmtUp(st.uptime),(st.restarts||0)+' '+L('restarts','راه‌اندازی مجدد'))}${cell(L('CPU / RAM','پردازنده / رم'),st.cpu==null?'—':st.cpu.toFixed(1)+'%',fmtB(st.mem||0))}</div>`+(st.acct?'':`<p class="dnote">${L('Traffic counters start after this tunnel restarts once.','شمارنده ترافیک بعد از یک بار راه‌اندازی مجدد این تونل شروع می‌شود.')}</p>`);
   const lat=h.lat==null?'—':h.lat.toFixed(1)+' ms', hl=`<div class="dgr">${cell(L('Ping to peer','پینگ تا مقصد'),lat,h.peer?esc(h.peer):L('peer unknown yet','آدرس مقصد هنوز معلوم نیست'))}${cell(L('Packet loss','افت بسته'),h.loss==null?'—':h.loss.toFixed(0)+'%',h.t?ago(h.t):'')}${cell(L('Uptime 24h','آپتایم ۲۴ ساعت'),d.up24==null?'—':d.up24+'%',L('7 days','۷ روز')+': '+(d.up7==null?'—':d.up7+'%'))}${cell(L('Last reachable','آخرین دسترسی'),h.ok_t?ago(h.ok_t):'—','')}</div>`;
   const evTxt=e=>e.k==='state'||e.k==='seen'?(e.k==='seen'?L('First seen as ','برای اولین بار دیده شد: '):L('Became ','تغییر وضعیت به '))+stTxt(e.s):e.k==='edit'?L('Settings edited','تنظیمات ویرایش شد'):e.k==='loss'?L('Packet loss ','افت بسته ')+(e.v||0).toFixed(0)+'%':e.k==='loss_ok'?L('Connection to peer recovered','ارتباط با مقصد برگشت'):esc(e.k);
   const evs=(d.events||[]).map(e=>`<div class="ev"><i class="tb ${e.s?stCls(e.s):'off'}"></i><span>${evTxt(e)}</span><small>${new Date(e.t*1000).toLocaleString()}</small></div>`).join('')||`<div class="dempty">${L('No events yet.','هنوز رویدادی ثبت نشده.')}</div>`;
@@ -1828,15 +3068,15 @@ async function dmLoad(){
     _dm.built=true;
     $('#dmbody').innerHTML=`<div id="dmstats"></div><div class="dmsec"><h4>${L('Traffic (last ~7 min)','ترافیک (۷ دقیقه اخیر)')}<span class="lgd"><i style="background:#34d0c3"></i>↓ <i style="background:#e9c46a"></i>↑</span></h4><canvas id="dch" class="dcv"></canvas></div>
      <div class="dmsec"><h4>${L('Health','سلامت')}<button class="sm" id="dmprobe" style="margin-inline-start:auto">${L('Test now','تست همین حالا')}</button></h4><div id="dmhl"></div><canvas id="dlat" class="dcv" style="height:70px"></canvas></div>
-     <div class="dmsec adm"><h4>${L('Limits & auto-repair','محدودیت و ترمیم خودکار')}</h4><div id="dmlim"></div><div class="efg"><div class="ef"><label>${L('Quota (GB, 0 = none)','حجم مجاز (گیگابایت، ۰ = نامحدود)')}</label><input id="lm_q" type="number" min="0" step="any"></div><div class="ef"><label>${L('Counted','شمارش')}</label><select id="lm_p"><option value="month">${L('per month','ماهانه')}</option><option value="total">${L('in total','کل')}</option></select></div><div class="ef"><label>${L('Expires on','تاریخ انقضا')}</label><input id="lm_e" type="date"></div><div class="ef"><label>${L('Speed cap (Mbit/s, 0 = none)','سقف سرعت (مگابیت بر ثانیه، ۰ = بدون سقف)')}</label><input id="lm_m" type="number" min="0" step="any"></div></div><div class="nact"><button class="ok" id="lmsave">${L('Save limits','ذخیره محدودیت')}</button> <button id="lmreset">${L('Reset usage & unblock','صفر کردن مصرف و آزادسازی')}</button> <span id="lmmsg" class="dnote"></span></div><label class="swrow"><input type="checkbox" id="dmheal"> ${L('Auto-repair: restart if broken for 2.5 minutes (max 3 times an hour)','ترمیم خودکار: ری‌استارت اگر ۲٫۵ دقیقه خراب بماند (حداکثر ۳ بار در ساعت)')}</label></div>
+     <div class="dmsec adm"><h4>${L('Limits & auto-repair','محدودیت و ترمیم خودکار')}</h4><div id="dmlim"></div><div class="efg"><div class="ef"><label>${L('Quota (GB, 0 = none)','حجم مجاز (گیگابایت، ۰ = نامحدود)')}</label><input id="lm_q" type="number" min="0" step="any"></div><div class="ef"><label>${L('Counted','شمارش')}</label><select id="lm_p"><option value="month">${L('per month','ماهانه')}</option><option value="total">${L('in total','کل')}</option></select></div><div class="ef"><label>${L('Expires on','تاریخ انقضا')}</label><input id="lm_e" type="date"></div><div class="ef"><label>${L('Speed cap (Mbit/s, 0 = none)','سقف سرعت (مگابیت بر ثانیه، ۰ = بدون سقف)')}</label><input id="lm_m" type="number" min="0" step="any"></div></div><div class="nact"><button class="ok" id="lmsave">${L('Save limits','ذخیره محدودیت')}</button> <button id="lmreset">${L('Reset usage & unblock','صفر کردن مصرف و آزادسازی')}</button> <span id="lmmsg" class="dnote"></span></div><label class="swrow"><input type="checkbox" id="dmheal"> ${L('Auto-repair: restart if broken for 2.5 minutes (max 3 times an hour)','ترمیم خودکار: راه‌اندازی مجدد اگر ۲٫۵ دقیقه خراب بماند (حداکثر ۳ بار در ساعت)')}</label></div>
      <div class="dmsec"><h4>${L('Last 30 days','۳۰ روز اخیر')}<span class="lgd"><i style="background:#34d0c3"></i>↓ <i style="background:#e9c46a"></i>↑</span></h4><canvas id="dday" class="dcv" style="height:90px"></canvas><div id="dmdays" class="dnote"></div></div>
-     <div class="dmsec adm"><h4>${L('Customer link','لینک مشتری')}</h4><p class="dnote" style="margin-top:0">${L('A page without login that shows only usage, expiry and status of this tunnel.','صفحه‌ای بدون ورود که فقط مصرف، انقضا و وضعیت همین تانل را نشان می‌دهد.')}</p><div class="efg"><div class="ef"><label>${L('Name shown to the customer','نام نمایشی برای مشتری')}</label><input id="shlabel" maxlength="60"></div></div><div class="nact"><button class="ok" id="shon">${L('Create link','ساخت لینک')}</button> <button id="shregen" class="hide">${L('New link','لینک جدید')}</button> <button id="shoff" class="hide">${L('Disable','غیرفعال')}</button></div><div id="shbox" class="hide"><code id="shlink" style="direction:ltr;display:block;word-break:break-all;color:#f4d58a;margin:8px 0"></code><button class="sm" id="shcopy">${L('Copy link','کپی لینک')}</button></div></div>
+     <div class="dmsec adm"><h4>${L('Customer link','لینک مشتری')}</h4><p class="dnote" style="margin-top:0">${L('A page without login that shows only usage, expiry and status of this tunnel.','صفحه‌ای بدون ورود که فقط مصرف، انقضا و وضعیت همین تونل را نشان می‌دهد.')}</p><div class="efg"><div class="ef"><label>${L('Name shown to the customer','نام نمایشی برای مشتری')}</label><input id="shlabel" maxlength="60"></div></div><div class="nact"><button class="ok" id="shon">${L('Create link','ساخت لینک')}</button> <button id="shregen" class="hide">${L('New link','لینک جدید')}</button> <button id="shoff" class="hide">${L('Disable','غیرفعال')}</button></div><div id="shbox" class="hide"><code id="shlink" style="direction:ltr;display:block;word-break:break-all;color:#f4d58a;margin:8px 0"></code><button class="sm" id="shcopy">${L('Copy link','کپی لینک')}</button></div></div>
      <div class="dmsec"><h4>${L('Events','رویدادها')}</h4><div id="dmev" class="evs"></div></div>
-     <div class="dmsec adm"><details id="dmedit"><summary>${L('Edit tunnel','ویرایش تانل')}</summary><div class="efg">${editForm(s)}</div><p class="dnote">${L('Ports, token and spoofed IPs must match on the other server too.','پورت، توکن و آی‌پی‌های جعلی باید روی سرور مقابل هم یکی باشند.')}</p><div class="nact"><button class="ok" id="dmsave">${L('Save & restart','ذخیره و ری‌استارت')}</button> <span id="dmmsg" class="dnote"></span></div></details></div>
+     <div class="dmsec adm"><details id="dmedit"><summary>${L('Edit tunnel','ویرایش تونل')}</summary><div class="efg">${editForm(s)}</div><p class="dnote">${L('Ports, token and spoofed IPs must match on the other server too.','پورت، توکن و آی‌پی‌های جعلی باید روی سرور مقابل هم یکی باشند.')}</p><div class="nact"><button class="ok" id="dmsave">${L('Save & restart','ذخیره و راه‌اندازی مجدد')}</button> <span id="dmmsg" class="dnote"></span></div></details></div>
      <div class="tact">${slotBtns(n)}</div>`;
     wireDetailExtras(n,d);
     $('#dmprobe').onclick=async()=>{ const b=$('#dmprobe'); b.disabled=true; const r=await apiX('/api/slot/'+n+'/probe',{}); b.disabled=false; if(r.s!==200) alert(r.j.error||'error'); dmLoad(); };
-    $('#dmsave').onclick=async()=>{ const body={}; ['peer','transport','port','spoof_ips','listen_port','forward','bridge','ports','udp_ports','server_ip','target_host','token','engine'].forEach(k=>{ const e=$('#ed_'+k); if(e&&e.value.trim()!=='') body[k]=e.value.trim(); }); const b=$('#dmsave'); b.disabled=true; const r=await apiX('/api/slot/'+n+'/edit',body); b.disabled=false; $('#dmmsg').style.color=r.s===200?'#34d0c3':'#f0707a'; $('#dmmsg').textContent=r.s===200?(L('Saved','ذخیره شد')+(r.j.restarted?' · '+L('restarted','ری‌استارت شد'):'')+(r.j.token_changed?' · '+L('token changed','توکن عوض شد'):'')):(r.j.error||'error'); if(r.s===200) refresh(); };
+    $('#dmsave').onclick=async()=>{ const body={}; ['peer','transport','port','spoof_ips','listen_port','forward','bridge','ports','udp_ports','server_ip','target_host','token','engine'].forEach(k=>{ const e=$('#ed_'+k); if(e&&e.value.trim()!=='') body[k]=e.value.trim(); }); const b=$('#dmsave'); b.disabled=true; const r=await apiX('/api/slot/'+n+'/edit',body); b.disabled=false; $('#dmmsg').style.color=r.s===200?'#34d0c3':'#f0707a'; $('#dmmsg').textContent=r.s===200?(L('Saved','ذخیره شد')+(r.j.restarted?' · '+L('restarted','راه‌اندازی مجدد شد'):'')+(r.j.token_changed?' · '+L('token changed','توکن عوض شد'):'')):(r.j.error||'error'); if(r.s===200) refresh(); };
   }
   $('#dmstats').innerHTML=stats; $('#dmhl').innerHTML=hl; $('#dmev').innerHTML=evs; $('#dmlim').innerHTML=limHtml(d.limits); drawBars($('#dday'),d.days||[]); $('#dmdays').innerHTML=L('Last 30 days','۳۰ روز اخیر')+': <bdi dir="ltr">↓ '+fmtB((d.days||[]).reduce((a,x)=>a+x.rx,0))+' · ↑ '+fmtB((d.days||[]).reduce((a,x)=>a+x.tx,0))+'</bdi>';
   drawLines($('#dch'),[{data:d.hist.rx,color:'#34d0c3'},{data:d.hist.tx,color:'#e9c46a'}],v=>rateTxt(v));
@@ -1849,17 +3089,17 @@ function mbar(l,p){ return `<div class="dm"><span>${l}</span><em><b style="width
 function srvCard(name,url,ok,st,slots,id,errTxt,t){
   const sl=slots||[], act=sl.filter(s=>s.state==='active').length, open=_srvOpen.has(id||'local');
   const rate=st?fmtR((st.rx_rate||0)+(st.tx_rate||0)).join(' '):'—';
-  return `<div class="scard"><div class="sch"><span class="sdot ${ok?'on':'off'}"></span><div class="tm"><b>${esc(name)}${id?'':`<em class="tg">${L('This server','این سرور')}</em>`}</b><span>${esc(url||'')}${ok||!id?'':' · '+L('offline','آفلاین')+(errTxt?' · '+esc(errTxt).slice(0,60):'')+(t?' · '+L('last seen','آخرین دیدار')+' '+ago(t):'')}</span></div><div class="tp ${ok?'active':'failed'}">${ok?L('Online','آنلاین'):L('Offline','آفلاین')}</div></div>
-   ${st?`<div class="sgr"><div>${mbar('CPU',st.cpu)}${mbar('RAM',st.mem_pct)}${mbar('Disk',st.disk_pct)}</div><div class="sinfo"><span>${L('Tunnels','تونل‌ها')}<b>${act} / ${sl.length}</b></span><span>${L('Throughput','ترافیک')}<b>${rate}</b></span><span>${L('Uptime','آپتایم')}<b>${fmtUp(st.uptime)}</b></span></div></div>`:''}
+  return `<div class="scard"><div class="sch"><span class="sdot ${ok?'on':'off'}"></span><div class="tm"><b>${esc(name)}${id?'':`<em class="tg">${L('This server','سرور فعلی')}</em>`}</b><span>${esc(url||'')}${ok||!id?'':' · '+L('offline','آفلاین')+(errTxt?' · '+esc(errTxt).slice(0,60):'')+(t?' · '+L('last seen','آخرین دیدار')+' '+ago(t):'')}</span></div><div class="tp ${ok?'active':'failed'}">${ok?L('Online','آنلاین'):L('Offline','آفلاین')}</div></div>
+   ${st?`<div class="sgr"><div>${mbar('CPU',st.cpu)}${mbar('RAM',st.mem_pct)}${mbar('Disk',st.disk_pct)}</div><div class="sinfo"><span>${L('Tunnels','تونل‌ها')}<b>${act} / ${sl.length}</b></span><span>${L('Throughput','ترافیک')}<b>${rate}</b></span><span>${L('Uptime','مدت فعالیت')}<b><bdi dir="ltr">${fmtUp(st.uptime)}</bdi></b></span></div></div>`:''}
    <div class="tact"><button class="sm" onclick="srvToggle('${id||'local'}')">${open?L('Hide tunnels','بستن تونل‌ها'):L('Tunnels','تونل‌ها')} (${sl.length})</button>${id?`<a class="sm lnk" href="${esc(url)}" target="_blank" rel="noopener">${L('Open panel','باز کردن پنل')} ↗</a><button class="sm danger" onclick="srvDel('${id}')">${L('Remove','حذف')}</button>`:''}</div>
-   ${open?`<div class="srows">${sl.length?sl.map(s=>`<div class="tr" style="cursor:default"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em></b><span>${esc(slotDetail(s))}</span>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}</div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div>${id?`<div class="tact" style="margin:0;padding:0;border:0"><button class="sm" onclick="srvAct('${id}',${s.slot},'start')">${L('Connect','اتصال')}</button><button class="sm" onclick="srvAct('${id}',${s.slot},'restart')">${L('Restart','ری‌استارت')}</button><button class="sm" onclick="srvAct('${id}',${s.slot},'stop')">${L('Stop','توقف')}</button><button class="sm" onclick="srvLogs('${id}',${s.slot})">${L('Logs','لاگ')}</button></div>`:`<button class="sm" onclick="openDetail(${s.slot})">${L('Details','جزئیات')}</button>`}</div>`).join(''):`<div class="dempty">${L('No tunnels.','تونلی نیست.')}</div>`}</div>`:''}</div>`;
+   ${open?`<div class="srows">${sl.length?sl.map(s=>`<div class="tr" style="cursor:default"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em></b><span>${esc(slotDetail(s))}</span>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}</div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div>${id?`<div class="tact" style="margin:0;padding:0;border:0"><button class="sm" onclick="srvAct('${id}',${s.slot},'start')">${L('Connect','اتصال')}</button><button class="sm" onclick="srvAct('${id}',${s.slot},'restart')">${L('Restart','راه‌اندازی مجدد')}</button><button class="sm" onclick="srvAct('${id}',${s.slot},'stop')">${L('Stop','توقف')}</button><button class="sm" onclick="srvLogs('${id}',${s.slot})">${L('Logs','لاگ')}</button></div>`:`<button class="sm" onclick="openDetail(${s.slot})">${L('Details','جزئیات')}</button>`}</div>`).join(''):`<div class="dempty">${L('No tunnels.','تونلی نیست.')}</div>`}</div>`:''}</div>`;
 }
 function srvRender(){
   const el=$('#srvlist'); if(!el) return; const st=window._st||{}, fl=window._fleet||[];
-  el.innerHTML=srvCard(st.hostname||L('This server','این سرور'), st.ip||'', true, st, window._slots||[], '', '', 0)+fl.map(f=>srvCard(f.name,f.url,f.ok,f.stats,f.slots,f.id,f.err,f.t)).join('')+(fl.length?'':`<div class="dempty">${L('No other servers yet. Add one to see it on the map and manage its tunnels from here.','هنوز سرور دیگری اضافه نشده. اضافه کنید تا روی نقشه ببینید و تانل‌هایش را از اینجا مدیریت کنید.')}</div>`);
+  el.innerHTML=srvCard(st.hostname||L('This server','سرور فعلی'), st.ip||'', true, st, window._slots||[], '', '', 0)+fl.map(f=>srvCard(f.name,f.url,f.ok,f.stats,f.slots,f.id,f.err,f.t)).join('')+(fl.length?'':`<div class="dempty">${L('No other servers yet. Add one to see it on the map and manage its tunnels from here.','هنوز سرور دیگری اضافه نشده. اضافه کنید تا روی نقشه ببینید و تونل‌هایش را از اینجا مدیریت کنید.')}</div>`);
 }
 function srvToggle(id){ _srvOpen.has(id)?_srvOpen.delete(id):_srvOpen.add(id); srvRender(); }
-async function srvDel(id){ if(!confirm(L('Remove this server from the panel? Its tunnels keep running.','این سرور از پنل حذف شود؟ تانل‌هایش به کار خود ادامه می‌دهند.'))) return; await apiX('/api/servers/delete',{id}); _srvOpen.delete(id); await refreshFleet(); _dsig=''; }
+async function srvDel(id){ if(!confirm(L('Remove this server from the panel? Its tunnels keep running.','این سرور از پنل حذف شود؟ تونل‌هایش به کار خود ادامه می‌دهند.'))) return; await apiX('/api/servers/delete',{id}); _srvOpen.delete(id); await refreshFleet(); _dsig=''; }
 async function srvAct(id,slot,action){ const r=await apiX('/api/servers/act',{id,slot,action}); if(r.s!==200) alert(r.j.error||'error'); setTimeout(refreshFleet,1500); }
 async function srvLogs(id,slot){
   dmClose(); const o=document.createElement('div'); o.id='dm'; o.className='dmo'; o.onclick=e=>{ if(e.target===o) dmClose(); };
@@ -1875,7 +3115,7 @@ async function srvSave(pin){
 }
 async function keysRender(){
   const r=await apiX('/api/apikeys'); const el=$('#keylist'); if(!el) return;
-  el.innerHTML=(r.j.keys||[]).map(k=>`<div class="wr"><span><b>${esc(k.name)}</b> ${k.perm==='full'?`<span class="mx warn">${L('can create tunnels','می‌تواند تانل بسازد')}</span>`:''} <small>${(k.ips&&k.ips.length)?'· '+esc(k.ips.join(', ')):''} · ${new Date(k.t*1000).toLocaleDateString()} · ${k.last?L('used','استفاده')+' '+ago(k.last):L('never used','استفاده نشده')}</small></span><button class="dlink" onclick="keyRevoke('${k.id}')">${L('Revoke','ابطال')}</button></div>`).join('')||`<div class="dempty">${L('No API keys.','کلیدی نیست.')}</div>`;
+  el.innerHTML=(r.j.keys||[]).map(k=>`<div class="wr"><span><b>${esc(k.name)}</b> ${k.perm==='full'?`<span class="mx warn">${L('can create tunnels','می‌تواند تونل بسازد')}</span>`:''} <small>${(k.ips&&k.ips.length)?'· '+esc(k.ips.join(', ')):''} · ${new Date(k.t*1000).toLocaleDateString()} · ${k.last?L('used','استفاده')+' '+ago(k.last):L('never used','استفاده نشده')}</small></span><button class="dlink" onclick="keyRevoke('${k.id}')">${L('Revoke','ابطال')}</button></div>`).join('')||`<div class="dempty">${L('No API keys.','کلیدی نیست.')}</div>`;
 }
 async function keyRevoke(id){ if(!confirm(L('Revoke this key? Panels using it lose access.','این کلید باطل شود؟ پنل‌هایی که از آن استفاده می‌کنند دسترسی را از دست می‌دهند.'))) return; await apiX('/api/apikeys/revoke',{id}); keysRender(); }
 function srvInit(){
@@ -1897,7 +3137,7 @@ async function setExtras(){
   $('#tfaoff').onclick=()=>{ $('#tfadis').classList.toggle('hide'); };
   $('#tfadisgo').onclick=async()=>{ const r=await apiX('/api/2fa/disable',{password:$('#tfadpw').value,code:$('#tfadcode').value}); if(r.s!==200){ alert(r.j.error||'error'); return; } $('#tfadis').classList.add('hide'); $('#tfadpw').value=''; $('#tfadcode').value=''; const s=await apiX('/api/2fa'); tfaRender(s.j); };
   $('#updchk').onclick=async()=>{ const st=$('#updst'); st.textContent=L('Checking…','در حال بررسی…'); const r=await apiX('/api/update/check'); if(r.j.error){ st.textContent=L('Could not check: ','بررسی نشد: ')+r.j.error; return; } if(r.j.newer){ st.textContent=L('New version v','نسخه جدید v')+r.j.latest+L(' is available',' موجود است')+(r.j.verified?' · ✓ '+L('checksum verified','هش تأیید شد'):' · ⚠ '+L('no checksum published, so the update is blocked','هش منتشر نشده، پس به‌روزرسانی مسدود است')); $('#updgo').classList.toggle('hide',!r.j.verified); } else { st.textContent=L('You have the latest version (v','آخرین نسخه را دارید (v')+r.j.current+')'+(r.j.verified?' · ✓':''); $('#updgo').classList.add('hide'); } };
-  $('#updgo').onclick=async()=>{ if(!confirm(L('Update the panel now? It restarts for a few seconds and your tunnels keep running.','پنل الان به‌روز شود؟ چند ثانیه راه‌اندازی مجدد می‌شود و تانل‌ها به کار خود ادامه می‌دهند.'))) return; const st=$('#updst'); st.textContent=L('Updating…','در حال به‌روزرسانی…'); const r=await apiX('/api/update/apply',{}); if(r.s!==200){ st.textContent=r.j.error||'error'; return; } st.textContent=L('Updated to v','به‌روز شد به v')+r.j.version+L(' — restarting…',' — در حال راه‌اندازی مجدد…'); setTimeout(()=>location.reload(),6000); };
+  $('#updgo').onclick=async()=>{ if(!confirm(L('Update the panel now? It restarts for a few seconds and your tunnels keep running.','پنل الان به‌روز شود؟ چند ثانیه راه‌اندازی مجدد می‌شود و تونل‌ها به کار خود ادامه می‌دهند.'))) return; const st=$('#updst'); st.textContent=L('Updating…','در حال به‌روزرسانی…'); const r=await apiX('/api/update/apply',{}); if(r.s!==200){ st.textContent=r.j.error||'error'; return; } st.textContent=L('Updated to v','به‌روز شد به v')+r.j.version+L(' — restarting…',' — در حال راه‌اندازی مجدد…'); setTimeout(()=>location.reload(),6000); };
 }
 let _lgsig='', _lgl='all', _lgsel='all', _lgbusy=false;
 async function logsPage(){
@@ -2038,16 +3278,16 @@ function wireDetailExtras(n,d){
   $('#lm_q').value=d.limits&&d.limits.quota?(d.limits.quota/1073741824).toFixed(2).replace(/\.?0+$/,''):'';
   $('#lm_p').value=(d.limits&&d.limits.period)||'month'; $('#lm_e').value=(d.limits&&d.limits.expires)||''; $('#lm_m').value=(d.limits&&d.limits.mbit)||''; $('#lm_m').disabled=!d.nft; $('#lm_m').title=d.nft?'':'nftables is not installed'; $('#dmheal').checked=!!d.heal; shareRender(d.share||{on:false}); wireShare(n);
   const send=async(reset)=>{ const r=await apiX('/api/slot/'+n+'/limits',{quota_gb:$('#lm_q').value||0,period:$('#lm_p').value,expires:$('#lm_e').value,mbit:$('#lm_m').value||0,reset:!!reset}); $('#lmmsg').style.color=r.s===200?'#34d0c3':'#f0707a'; $('#lmmsg').textContent=r.s===200?L('Saved','ذخیره شد'):(r.j.error||'error'); if(r.s===200){ refresh(); dmLoad(); } };
-  $('#lmsave').onclick=()=>send(false); $('#lmreset').onclick=()=>{ if(confirm(L('Reset the usage counter and unblock this tunnel?','شمارنده مصرف صفر و تانل آزاد شود؟'))) send(true); };
+  $('#lmsave').onclick=()=>send(false); $('#lmreset').onclick=()=>{ if(confirm(L('Reset the usage counter and unblock this tunnel?','شمارنده مصرف صفر و تونل آزاد شود؟'))) send(true); };
   $('#dmheal').onchange=async()=>{ const r=await apiX('/api/slot/'+n+'/heal',{on:$('#dmheal').checked}); if(r.s!==200){ alert(r.j.error||'error'); $('#dmheal').checked=!$('#dmheal').checked; } };
 }
 /* panel activity */
 let _lgmode='svc', _lgasig='';
-const AUD={login:['Signed in','ورود به پنل'],login_failed:['Failed sign-in','ورود ناموفق'],reverse:['Created reverse tunnel','ساخت تانل معکوس'],spoof:['Created spoof tunnel','ساخت تانل اسپوف'],'pair/create':['Created a tunnel on two servers','ساخت تانل روی دو سرور'],'servers/add':['Added a server','افزودن سرور'],'servers/delete':['Removed a server','حذف سرور'],'servers/act':['Acted on a remote tunnel','عملیات روی تانل سرور دیگر'],'apikeys/create':['Created an API key','ساخت کلید API'],'apikeys/revoke':['Revoked an API key','ابطال کلید API'],'2fa/enable':['Enabled two-factor login','فعال‌سازی ورود دومرحله‌ای'],'2fa/disable':['Disabled two-factor login','غیرفعال‌سازی ورود دومرحله‌ای'],'update/apply':['Updated the panel','به‌روزرسانی پنل'],'backup/create':['Created a backup','ساخت بکاپ'],'backup/restore':['Restored a backup','بازیابی بکاپ'],'backup/pass':['Changed the backup passphrase','تغییر رمز بکاپ'],'backup/delete':['Deleted a backup','حذف بکاپ']};
+const AUD={login:['Signed in','ورود به پنل'],login_failed:['Failed sign-in','ورود ناموفق'],reverse:['Created reverse tunnel','ساخت تونل معکوس'],spoof:['Created spoof tunnel','ساخت تونل اسپوف'],'pair/create':['Created a tunnel on two servers','ساخت تونل روی دو سرور'],'servers/add':['Added a server','افزودن سرور'],'servers/delete':['Removed a server','حذف سرور'],'servers/act':['Acted on a remote tunnel','عملیات روی تونل سرور دیگر'],'apikeys/create':['Created an API key','ساخت کلید API'],'apikeys/revoke':['Revoked an API key','ابطال کلید API'],'2fa/enable':['Enabled two-factor login','فعال‌سازی ورود دومرحله‌ای'],'2fa/disable':['Disabled two-factor login','غیرفعال‌سازی ورود دومرحله‌ای'],'update/apply':['Updated the panel','به‌روزرسانی پنل'],'backup/create':['Created a backup','ساخت بکاپ'],'backup/restore':['Restored a backup','بازیابی بکاپ'],'backup/pass':['Changed the backup passphrase','تغییر رمز بکاپ'],'backup/delete':['Deleted a backup','حذف بکاپ']};
 function audTxt(e){
   let m=AUD[e.a]; if(m) return L(m[0],m[1])+(e.d?' · '+esc(e.d):'');
   const r=e.a.match(/^slot\/(\d+)\/(start|stop|restart|delete|edit|limits|heal)$/);
-  if(r){ const v={start:['Started','شروع'],stop:['Stopped','توقف'],restart:['Restarted','ری‌استارت'],delete:['Deleted','حذف'],edit:['Edited','ویرایش'],limits:['Changed limits of','تغییر محدودیت'],heal:['Changed auto-repair of','تغییر ترمیم خودکار']}[r[2]]; return L(v[0]+' tunnel '+r[1],v[1]+' تانل '+r[1])+(e.d?' · '+esc(e.d):''); }
+  if(r){ const v={start:['Started','شروع'],stop:['Stopped','توقف'],restart:['Restarted','راه‌اندازی مجدد'],delete:['Deleted','حذف'],edit:['Edited','ویرایش'],limits:['Changed limits of','تغییر محدودیت'],heal:['Changed auto-repair of','تغییر ترمیم خودکار']}[r[2]]; return L(v[0]+' tunnel '+r[1],v[1]+' تونل '+r[1])+(e.d?' · '+esc(e.d):''); }
   return esc(e.a)+(e.d?' · '+esc(e.d):'');
 }
 async function auditPage(){
@@ -2060,14 +3300,14 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
 /* encrypted backups */
 async function bkPassInit(){
   const st=$('#bkpst'); if(!st) return;
-  $('#bkpsave').onclick=async()=>{ const r=await apiX('/api/backup/pass',{pass:$('#bkpass').value}); if(r.s!==200){ alert(r.j.error||'error'); return; } $('#bkpass').value=''; alert(L('Saved. New backups are encrypted. Remember this passphrase: without it a backup cannot be restored.','ذخیره شد. بکاپ‌های جدید رمزنگاری می‌شوند. این رمز را به خاطر بسپارید؛ بدون آن بکاپ قابل بازیابی نیست.')); loadBkPass(); };
-  $('#bkpclear').onclick=async()=>{ if(!confirm(L('Stop encrypting new backups? Old encrypted backups still need the passphrase.','رمزنگاری بکاپ‌های جدید متوقف شود؟ بکاپ‌های رمزنگاری‌شده قبلی همچنان رمز می‌خواهند.'))) return; await apiX('/api/backup/pass',{clear:true}); loadBkPass(); };
+  $('#bkpsave').onclick=async()=>{ const r=await apiX('/api/backup/pass',{pass:$('#bkpass').value}); if(r.s!==200){ alert(r.j.error||'error'); return; } $('#bkpass').value=''; alert(L('Saved. New backups are encrypted. Remember this passphrase: without it a backup cannot be restored.','ذخیره شد. نسخه‌های پشتیبانی جدید رمزنگاری می‌شوند. این رمز را به خاطر بسپارید؛ بدون آن بکاپ قابل بازیابی نیست.')); loadBkPass(); };
+  $('#bkpclear').onclick=async()=>{ if(!confirm(L('Stop encrypting new backups? Old encrypted backups still need the passphrase.','رمزنگاری نسخه‌های پشتیبانی جدید متوقف شود؟ نسخه‌های پشتیبانی رمزنگاری‌شده قبلی همچنان رمز می‌خواهند.'))) return; await apiX('/api/backup/pass',{clear:true}); loadBkPass(); };
   loadBkPass();
 }
-async function loadBkPass(){ const r=await apiX('/api/backups'); window._bkenc=!!(r.j&&r.j.enc); const st=$('#bkpst'); if(st) st.textContent=window._bkenc?L('On: new backups (including Telegram copies) are encrypted.','روشن: بکاپ‌های جدید (و نسخه تلگرام) رمزنگاری می‌شوند.'):L('Off: backups are plain files. They contain your tokens and settings.','خاموش: بکاپ‌ها فایل ساده‌اند و توکن‌ها و تنظیمات را دارند.'); $('#bkpclear').classList.toggle('hide',!window._bkenc); }
+async function loadBkPass(){ const r=await apiX('/api/backups'); window._bkenc=!!(r.j&&r.j.enc); const st=$('#bkpst'); if(st) st.textContent=window._bkenc?L('On: new backups (including Telegram copies) are encrypted.','روشن: نسخه‌های پشتیبانی جدید (و نسخه تلگرام) رمزنگاری می‌شوند.'):L('Off: backups are plain files. They contain your tokens and settings.','خاموش: نسخه‌های پشتیبان فایل ساده‌اند و توکن‌ها و تنظیمات را دارند.'); $('#bkpclear').classList.toggle('hide',!window._bkenc); }
 function askBkPass(){ const p=prompt(L('This backup is encrypted. Passphrase (leave empty to use this panel\'s saved one):','این بکاپ رمزنگاری شده است. رمز را وارد کنید (خالی = رمز ذخیره‌شده همین پنل):')); return p===null?null:p; }
 /* ===== v8 frontend: alerts, access, advanced, customer link ===== */
-const ALEV=[['tunnel','Tunnel up/down/created/deleted','وصل/قطع/ساخت/حذف تانل'],['login','Logins','ورودها'],['backup','Backups','بکاپ‌ها'],['resource','High CPU / RAM / disk','پر شدن CPU / رم / دیسک'],['health','Latency, packet loss, server offline','تأخیر، افت بسته، آفلاین شدن سرور'],['ssl','SSL certificate expiring','نزدیک انقضای گواهی SSL']];
+const ALEV=[['tunnel','Tunnel up/down/created/deleted','تغییر وضعیت، ایجاد یا حذف تونل'],['login','Logins','ورودها'],['backup','Backups','نسخه‌های پشتیبان'],['resource','High CPU / RAM / disk','مصرف بالای پردازنده، رم یا دیسک'],['health','Latency, packet loss, server offline','تأخیر، افت بسته، آفلاین شدن سرور'],['ssl','SSL certificate expiring','نزدیک انقضای گواهی SSL']];
 async function alSave(){
   const body={events:[...document.querySelectorAll('.alev')].filter(c=>c.checked).map(c=>c.value),th:+($('#alth').value||90),
     webhook:{on:$('#whon').checked,url:$('#whurl').value.trim(),fmt:$('#whfmt').value},
@@ -2077,11 +3317,11 @@ async function alSave(){
   return r.s===200;
 }
 async function alTest(ch){ if(ch!=='tg'&&!(await alSave())) return; const r=await apiX('/api/alerts/test',{channel:ch}); alert((r.j.ok?'✓ ':'✗ ')+(r.j.msg||(r.j.error||''))); }
-async function vwRender(){ const r=await apiX('/api/viewers'); const el=$('#vwlist'); if(!el) return; el.innerHTML=(r.j.list||[]).map(v=>`<div class="vwr"><span><b>${esc(v.name)}</b> <small style="color:#6f86a8">· ${new Date(v.t*1000).toLocaleDateString()}</small></span><button class="dlink" onclick="vwDel('${esc(v.name)}')">${L('Remove','حذف')}</button></div>`).join('')||`<div class="dempty">${L('No viewer accounts.','حساب بینندهای نیست.')}</div>`; }
+async function vwRender(){ const r=await apiX('/api/viewers'); const el=$('#vwlist'); if(!el) return; el.innerHTML=(r.j.list||[]).map(v=>`<div class="vwr"><span><b>${esc(v.name)}</b> <small style="color:#6f86a8">· ${new Date(v.t*1000).toLocaleDateString()}</small></span><button class="dlink" onclick="vwDel('${esc(v.name)}')">${L('Remove','حذف')}</button></div>`).join('')||`<div class="dempty">${L('No viewer accounts.','هنوز حسابی برای مشاهدهٔ پنل ایجاد نشده است.')}</div>`; }
 async function vwDel(n){ if(!confirm(L('Remove this viewer? They are signed out now.','این بیننده حذف شود؟ همین حالا خارج می‌شود.'))) return; await apiX('/api/viewers/delete',{name:n}); vwRender(); }
 async function v8Init(){
   if(!$('#alsave')) return;
-  $('#alevs').innerHTML=ALEV.map(e=>`<label><input type="checkbox" class="alev" value="${e[0]}"> ${L(e[1],e[2])}</label>`).join('');
+  $('#alevs').innerHTML=ALEV.map(e=>`<label><input type="checkbox" class="alev" value="${e[0]}"><span>${L(e[1],e[2])}</span></label>`).join('');
   const a=(await apiX('/api/alerts')).j;
   document.querySelectorAll('.alev').forEach(c=>c.checked=(a.events||[]).includes(c.value)); $('#alth').value=a.th||90;
   const w=a.webhook||{}; $('#whon').checked=w.on!==false; $('#whurl').value=w.url||''; $('#whfmt').value=w.fmt||'generic';
@@ -2092,7 +3332,7 @@ async function v8Init(){
   $('#vwadd').onclick=async()=>{ const r=await apiX('/api/viewers/add',{name:$('#vwname').value.trim(),password:$('#vwpass').value}); if(r.s!==200){ alert(r.j.error||'error'); return; } $('#vwname').value=''; $('#vwpass').value=''; vwRender(); };
   vwRender();
   const ad=(await apiX('/api/advanced')).j; $('#advmax').value=ad.max_slots; $('#metricsurl').textContent=location.origin+BASE+'/metrics';
-  $('#nftst').textContent=ad.nft?L('nftables is installed: speed caps are available in each tunnel\'s details (outgoing traffic only, experimental).','nftables نصب است: سقف سرعت در جزئیات هر تانل در دسترس است (فقط ترافیک خروجی، آزمایشی).'):L('nftables is not installed, so speed caps are unavailable (apt install nftables).','nftables نصب نیست، پس سقف سرعت در دسترس نیست (apt install nftables).');
+  $('#nftst').textContent=ad.nft?L('nftables is installed: speed caps are available in each tunnel\'s details (outgoing traffic only, experimental).','nftables نصب است: سقف سرعت در جزئیات هر تونل در دسترس است (فقط ترافیک خروجی، آزمایشی).'):L('nftables is not installed, so speed caps are unavailable (apt install nftables).','nftables نصب نیست، پس سقف سرعت در دسترس نیست (apt install nftables).');
   $('#advsave').onclick=async()=>{ const r=await apiX('/api/advanced',{max_slots:$('#advmax').value}); alert(r.s===200?L('Saved','ذخیره شد'):(r.j.error||'error')); };
 }
 function shareRender(sh){
@@ -2126,7 +3366,7 @@ async function tfaExtras(){
   $('#tgdel').onclick=async()=>{ if(confirm(L('Remove Telegram settings?','تنظیمات تلگرام حذف شود؟'))){ await api('/api/tg/clear',{}); $('#tgchat').value='';$('#tgapi').value='';$('#tgcur').textContent=''; } };
   // backups
   const loadBk=async()=>{ try{ const r=await api('/api/backups'); $('#abon').checked=!!r.auto.on; $('#abh').value=r.auto.hours||24; $('#abfull').checked=!!r.auto.full;
-    $('#bklist').innerHTML=r.list.map(b=>`<div class="srow"><div class="st"><b dir="ltr">${b.enc?'🔒 ':''}${esc(b.name)}</b><p>${fdate(b.time)} · ${fmtB(b.size)}</p></div><div><a class="sbtn" href="${BASE}/api/backup/get?name=${encodeURIComponent(b.name)}" download>${L('Download','دانلود')}</a> <button class="br" data-n="${esc(b.name)}" data-e="${b.enc?1:0}">${L('Restore','بازیابی')}</button> <button class="bd" data-n="${esc(b.name)}">${L('Delete','حذف')}</button></div></div>`).join('');
+    $('#bklist').innerHTML=r.list.map(b=>`<div class="srow"><div class="st"><b dir="ltr">${b.enc?'🔒 ':''}${esc(b.name)}</b><p>${fdate(b.time)} · ${fmtB(b.size)}</p></div><div class="s-actions"><a class="sbtn" href="${BASE}/api/backup/get?name=${encodeURIComponent(b.name)}" download>${L('Download','دانلود')}</a> <button class="br" data-n="${esc(b.name)}" data-e="${b.enc?1:0}">${L('Restore','بازیابی')}</button> <button class="bd" data-n="${esc(b.name)}">${L('Delete','حذف')}</button></div></div>`).join('');
     document.querySelectorAll('#bklist .br').forEach(b=>b.onclick=()=>{ const pw=b.dataset.e==='1'?askBkPass():''; if(pw===null) return; restore(pw?{name:b.dataset.n,pass:pw}:{name:b.dataset.n}); });
     document.querySelectorAll('#bklist .bd').forEach(b=>b.onclick=async()=>{ if(confirm(L('Delete this backup?','این بکاپ حذف شود؟'))){await api('/api/backup/delete',{name:b.dataset.n});loadBk();} }); }catch(e){} };
   const restore=async(body)=>{ body.panel=$('#bkpanel').checked; try{ let r; try{ r=await api('/api/backup/restore',body); }catch(e){ if(e.message==='exists' && confirm(L('Some tunnels already exist and will be overwritten. Continue?','برخی تونل‌ها از قبل وجود دارند و بازنویسی می‌شوند. ادامه؟'))){ body.overwrite=true; r=await api('/api/backup/restore',body); } else if(e.message!=='exists') throw e; else return; }
@@ -4320,11 +5560,34 @@ h1{margin:0 0 8px;font-size:20px;color:#fff;word-break:break-word}.pill{display:
 .bar{height:8px;border-radius:6px;background:#0e2038;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d0c3,#e9c46a);border-radius:6px}.bar.full i{background:#f0707a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}.cell span{display:block;font-size:11.5px;color:#8fa2bf}.cell b{display:block;margin-top:2px;font-size:14px;direction:ltr;text-align:start;unicode-bidi:isolate}
 h2{font-size:13px;margin:18px 0 0;color:#fff}canvas{width:100%;height:90px;display:block;margin-top:8px;border:1px solid rgba(255,255,255,.05);border-radius:12px;background:#050d18}.note{margin-top:12px;font-size:12px;color:#6f86a8;text-align:center}
+
+body{background:radial-gradient(ellipse at 65% 0,#16365a,transparent 70%),#060d1c;font-family:Vazirmatn,IRANSans,"Segoe UI",Tahoma,system-ui,sans-serif}
+.logo{font-size:22px}
+.card{padding:22px;border-radius:22px;background:linear-gradient(145deg,#192f50,#0c192f);border:1px solid #354e70;box-shadow:inset 0 1px #ffffff20,0 5px #040a15,0 20px 45px #01071580}
+.cell,canvas,.bar{background:#081629;border-color:#28405d;box-shadow:inset 0 2px 5px #0004,0 1px #fff2}
+.row,.pill,.note,.cell span{color:#b2c6e2}
+.cell b{font-size:16px;overflow-wrap:anywhere}
+[dir=rtl] .cell b{text-align:right}
+.pill{box-shadow:inset 0 1px #fff2,0 2px #030b18}
+.bar i{box-shadow:inset 0 1px #fff7}
+body{background:radial-gradient(ellipse at 8% 8%,#225593,transparent 65%),radial-gradient(ellipse at 100% 48%,#065160,transparent 60%),#06122b}
+.card{background:linear-gradient(130deg,#ffffff18,transparent 40%),linear-gradient(155deg,#183554a8,#09162ed9);-webkit-backdrop-filter:blur(19px) saturate(140%);backdrop-filter:blur(19px) saturate(140%);border:1px solid #d4ecff48;box-shadow:inset 0 1px #fff5,0 2px #52729980,0 5px #020d24ad,0 18px 55px #0005}
+.cell{background:#04112769;min-width:0}.row{flex-wrap:wrap}.row b{max-width:100%;overflow-wrap:anywhere}
+body{background:radial-gradient(ellipse at 5% 15%,#334dbc,transparent 66%),radial-gradient(ellipse at 95% 32%,#097f8b,transparent 64%),radial-gradient(ellipse at 60% 100%,#67389c,transparent 75%),#061731 fixed}
+.card{background:linear-gradient(135deg,#ffffff26,transparent 36%),linear-gradient(155deg,#19395777,#06172e9c);border-color:#d4efff73;box-shadow:inset 0 1px #fffa,0 2px #7ba1c488,0 6px #041331ad,0 21px 50px #030a2066}
+.cell,canvas{background:#07143168;border:1px solid #a9dfff4d;box-shadow:inset 0 1px #fff4,0 3px #05162f94}
+.row,.cell span,.note{color:#d9eafa}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body{background:radial-gradient(ellipse at 12% 45%,#195681,transparent 70%),radial-gradient(ellipse at 92% 4%,#116c79,transparent 62%),radial-gradient(ellipse at 65% 102%,#403463,transparent 75%),#071331 fixed}
+body::before{content:"";position:fixed;inset:26% -18% 32%;transform:rotate(-25deg);border-radius:50%;box-shadow:inset 0 -10px 18px #2de5e13d,0 9px 21px #267def55;border:1px solid #a4ffff2b;pointer-events:none}
+.c{position:relative}
+.card{background:linear-gradient(135deg,#fff1,transparent 45%),#0416345c;border:1px solid #e0faff3d;border-radius:28px;box-shadow:inset 0 1px #fff2,0 12px 30px #00102c44;-webkit-backdrop-filter:blur(8px) saturate(145%);backdrop-filter:blur(8px) saturate(145%)}
+.cell,canvas{background:#01132740;border:1px solid #daeaff2e;border-radius:17px;box-shadow:inset 0 1px #fff1}
+@media(prefers-reduced-transparency:reduce){.card{background:#0b1c37}}
 </style></head><body><div class="c"><div class="logo">NiceTunnel</div><div class="card" id="card"><div class="note">&hellip;</div></div><div class="note" id="upd"></div></div>
 <script>
 (function(){
 var fa=(navigator.language||'').toLowerCase().indexOf('fa')===0;
-var T=fa?{active:'فعال',off:'متوقف',failed:'قطع',quota:'حجم تمام شد',expired:'منقضی شده',used:'مصرف',left:'باقی‌مانده',days:'روز',exp:'انقضا',today:'امروز',month:'این ماه',last30:'۳۰ روز اخیر',nolim:'بدون سقف حجم',updated:'به‌روزرسانی',nf:'این لینک معتبر نیست.',total:'کل'}
+var T=fa?{active:'فعال',off:'متوقف',failed:'قطع',quota:'حجم به پایان رسیده است',expired:'منقضی شده',used:'مصرف',left:'باقی‌مانده',days:'روز',exp:'انقضا',today:'امروز',month:'این ماه',last30:'۳۰ روز اخیر',nolim:'بدون محدودیت حجم',updated:'به‌روزرسانی',nf:'این لینک معتبر نیست.',total:'کل'}
 :{active:'Active',off:'Stopped',failed:'Not connected',quota:'Data limit reached',expired:'Expired',used:'Used',left:'Left',days:'days',exp:'Expires',today:'Today',month:'This month',last30:'Last 30 days',nolim:'No data limit',updated:'Updated',nf:'This link is not valid.',total:'Total'};
 if(fa){document.documentElement.lang='fa';document.documentElement.dir='rtl';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
