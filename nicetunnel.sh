@@ -8,6 +8,7 @@
 #   NICETUNNEL_ASCII=1                          plain characters if boxes/arrows look broken
 #   NICETUNNEL_SIMPLE=1                         numbered prompts instead of arrow-key lists
 #   NO_COLOR=1                                  no colors at all
+#   NICETUNNEL_NO_ANIM=1                        skip the startup logo animation
 
 VERSION="1.2.0"
 CONF_DIR="${NICETUNNEL_CONF_DIR:-/etc/nicetunnel}"
@@ -122,10 +123,96 @@ header() {
   [ "$COLOR" = 1 ] && printf '\033[H\033[2J'
   echo
   banner
-  printf '  %s%s v%s %s  %sReverse and spoof tunnels for two servers%s\n' "$REV" "$A" "$VERSION" "$NC" "$DM" "$NC"
+  printf '  %s%s v%s %s  %sReverse, spoof and gaming tunnels for two servers%s\n' "$REV" "$A" "$VERSION" "$NC" "$DM" "$NC"
   printf '  %smade by Arsham Smoke%s\n' "$DM" "$NC"
   hr
   echo
+}
+
+# One-time "cool" boot animation shown the first time the menu opens in a
+# session (right after install, or any fresh login): the NICETUNNEL logo
+# wipes in left-to-right in the theme's gradient, then a short colored
+# status sequence plays before the normal header() takes over.
+# Degrades to nothing (falls straight through to the plain header()) when
+# there's no point animating: NICETUNNEL_NO_ANIM=1, no color, ASCII mode,
+# no real tty, a narrow terminal, or a bash too old for namerefs.
+boot_sequence() {
+  [ -n "${BOOT_DONE:-}" ] && return
+  BOOT_DONE=1
+  [ "${NICETUNNEL_NO_ANIM:-0}" = 1 ] && return
+  [ "$COLOR" = 1 ] && [ "$ASCII" = 0 ] && [ -t 1 ] || return
+  [ "$(term_cols)" -ge 66 ] || return
+  [ "${BASH_VERSINFO[0]}" -gt 4 ] || { [ "${BASH_VERSINFO[0]}" -eq 4 ] && [ "${BASH_VERSINFO[1]}" -ge 3 ]; } || return
+
+  local word=NICETUNNEL r i c n idx pn line ch frames f step shown m mi
+  local -a ROW0=() ROW1=() ROW2=() ROW3=() ROW4=()
+  pn=${#PAL[@]}
+
+  printf '\033[H\033[2J\033[?25l'
+  echo
+
+  for r in 0 1 2 3 4; do
+    line=""
+    for ((i = 0; i < ${#word}; i++)); do line+="${GL[${word:i:1}$r]} "; done
+    n=${#line}
+    local -n rowref="ROW$r"
+    for ((c = 0; c < n; c++)); do
+      ch="${line:c:1}"
+      if [ "$ch" = "#" ]; then
+        if [ "$pn" -gt 0 ]; then
+          idx=$(( c * (pn - 1) / (n - 2) ))
+          [ "$idx" -ge "$pn" ] && idx=$((pn - 1))
+          rowref+=($'\033[38;5;'"${PAL[idx]}m${BLK}")
+        else
+          rowref+=("${A}${BLK}")
+        fi
+      else
+        rowref+=(" ")
+      fi
+    done
+  done
+
+  printf '\033[s'
+  frames=14
+  for ((f = 1; f <= frames; f++)); do
+    printf '\033[u'
+    step=$(( n * f / frames ))
+    for r in 0 1 2 3 4; do
+      local -n rr="ROW$r"
+      shown=""
+      for ((c = 0; c < step; c++)); do shown+="${rr[c]}"; done
+      printf '  %s%s\033[K\n' "$shown" "$NC"
+    done
+    sleep 0.02
+  done
+
+  printf '\033[u'
+  for r in 0 1 2 3 4; do
+    local -n rr="ROW$r"
+    shown=""
+    for ((c = 0; c < n; c++)); do shown+="${rr[c]}"; done
+    printf '  %s%s\033[K\n' "$shown" "$NC"
+  done
+
+  printf '  %s%s v%s%s  %sReverse, spoof and gaming tunnels for two servers%s\033[K\n' "$REV" "$A" "$VERSION" "$NC" "$DM" "$NC"
+  printf '  %smade by Arsham Smoke%s\033[K\n' "$DM" "$NC"
+
+  local -a msgs=("Linking Iran and Foreign relays" "Warming up the Rust engine" "Checking saved tunnels" "Ready")
+  mi=0
+  for m in "${msgs[@]}"; do
+    if [ "$pn" -gt 0 ]; then
+      printf '\r  \033[38;5;%sm%s %s%s\033[K' "${PAL[mi]}" "$CHK" "$m" "$NC"
+      mi=$(( (mi + 1) % pn ))
+    else
+      printf '\r  %s%s %s%s\033[K' "$GR" "$CHK" "$m" "$NC"
+    fi
+    sleep 0.12
+  done
+  printf '\n'
+  hr
+  echo
+  printf '\033[?25h'
+  sleep 0.1
 }
 
 # --------------------------------------------------------------------------
@@ -149,15 +236,34 @@ ask() {
 yesno() { ask "$1 [y/n]" "${2:-n}"; [[ "$REPLY" =~ ^[Yy] ]]; }
 pause() { printf '\n  %sPress Enter to continue...%s' "$DM" "$NC"; read -r _ <&3 || true; echo; }
 
+# _btn_color INDEX -> an SGR color sequence, cycling through the theme's
+# gradient (256-color) or a small fallback set (16-color / no truecolor).
+# This is what gives menu "buttons" their RGB look, in every theme.
+_btn_color() {
+  local i=$(( $1 < 0 ? 0 : $1 )) pn=${#PAL[@]}
+  if [ "$COLOR" = 1 ] && [ "$C256" = 1 ] && [ "$pn" -gt 0 ]; then
+    printf '\033[38;5;%sm' "${PAL[$(( i % pn ))]}"
+  elif [ "$COLOR" = 1 ]; then
+    local -a fb=("$A" "$GR" "$YL" "$RD")
+    printf '%s' "${fb[$(( i % 4 ))]}"
+  fi
+}
+
 _sel_draw() { # uses n lw maxd sel labels descs from select_menu
-  local j d
+  local j d bc chip lc line
   for ((j = 0; j < n; j++)); do
     d="${descs[j]:0:maxd}"
+    bc="$(_btn_color "$j")"
+    chip="${bc}${REV} ${keys[j]} ${NC}"
     if [ "$j" -eq "$sel" ]; then
-      printf '\033[2K  %s%s%s %s%-*s%s  %s%s%s\n' "$A" "$PTR" "$NC" "$A$BD" "$lw" "${labels[j]}" "$NC" "$A" "$d" "$NC"
+      lc="${A}${BD}"
+      printf -v line '  %s%s%s %s %s%-*s%s  %s%s%s' \
+        "$A" "$PTR" "$NC" "$chip" "$lc" "$lw" "${labels[j]}" "$NC" "$A" "$d" "$NC"
     else
-      printf '\033[2K    %-*s  %s%s%s\n' "$lw" "${labels[j]}" "$DM" "$d" "$NC"
+      printf -v line '    %s %-*s  %s%s%s' \
+        "$chip" "$lw" "${labels[j]}" "$DM" "$d" "$NC"
     fi
+    printf '\033[2K%s\n' "$line"
   done
   printf '\033[2K  %s%s move %s Enter select %s Esc back%s\n' "$DM" "$UPDN" "$DOT" "$DOT" "$NC"
 }
@@ -211,7 +317,7 @@ select_menu() {
   # plain numbered list (no terminal, or NICETUNNEL_SIMPLE=1)
   printf '%s?%s %s%s%s\n' "$A" "$NC" "$BD" "$q" "$NC"
   for ((i = 0; i < n; i++)); do
-    printf '    %s) %-*s  %s%s%s\n' "${keys[i]}" "$lw" "${labels[i]}" "$DM" "${descs[i]}" "$NC"
+    printf '    %s%s%s)%s %-*s  %s%s%s\n' "$(_btn_color "$i")" "$BD" "${keys[i]}" "$NC" "$lw" "${labels[i]}" "$DM" "${descs[i]}" "$NC"
   done
   while true; do
     ask "Choose" || return 1
@@ -1224,4 +1330,5 @@ if [ "$COLOR" = 1 ]; then
   trap 'printf "\033[?25h"' EXIT
   trap 'printf "\033[?25h\n"; stty sane <&3 2>/dev/null; exit 130' INT
 fi
+boot_sequence
 main_menu
