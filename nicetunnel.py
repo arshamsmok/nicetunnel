@@ -467,7 +467,13 @@ async def run_client(args):
             log.warning("timed out talking to %s:%d, retrying in %ds", args.server, args.bridge, delay)
         except Exception as exc:
             log.warning("%s, retrying in %ds", exc, delay)
-        await asyncio.sleep(delay)
+        # Jitter the actual wait by +/-25% of the backoff value, matching
+        # nicetunnel-rs. Without this, retries land on an exact, perfectly
+        # periodic clock tick (flat every 15.000s once backed off) - a
+        # needless "thundering herd" if several tunnels drop together, and a
+        # recognizable fixed-interval signature on the wire. The backoff
+        # schedule itself (and its 15s cap) is unchanged.
+        await asyncio.sleep(delay * random.uniform(0.75, 1.25))
         delay = min(delay * 2, 15)
 
 

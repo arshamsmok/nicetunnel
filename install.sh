@@ -8,7 +8,7 @@
 # downloading (handy when a server cannot reach GitHub):  bash install.sh
 set -euo pipefail
 
-GITHUB_USER="arshamsmok"   # <-- EDIT: your GitHub username
+GITHUB_USER="YOUR_GITHUB_USERNAME"   # <-- EDIT: your GitHub username
 GITHUB_REPO="nicetunnel"             # <-- EDIT only if your repository has another name
 REPO_RAW="${NICETUNNEL_RAW:-https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main}"
 
@@ -100,6 +100,15 @@ cat >"$UNIT_DIR/nicetunnel@.service" <<EOF
 Description=nicetunnel slot %i
 After=network-online.target
 Wants=network-online.target
+# If the process itself keeps exiting right away (bad config, a port stuck
+# in use, etc.) this stops the restart-every-3s loop after a short burst
+# instead of hammering forever: it gives up and marks the unit "failed" so
+# 'systemctl status' shows it, rather than silently retrying at a fixed,
+# easy-to-fingerprint cadence with no ceiling. A normal dropped connection
+# never reaches this - the engine's own reconnect loop (inside the process,
+# with backoff+jitter) handles that without the process ever exiting.
+StartLimitIntervalSec=60
+StartLimitBurst=8
 
 [Service]
 EnvironmentFile=$CONF_DIR/slot%i.env
