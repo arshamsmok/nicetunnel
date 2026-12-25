@@ -613,8 +613,90 @@ wiz_screen() { # step total
     "$A" "$BD" "$NC" "$DM" "$DOT" "$1" "$2" "$NC"
 }
 
+# --------------------------------------------------------------------------
+# Telegram notifications (shared config can also be consumed by the web panel)
+# --------------------------------------------------------------------------
+TELEGRAM_CONF="$CONF_DIR/telegram.env"
+telegram_load() {
+  TG_BOT_TOKEN=""; TG_CHAT_ID=""
+  [ -f "$TELEGRAM_CONF" ] && { # shellcheck disable=SC1090
+    . "$TELEGRAM_CONF"
+  }
+}
+telegram_configured() {
+  telegram_load
+  [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_ID" ]
+}
+telegram_send() {
+  local message="$1" response
+  telegram_configured || return 1
+  command -v curl >/dev/null 2>&1 || return 1
+  response="$(curl -fsS --connect-timeout 10 --max-time 25 \
+    -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+    --data-urlencode "chat_id=${TG_CHAT_ID}" \
+    --data-urlencode "text=${message}" \
+    --data-urlencode "disable_web_page_preview=true" 2>/dev/null)" || return 1
+  [[ "$response" == *'"ok":true'* ]]
+}
+telegram_send_slot_logs() {
+  local n="$1" lines
+  lines="$(journalctl -u "nicetunnel@$n" -n 35 --no-pager -o short-iso 2>&1 | tail -c 3500)"
+  telegram_send "NiceTunnel | $(hostname) | Tunnel $n logs\n\n${lines:-No log entries found.}"
+}
+telegram_menu() {
+  local token chat n
+  while true; do
+    header
+    telegram_load
+    if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_ID" ]; then
+      ok "  Telegram: configured (token hidden)"
+      kv "Chat ID" "$TG_CHAT_ID"
+    else
+      warn "  Telegram: not configured"
+    fi
+    echo
+    select_menu "Telegram Bot" \
+      "1|Configure bot|set bot token and chat ID" \
+      "2|Test message|send a test notification" \
+      "3|Send tunnel logs|send recent logs for a selected tunnel" \
+      "4|Disable bot|remove Telegram credentials" \
+      "0|Back|" || return 0
+    case "$SEL" in
+      1)
+        ask "Telegram Bot API token" "" || continue; token="$REPLY"
+        [[ "$token" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]] || { err "  Token format is not valid."; pause; continue; }
+        ask "Telegram chat ID (or group ID)" "$TG_CHAT_ID" || continue; chat="$REPLY"
+        [[ "$chat" =~ ^-?[0-9]+$ ]] || { err "  Chat ID must be numeric."; pause; continue; }
+        mkdir -p "$CONF_DIR" && chmod 700 "$CONF_DIR"
+        ( umask 077; printf 'TG_BOT_TOKEN=%q\nTG_CHAT_ID=%q\n' "$token" "$chat" >"$TELEGRAM_CONF" )
+        telegram_load
+        if telegram_send "NiceTunnel connected successfully on $(hostname)."; then ok "  Telegram configured and test message sent."; else err "  Could not send. Check token, chat ID, and that you started the bot with /start."; fi
+        pause ;;
+      2)
+        if telegram_send "NiceTunnel test message from $(hostname)."; then ok "  Test message sent."; else err "  Telegram is not configured or the API request failed."; fi
+        pause ;;
+      3)
+        local -a tg_opts=()
+        for n in $(list_slots); do tg_opts+=("$n|Tunnel $n|$(slot_state "$n")"); done
+        [ "${#tg_opts[@]}" -gt 0 ] || { warn "  No tunnels available."; pause; continue; }
+        tg_opts+=("0|Back|")
+        if select_menu "Which tunnel logs should be sent?" "${tg_opts[@]}"; then
+          [ "$SEL" = 0 ] || { telegram_send_slot_logs "$SEL" && ok "  Logs sent to Telegram." || err "  Could not send logs. Check Telegram settings."; }
+        fi
+        pause ;;
+      4)
+        ask "Type yes to disable Telegram notifications" "no" || continue
+        if [ "$REPLY" = yes ]; then rm -f "$TELEGRAM_CONF"; ok "  Telegram credentials removed."; fi
+        pause ;;
+      0) return 0 ;;
+    esac
+  done
+}
+
 create_tunnel() {
-  local type="" role="" slot="" bridge="" ports="" server_ip="" target="" token="" gen engine=python
+  # Optional first argument locks the server side from the main menu:
+  #   server = Iran server, client = Foreign server, empty = ask interactively.
+  local type="" role="${1:-}" slot="" bridge="" ports="" server_ip="" target="" token="" gen engine=python
   local transport="" tport="" peer="" spoofs="" lport="" forward="" cnt="" chk="" udp_ports=""
   local i=0 total kind msg="" item p saved=0
   local -a items open_ports steps
@@ -626,20 +708,26 @@ create_tunnel() {
   # local variables of create_tunnel).
   wiz_plan() {
     if [ "$type" = spoof ]; then
-      steps=(type role slot engine peer transport)
+      steps=(type)
+      [ -z "$role" ] && steps+=(role)
+      steps+=(slot engine peer transport)
       [ "$transport" = icmp ] || steps+=(tport)
       steps+=(spoofs)
       if [ "$role" = client ]; then steps+=(forward); else steps+=(lport); fi
       steps+=(token confirm)
     elif [ "$type" = gaming ]; then
-      steps=(type role slot bridge)
+      steps=(type)
+      [ -z "$role" ] && steps+=(role)
+      steps+=(slot bridge)
       if [ "$role" = client ]; then
         steps+=(serverip token target confirm)
       else
         steps+=(gports udpports token confirm)
       fi
     else
-      steps=(type role slot engine bridge)
+      steps=(type)
+      [ -z "$role" ] && steps+=(role)
+      steps+=(slot engine bridge)
       if [ "$role" = client ]; then
         steps+=(serverip token target confirm)
       else
@@ -877,10 +965,49 @@ create_tunnel() {
         fi
         if select_menu "Everything correct?" \
              "1|Create tunnel|save it and start it now" \
-             "2|Go back|change an answer" && [ "$SEL" = 1 ]; then
-          break
+             "2|Edit a setting|choose exactly which answer to change" \
+             "3|Previous step|go back one step" \
+             "0|Cancel|return without saving"; then
+          case "$SEL" in
+            1) break ;;
+            2)
+              local -a edit_opts=()
+              local j edit_label
+              for ((j=0; j<${#steps[@]}; j++)); do
+                [ "${steps[j]}" = confirm ] && continue
+                case "${steps[j]}" in
+                  type) edit_label="Tunnel type" ;;
+                  role) edit_label="Server side" ;;
+                  slot) edit_label="Slot number" ;;
+                  engine) edit_label="Engine" ;;
+                  bridge) edit_label="Bridge port" ;;
+                  ports) edit_label="Public ports" ;;
+                  gports) edit_label="Game TCP ports" ;;
+                  udpports) edit_label="Game UDP ports" ;;
+                  serverip) edit_label="Iran server IP" ;;
+                  peer) edit_label="Other server IP" ;;
+                  transport) edit_label="Packet type" ;;
+                  tport) edit_label="Tunnel port" ;;
+                  spoofs) edit_label="Source IP list" ;;
+                  lport) edit_label="Apps UDP port" ;;
+                  forward) edit_label="Forward destination" ;;
+                  token) edit_label="Tunnel token" ;;
+                  target) edit_label="Local target" ;;
+                  *) edit_label="${steps[j]}" ;;
+                esac
+                edit_opts+=("$j|$edit_label|change this value")
+              done
+              if select_menu "Choose the setting to edit" "${edit_opts[@]}"; then
+                i="$SEL"
+              fi
+              ;;
+            3) wiz_back ;;
+            0) return 0 ;;
+          esac
+        else
+          wiz_back
         fi
-        wiz_back ;;
+        ;;
     esac
   done
 
@@ -903,6 +1030,13 @@ create_tunnel() {
   systemctl enable "nicetunnel@$slot" >/dev/null 2>&1
   systemctl restart "nicetunnel@$slot"
   sleep 1
+  if telegram_configured; then
+    if [ "$(slot_state "$slot")" = active ]; then
+      telegram_send "NiceTunnel: tunnel $slot created and is active on $(hostname)." >/dev/null 2>&1 || true
+    else
+      telegram_send_slot_logs "$slot" >/dev/null 2>&1 || true
+    fi
+  fi
 
   header
   ok "$CHK Tunnel $slot created ($(role_name "$role") server) - state: $(slot_state "$slot")"
@@ -1282,24 +1416,28 @@ main_menu() {
     print_slots
     echo
     select_menu "What do you want to do?" \
-      "1|Create tunnel|TCP tunnel or spoof tunnel, Iran or foreign side" \
-      "2|Manage tunnels|start, stop, logs, delete" \
-      "3|Spoof tester|find out which fake source IPs get through" \
-      "4|Web panel|manage spoof tunnels from a browser" \
-      "5|Optimize server|turn on BBR congestion control" \
-      "6|Theme|change the colors of this menu" \
-      "7|Update|get the newest version from GitHub" \
-      "8|Uninstall|remove NiceTunnel and all tunnels" \
+      "1|Setup Iran|create the tunnel on the Iran server" \
+      "2|Setup Foreign|create the tunnel on the foreign server" \
+      "3|Manage tunnels|start, stop, logs, delete" \
+      "4|Spoof tester|find out which fake source IPs get through" \
+      "5|Web panel|manage spoof tunnels from a browser" \
+      "6|Telegram Bot|notifications and tunnel logs" \
+      "7|Optimize server|turn on BBR congestion control" \
+      "8|Theme|change the colors of this menu" \
+      "9|Update|get the newest version from GitHub" \
+      "10|Uninstall|remove NiceTunnel and all tunnels" \
       "0|Exit|" || continue
     case "$SEL" in
-      1) create_tunnel && pause ;;
-      2) manage_tunnel ;;
-      3) spoof_tester ;;
-      4) panel_menu ;;
-      5) optimize_server; pause ;;
-      6) theme_menu ;;
-      7) update_all; pause ;;
-      8) uninstall_all; pause ;;
+      1) create_tunnel server && pause ;;
+      2) create_tunnel client && pause ;;
+      3) manage_tunnel ;;
+      4) spoof_tester ;;
+      5) panel_menu ;;
+      6) telegram_menu ;;
+      7) optimize_server; pause ;;
+      8) theme_menu ;;
+      9) update_all; pause ;;
+      10) uninstall_all; pause ;;
       0) [ "$COLOR" = 1 ] && printf '\033[H\033[2J'; exit 0 ;;
     esac
   done
