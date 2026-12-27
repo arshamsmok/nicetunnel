@@ -2191,7 +2191,7 @@ html[dir=rtl] #app #top>div,html[dir=rtl] #app .nl-top>div{direction:rtl}
 }
 @media(max-width:640px){#bg .dust{display:none}#bg .silk{height:78%;top:9%}}
 @layer studio {
- :root{--ink:#e4edf7;--dim:#97adc5;--aqua:#51e4d2;--edge:#24384b;--deck:rgba(11,24,38,calc(.82 + var(--mist,.36)*.25));--base:#060e19;--soft:#102336}
+ :root{--ink:#e4edf7;--dim:#97adc5;--aqua:#51e4d2;--edge:#24384b;--deck:rgba(9,20,37,calc(.74 + var(--mist,.36)*.29));--base:#060e19;--soft:#102336}
  :root[data-theme=light]{--ink:#0c253d;--dim:#486079;--aqua:#007a78;--edge:#c7d6e3;--deck:#ffffffef;--base:#eaf1f7;--soft:#e3eff8}
  body{isolation:isolate;background:var(--base)!important;color:var(--ink)!important;font-variant-numeric:tabular-nums}
  #bg{background:radial-gradient(ellipse at 75% 34%,#13878c26,transparent 54%),var(--base)!important;opacity:1!important;overflow:hidden;pointer-events:none;z-index:-1!important}
@@ -2246,15 +2246,70 @@ html[dir=rtl] #app #top>div,html[dir=rtl] #app .nl-top>div{direction:rtl}
  @media(prefers-reduced-motion:reduce){.ntFlow,#splash{display:none!important}html:not(.lowmo) #app :is(.nl-card,.page.on,.tsec.on),.mdash{animation:none!important}}
  @media(max-width:880px){#app #dstats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
  @media(max-width:560px){#app #dstats .dc{padding:12px!important;min-height:130px!important}#app #dstats .dv{font-size:23px!important}#app #dstats .dk{font-size:12px!important;padding-inline-end:0!important}.ntMetric{display:none}#app .dgrid{gap:8px!important}.ntHead{padding:14px}.ntHead b{font-size:16px}.ntHead small{font-size:9px}.ntHead>div{max-width:72%}#app .nl-card{padding:22px!important}}
+ #bg{background:radial-gradient(ellipse at 0 12%,#cb176344,transparent 43%),radial-gradient(ellipse at 23% 89%,#6d32ee55,transparent 43%),radial-gradient(ellipse at 75% 12%,#155bd95c,transparent 48%),radial-gradient(ellipse at 100% 76%,#05c99547,transparent 44%),var(--base)!important}
+ #bg svg{opacity:.84}
+ #bg .ntFlow{background:color-mix(in srgb,var(--light) 22%,transparent)}
+ #bg .ntFlow i{background:linear-gradient(90deg,transparent,var(--light) 92%,white)!important}
+ [data-theme=light] #bg{opacity:.52!important}
+ .ntHead{background:linear-gradient(105deg,#171e40,#172e57 55%,#0c4144)!important}
+ .ntHead svg{color:#42eede!important}
+ #app #t-auto .sec{max-width:720px;margin:12px auto;width:100%;padding:clamp(16px,3vw,32px);position:relative;overflow:hidden}
+ #app #t-auto .sec::before{display:block!important;content:""!important;position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#fb488f,#995bfa,#288aff,#2efeba)!important}
+ .atTop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+ #app .atTop h2{margin:0}
+ #atPeer,#atCreate{width:100%;min-height:46px}
+ #atModes{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-top:18px}
+ #app #atModes button{background:var(--soft)!important;color:var(--dim)!important;-webkit-text-fill-color:var(--dim)!important;border:1px solid var(--edge)!important;padding:14px 2px!important;font-size:clamp(11px,2vw,14px)}
+ #app #atModes button[aria-pressed=true]{background:#103c48!important;border-color:#41e8d2!important;color:#8cfff3!important;-webkit-text-fill-color:#8cfff3!important}
+ #atRoute,#atHint,#atResult{font-size:13px;line-height:1.9;color:var(--dim)}
+ #atResult:not(:empty){white-space:pre-line;overflow-wrap:anywhere;margin-top:14px;background:var(--soft);border-radius:8px;padding:13px;color:var(--ink)}
+ #atHint:empty,#atResult:empty{display:none}
+ #app #atCreate:disabled{opacity:.5!important;cursor:not-allowed}
  @media(max-width:350px){#app #dstats{grid-template-columns:1fr!important}}
 }
 </style>
 <body>
-<div id="bg" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".8"><g opacity=".57"><ellipse cx="1110" cy="404" rx="30.0" ry="24.3" opacity="0.70"/><ellipse cx="1110" cy="404" rx="35.7" ry="28.9" opacity="0.68"/><ellipse cx="1110" cy="404" rx="42.5" ry="34.4" opacity="0.66"/><ellipse cx="1110" cy="404" rx="50.6" ry="40.9" opacity="0.65"/><ellipse cx="1110" cy="404" rx="60.2" ry="48.7" opacity="0.63"/><ellipse cx="1110" cy="404" rx="71.6" ry="58.0" opacity="0.61"/><ellipse cx="1110" cy="404" rx="85.2" ry="69.0" opacity="0.59"/><ellipse cx="1110" cy="404" rx="101.4" ry="82.1" opacity="0.57"/><ellipse cx="1110" cy="404" rx="120.6" ry="97.7" opacity="0.56"/><ellipse cx="1110" cy="404" rx="143.6" ry="116.3" opacity="0.54"/><ellipse cx="1110" cy="404" rx="170.8" ry="138.4" opacity="0.52"/><ellipse cx="1110" cy="404" rx="203.3" ry="164.7" opacity="0.50"/><ellipse cx="1110" cy="404" rx="241.9" ry="196.0" opacity="0.48"/><ellipse cx="1110" cy="404" rx="287.9" ry="233.2" opacity="0.47"/><ellipse cx="1110" cy="404" rx="342.6" ry="277.5" opacity="0.45"/><ellipse cx="1110" cy="404" rx="407.7" ry="330.2" opacity="0.43"/><ellipse cx="1110" cy="404" rx="485.1" ry="393.0" opacity="0.41"/><ellipse cx="1110" cy="404" rx="577.3" ry="467.6" opacity="0.39"/><ellipse cx="1110" cy="404" rx="687.0" ry="556.5" opacity="0.38"/><ellipse cx="1110" cy="404" rx="817.5" ry="662.2" opacity="0.36"/><ellipse cx="1110" cy="404" rx="972.9" ry="788.0" opacity="0.34"/><ellipse cx="1110" cy="404" rx="1157.7" ry="937.8" opacity="0.32"/><ellipse cx="1110" cy="404" rx="1377.7" ry="1115.9" opacity="0.30"/></g><path opacity=".22" d="M1140.0 404.0l1500.0 0.0"/><path opacity=".22" d="M1139.4 408.7l1471.2 237.0"/><path opacity=".22" d="M1137.7 413.2l1385.8 465.0"/><path opacity=".22" d="M1134.9 417.3l1247.2 675.0"/><path opacity=".22" d="M1131.2 421.0l1060.7 859.1"/><path opacity=".22" d="M1126.7 424.0l833.4 1010.2"/><path opacity=".22" d="M1121.5 426.2l574.0 1122.5"/><path opacity=".22" d="M1115.9 427.5l292.6 1191.7"/><path opacity=".22" d="M1110.0 428.0l0.0 1215.0"/><path opacity=".22" d="M1104.1 427.5l-292.6 1191.7"/><path opacity=".22" d="M1098.5 426.2l-574.0 1122.5"/><path opacity=".22" d="M1093.3 424.0l-833.4 1010.2"/><path opacity=".22" d="M1088.8 421.0l-1060.7 859.1"/><path opacity=".22" d="M1085.1 417.3l-1247.2 675.0"/><path opacity=".22" d="M1082.3 413.2l-1385.8 465.0"/><path opacity=".22" d="M1080.6 408.7l-1471.2 237.0"/><path opacity=".22" d="M1080.0 404.0l-1500.0 0.0"/><path opacity=".22" d="M1080.6 399.3l-1471.2 -237.0"/><path opacity=".22" d="M1082.3 394.8l-1385.8 -465.0"/><path opacity=".22" d="M1085.1 390.7l-1247.2 -675.0"/><path opacity=".22" d="M1088.8 387.0l-1060.7 -859.1"/><path opacity=".22" d="M1093.3 384.0l-833.4 -1010.2"/><path opacity=".22" d="M1098.5 381.8l-574.0 -1122.5"/><path opacity=".22" d="M1104.1 380.5l-292.6 -1191.7"/><path opacity=".22" d="M1110.0 380.0l-0.0 -1215.0"/><path opacity=".22" d="M1115.9 380.5l292.6 -1191.7"/><path opacity=".22" d="M1121.5 381.8l574.0 -1122.5"/><path opacity=".22" d="M1126.7 384.0l833.4 -1010.2"/><path opacity=".22" d="M1131.2 387.0l1060.7 -859.1"/><path opacity=".22" d="M1134.9 390.7l1247.2 -675.0"/><path opacity=".22" d="M1137.7 394.8l1385.8 -465.0"/><path opacity=".22" d="M1139.4 399.3l1471.2 -237.0"/></svg><span class="ntFlow" style="left:77%;top:45%;transform:rotate(0deg)"><i style="animation-delay:-0.0s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(180deg)"><i style="animation-delay:-1.23s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(153deg)"><i style="animation-delay:-2.46s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(202deg)"><i style="animation-delay:-3.69s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(48deg)"><i style="animation-delay:-4.92s"></i></span></div>
+<div id="bg" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <defs>
+      <linearGradient id="meshRGB" x1="0" y1=".2" x2="1" y2=".7">
+        <stop stop-color="#fa438e"/><stop offset=".23" stop-color="#ac67ff"/><stop offset=".48" stop-color="#4388ff"/><stop offset=".73" stop-color="#1beaff"/><stop offset="1" stop-color="#3effa8"/>
+      </linearGradient>
+    </defs>
+    <path id="meshLinks" stroke="url(#meshRGB)" stroke-width="1.1" opacity=".46"/>
+    <path id="meshDots" stroke="url(#meshRGB)" stroke-width="3.8" stroke-linecap="round"/>
+    <path id="meshHalo" stroke="url(#meshRGB)" stroke-width="14" stroke-linecap="round" opacity=".19"/>
+  </svg>
+</div>
 <div id="app">Loading...</div>
 <script>
 window.onerror=(m,u,l)=>{document.getElementById("app").textContent="JS error: "+m+" line "+l;};
 const $ = s => document.querySelector(s);
+// Generate the static wire mesh once. Only the narrow light strips move.
+function drawNetwork(){
+  let seed=97,links='',dots='',halo='',prev=[];
+  const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  for(let j=-1;j<11;j++){
+    const row=[];
+    for(let i=-1;i<16;i++){
+      const p=Math.round(i*102+random()*68)+' '+Math.round(j*98+random()*66);
+      for(const q of [row[row.length-1],prev[i+1],prev[i+2]])if(q)links+='M'+q+'L'+p;
+      row.push(p);dots+='M'+p+'h.1';
+      if(random()>.68)halo+='M'+p+'h.1';
+    }
+    prev=row;
+  }
+  $('#meshLinks').setAttribute('d',links);
+  $('#meshDots').setAttribute('d',dots);
+  $('#meshHalo').setAttribute('d',halo);
+  const bg=$('#bg');
+  for(const [x,y,angle,color] of [[0,28,14,'#ff4a9a'],[8,92,-29,'#ae78ff'],[55,54,-19,'#1defff'],[64,64,25,'#46ffbc']]){
+    const line=document.createElement('span');
+    line.className='ntFlow';line.style.cssText='left:'+x+'%;top:'+y+'%;transform:rotate('+angle+'deg);--light:'+color;
+    const pulse=document.createElement('i');pulse.style.animationDelay=-(y%5)+'s';line.appendChild(pulse);bg.appendChild(line);
+  }
+}
+drawNetwork();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang = localStorage.getItem('nt_lang') || 'en';
 const FA = {'Reverse tunnel':'تونل معکوس','Spoof tunnel':'تونل اسپوف','Settings':'تنظیمات','Account':'حساب کاربری','Language':'زبان','Apply':'اعمال','Save changes':'ذخیره تغییرات','Saved':'ذخیره شد','Current password':'رمز عبور فعلی','New password (empty = keep)':'رمز عبور جدید (خالی = بدون تغییر)','Changing the password logs out every other browser session.':'با تغییر رمز، سایر مرورگرها از پنل خارج می‌شوند.','Reverse TCP tunnels on this server':'تونل‌های معکوس TCP این سرور','Create reverse tunnel':'ساخت تونل معکوس','Iran (server: listens, forwards ports)':'ایران (سرور: گوش می‌دهد و پورت‌ها را منتقل می‌کند)','Foreign (client: connects to Iran)':'خارج (کلاینت: به ایران وصل می‌شود)','Bridge port (both sides)':'پورت پل (هر دو سر)','Ports to forward':'پورت‌های انتقالی','Iran server real IP':'آی‌پی واقعی سرور ایران','Kind':'نوع','No tunnel yet. Open Create to add one.':'هنوز تونلی نساخته‌اید.','Tunnel created. Token (copy it to the other server):':'تونل ساخته شد. توکن را به سرور مقابل منتقل کنید:','Total restarts':'مجموع راه‌اندازی مجدد','Active':'فعال','Down':'قطع','Memory used':'حافظه مصرفی','Logout':'خروج','Dashboard':'داشبورد','Tunnels':'تونل‌ها','Create':'ساخت','Monitoring':'پایش','Spoof tester':'تست اسپوف','Access tokens':'توکن‌های دسترسی','Logs':'لاگ‌ها','Logout':'خروج','Login':'ورود','Save password':'ذخیره رمز عبور','Password or access token':'رمز یا توکن دسترسی','Create admin password (min 10 chars)':'تعیین رمز عبور مدیر (حداقل ۱۰ نویسه)','Username':'نام کاربری','Password':'رمز عبور','CPU':'پردازنده','Memory':'حافظه','Disk':'دیسک','Uptime':'مدت فعالیت','CPU history':'تاریخچه پردازنده','Network download':'دریافت شبکه','Network upload':'ارسال شبکه','Tunnel status':'وضعیت تونل‌ها','Tunnel monitor':'پایش تونل‌ها','(auto refresh 3s)':'(نوسازی خودکار هر ۳ ثانیه)','Spoof tunnels on this server':'تونل‌های اسپوف این سرور','Create spoof tunnel':'ساخت تونل اسپوف','Create and connect':'ساخت و اتصال','Create token':'ساخت توکن','Person name':'نام شخص','Connect':'اتصال','Restart':'راه‌اندازی مجدد','Stop':'توقف','Start':'شروع','Delete':'حذف','Revoke':'بستن','Enable':'فعال‌سازی','Pause':'توقف موقت','Resume':'ادامه','Slot':'اسلات','Side':'سمت','Type:port':'نوع:پورت','Other server':'سرور مقابل','Other server real IP':'آی‌پی واقعی سرور مقابل','Source IPs':'آی‌پی‌های جعلی','Ports':'پورت‌ها','State':'وضعیت','Start test':'شروع تست','Refresh result':'به‌روزرسانی نتیجه','Mode':'حالت','Packet type':'نوع بسته','Port':'پورت','Logs':'لاگ‌ها','This server is':'این سرور است','Tunnel port (both sides)':'پورت تونل (هر دو سر)','Listen UDP port (apps send here)':'پورت UDP ورودی (برنامه‌ها اینجا می‌فرستند)','Forward to HOST:PORT':'ارسال به HOST:PORT','Fake source IPs (from Spoof tester)':'آی‌پی‌های جعلی (از تست اسپوف)','Token (empty = generate)':'توکن (خالی = ساخت خودکار)','Listen seconds (5-300)':'مدت گوش دادن (۵ تا ۳۰۰ ثانیه)','Fake source IPs to test':'آی‌پی‌های جعلی برای تست','Packets per address (1-10)':'تعداد بسته برای هر آدرس (۱ تا ۱۰)','Receive (run first)':'دریافت (اول اجرا شود)','Send (run second)':'ارسال (دوم اجرا شود)','Iran (entry: apps send UDP here)':'ایران (ورودی: برنامه‌ها UDP را اینجا می‌فرستند)','Foreign (exit: forwards to a UDP service)':'خارج (خروجی: به سرویس UDP وصل می‌کند)','active':'فعال','inactive':'غیرفعال','failed':'خطا','revoked':'بسته‌شده','paused':'متوقف','No tokens yet.':'هنوز توکنی نیست.','No spoof tunnel yet. Open Create to add one.':'هنوز تونلی نساخته‌اید.','Open Tunnels and click Logs on a tunnel.':'از بخش تونل‌ها روی لاگ یک تونل بزنید.','No test run yet.':'هنوز تستی اجرا نشده.','Give each person their own token. They log in with it in the Password field. Revoke a token to cut off that person immediately.':'برای هر نفر یک توکن جدا بسازید. با آن در فیلد رمز وارد می‌شود. با بستن توکن، دسترسی آن شخص فوراً قطع می‌شود.','Run Receive on the receiving server first, then Send on the sending server, with the same packet type and port. Copy the fake source IPs that arrived into "Create".':'اول Receive را روی سرور دریافت‌کننده و بعد Send را روی سرور ارسال‌کننده با همان نوع بسته و پورت اجرا کنید. آی‌پی‌های جعلی که رسیدند را در بخش ساخت کپی کنید.'};
@@ -2515,27 +2570,18 @@ function shell(){
   <div class="seg-bar"><button class="seg" data-s="rev">Reverse</button><button class="seg" data-s="auto">${L('Auto Tunnel','اوتو تانل')}</button><button class="seg" data-s="spoof">Spoof</button><button class="seg" data-s="gaming">${L("Gaming","گیمینگ")}</button></div>
   <div class="tsec" id="t-auto">
     <div class="sec glass">
-      <h2>${L('Auto Tunnel · Reverse','اوتو تانل · اتصال معکوس')}</h2>
-      <p>${L('Public entry here → same port on 127.0.0.1 at the second server. Update both panels first.','ورودی عمومی روی این سرور به همان پورت روی 127.0.0.1 سرور دوم وصل می‌شود. ابتدا هر دو پنل را به‌روز کنید.')}</p>
-      <div class="row">
-        <div><label for="atPeer">${L('Second server','سرور دوم')}</label><select id="atPeer"><option value="">${L('Enter address','ورود آدرس')}</option></select></div>
-        <div><label for="atIP">${L('This server · reachable IPv4','آی‌پی قابل دسترس این سرور')}</label><input id="atIP" dir="ltr" placeholder="IPv4"></div>
+      <div class="atTop"><h2>${L('Auto Tunnel','اوتو تانل')}</h2><button class="dlink" id="atAdd">+ ${L('Add server','افزودن سرور')}</button></div>
+      <label for="atPeer">${L('Destination server','سرور مقصد')}</label>
+      <select id="atPeer"><option value="">${L('Select a saved server','انتخاب از سرورهای ثبت‌شده')}</option></select>
+      <p id="atHint" class="dnote"></p>
+      <div id="atModes" role="group" aria-label="${L('Protocol','پروتکل')}" dir="ltr">
+        <button data-mode="tcp" aria-pressed="true">TCP</button>
+        <button data-mode="udp" aria-pressed="false">UDP</button>
+        <button data-mode="both" aria-pressed="false">TCP + UDP</button>
       </div>
-      <div id="atDirect" class="row">
-        <div><label for="atURL">${L('Second panel · HTTPS','آدرس پنل دوم · HTTPS')}</label><input id="atURL" dir="ltr" placeholder="203.0.113.8:8787/path"></div>
-        <div><label for="atKey">${L('Full API key · used once','کلید API با دسترسی کامل · بدون ذخیره')}</label><input id="atKey" type="password" autocomplete="off" dir="ltr" placeholder="nt_…"></div>
-      </div>
-      <div class="row">
-        <div><label for="atMode">${L('Forwarded traffic','پروتکل سرویس')}</label><select id="atMode"><option value="tcp">TCP</option><option value="udp">UDP</option><option value="both">TCP + UDP</option></select></div>
-        <div><label for="atEngine">${L('Core','هسته')}</label><select id="atEngine"><option value="python">Python</option><option value="rust">Rust</option></select></div>
-        <div><label for="atBridge">${L('Bridge · TCP','پورت ارتباط · TCP')}</label><input type="number" min="1" max="65535" id="atBridge" value="7000"></div>
-        <div><label for="atPort">${L('Service port','پورت سرویس')}</label><input type="number" min="1" max="65535" id="atPort" value="8443"></div>
-      </div>
-      <div class="row"><div><label for="atToken">${L('Shared secret · blank to generate','رمز مشترک · برای تولید خودکار خالی بگذارید')}</label><input id="atToken" type="password" dir="ltr" autocomplete="new-password" placeholder="${L('Optional · 16+ characters','اختیاری · حداقل ۱۶ کاراکتر')}"></div></div>
-      <p>${L('Suggested ports are editable. Check the destination service and firewall.','پورت‌های پیشنهادی قابل تغییرند. سرویس مقصد و فایروال را بررسی کنید.')}</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="atCheck">${L('Check setup','بررسی قبل از ساخت')}</button><button class="primary" id="atCreate">${L('Create on both servers','ساخت روی هر دو سرور')}</button></div>
-      <div id="atResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px"></div>
-      <details id="atSecret" hidden><summary>${L('Reveal shared secret','نمایش رمز مشترک')}</summary><code dir="ltr" style="overflow-wrap:anywhere"></code></details>
+      <p id="atRoute"></p>
+      <button class="primary" id="atCreate" disabled>${L('Create tunnel','ساخت تانل')}</button>
+      <div id="atResult" role="status"></div>
     </div>
   </div>
   <div class="tsec" id="t-rev">
@@ -2614,9 +2660,9 @@ function shell(){
   </div>
   <div class="page" id="p-srv">
     <div class="dpanel"><div class="dph"><div><h3>${L("Servers","سرورها")}</h3><p>${L("Other NiceTunnel panels you manage from here.","پنل‌های دیگر نایس‌تانل که از اینجا مدیریت می‌کنید.")}</p></div><button class="dlink" id="srvadd">+ ${L("Add server","افزودن سرور")}</button></div>
-      <div id="srvform" class="srvform hide"><div class="efg"><div class="ef"><label>${L("Name","نام")}</label><input id="srvname" placeholder="Frankfurt"></div><div class="ef"><label>${L("Panel address","آدرس پنل")}</label><input id="srvurl" dir="ltr" placeholder="https://1.2.3.4:45152/k-abc123"></div><div class="ef"><label>${L("API key","کلید API")}</label><input id="srvkey" dir="ltr" placeholder="nt_..." autocomplete="off"></div></div><div class="nact"><button class="ok" id="srvsave">${L("Connect","اتصال")}</button> <span id="srvmsg" class="dnote"></span></div><p class="dnote">${L("Create the key on the other panel under Servers → Connect this server.","کلید را روی پنل مقابل در بخش سرورها ← «اتصال این سرور» بسازید.")}</p></div>
+      <div id="srvform" class="srvform hide"><div class="efg"><div class="ef"><label>${L("Name","نام")}</label><input id="srvname" placeholder="Frankfurt"></div><div class="ef"><label>${L("Panel address","آدرس پنل")}</label><input id="srvurl" dir="ltr" placeholder="https://1.2.3.4:45152/k-abc123"></div><div class="ef"><label>${L("API key","کلید API")}</label><input id="srvkey" type="password" dir="ltr" placeholder="nt_..." autocomplete="off"></div></div><div class="nact"><button class="ok" id="srvsave">${L("Connect","اتصال")}</button> <span id="srvmsg" class="dnote"></span></div><p class="dnote">${L("For Auto Tunnel use HTTPS and a key with create permission from the other panel.","برای اوتو تانل، آدرس HTTPS بدهید و در پنل دوم از بخش «اتصال این سرور» کلیدی با مجوز ساخت تانل بسازید.")}</p></div>
       <div id="srvlist"></div></div>
-    <div class="dpanel"><div class="dph"><div><h3>${L("Connect this server","اتصال این سرور")}</h3><p>${L("Let another NiceTunnel panel see and manage this server. The key allows stats, start/stop/restart and logs only.","به پنل دیگری اجازه دهید این سرور را ببیند و مدیریت کند. کلید فقط آمار، شروع/توقف/راه‌اندازی مجدد و لاگ را اجازه می‌دهد.")}</p></div></div>
+    <div class="dpanel"><div class="dph"><div><h3>${L("Connect this server","اتصال این سرور")}</h3><p>${L("Let another NiceTunnel panel see and manage this server. Enable create permission for Auto Tunnel.","به پنل دیگری اجازه دهید این سرور را ببیند و مدیریت کند. برای اوتو تانل مجوز ساخت و حذف تانل را فعال کنید.")}</p></div></div>
       <div class="pa"><p>${L("This panel's address:","آدرس این پنل:")}</p><code class="scode" id="srvaddr" style="direction:ltr;display:block;word-break:break-all"></code><div class="row2"><button class="sm" id="srvaddrcopy">${L("Copy","کپی")}</button></div>
         <div class="row2" style="margin-top:16px"><input id="keyname" placeholder="${L("Key name (e.g. main panel)","نام کلید (مثلاً پنل اصلی)")}"><button class="ok" id="keymake">${L("Create key","ساخت کلید")}</button></div>
         <div class="row2" style="margin-top:8px"><input id="keyips" dir="ltr" placeholder="${L("Allowed addresses (optional), e.g. 1.2.3.4","آدرس‌های مجاز (اختیاری)، مثلاً 1.2.3.4")}"></div>
@@ -3069,12 +3115,20 @@ function srvCard(name,url,ok,st,slots,id,errTxt,t){
   const rate=st?fmtR((st.rx_rate||0)+(st.tx_rate||0)).join(' '):'—';
   return `<div class="scard"><div class="sch"><span class="sdot ${ok?'on':'off'}"></span><div class="tm"><b>${esc(name)}${id?'':`<em class="tg">${L('This server','سرور فعلی')}</em>`}</b><span>${esc(url||'')}${ok||!id?'':' · '+L('offline','آفلاین')+(errTxt?' · '+esc(errTxt).slice(0,60):'')+(t?' · '+L('last seen','آخرین دیدار')+' '+ago(t):'')}</span></div><div class="tp ${ok?'active':'failed'}">${ok?L('Online','آنلاین'):L('Offline','آفلاین')}</div></div>
    ${st?`<div class="sgr"><div>${mbar('CPU',st.cpu)}${mbar('RAM',st.mem_pct)}${mbar('Disk',st.disk_pct)}</div><div class="sinfo"><span>${L('Tunnels','تونل‌ها')}<b>${act} / ${sl.length}</b></span><span>${L('Throughput','ترافیک')}<b>${rate}</b></span><span>${L('Uptime','مدت فعالیت')}<b><bdi dir="ltr">${fmtUp(st.uptime)}</bdi></b></span></div></div>`:''}
-   <div class="tact"><button class="sm" onclick="srvToggle('${id||'local'}')">${open?L('Hide tunnels','بستن تونل‌ها'):L('Tunnels','تونل‌ها')} (${sl.length})</button>${id?`<a class="sm lnk" href="${esc(url)}" target="_blank" rel="noopener">${L('Open panel','باز کردن پنل')} ↗</a><button class="sm danger" onclick="srvDel('${id}')">${L('Remove','حذف')}</button>`:''}</div>
+   <div class="tact"><button class="sm" onclick="srvToggle('${id||'local'}')">${open?L('Hide tunnels','بستن تونل‌ها'):L('Tunnels','تونل‌ها')} (${sl.length})</button>${id?`<button class="sm" onclick="openSavedAuto('${id}')">${L('Auto Tunnel','اوتو تانل')}</button><a class="sm lnk" href="${esc(url)}" target="_blank" rel="noopener">${L('Open panel','باز کردن پنل')} ↗</a><button class="sm danger" onclick="srvDel('${id}')">${L('Remove','حذف')}</button>`:''}</div>
    ${open?`<div class="srows">${sl.length?sl.map(s=>`<div class="tr" style="cursor:default"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em></b><span>${esc(slotDetail(s))}</span>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}</div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div>${id?`<div class="tact" style="margin:0;padding:0;border:0"><button class="sm" onclick="srvAct('${id}',${s.slot},'start')">${L('Connect','اتصال')}</button><button class="sm" onclick="srvAct('${id}',${s.slot},'restart')">${L('Restart','راه‌اندازی مجدد')}</button><button class="sm" onclick="srvAct('${id}',${s.slot},'stop')">${L('Stop','توقف')}</button><button class="sm" onclick="srvLogs('${id}',${s.slot})">${L('Logs','لاگ')}</button></div>`:`<button class="sm" onclick="openDetail(${s.slot})">${L('Details','جزئیات')}</button>`}</div>`).join(''):`<div class="dempty">${L('No tunnels.','تونلی نیست.')}</div>`}</div>`:''}</div>`;
 }
 function srvRender(){
   const el=$('#srvlist'); if(!el) return; const st=window._st||{}, fl=window._fleet||[];
   el.innerHTML=srvCard(st.hostname||L('This server','سرور فعلی'), st.ip||'', true, st, window._slots||[], '', '', 0)+fl.map(f=>srvCard(f.name,f.url,f.ok,f.stats,f.slots,f.id,f.err,f.t)).join('')+(fl.length?'':`<div class="dempty">${L('No other servers yet. Add one to see it on the map and manage its tunnels from here.','هنوز سرور دیگری اضافه نشده. اضافه کنید تا روی نقشه ببینید و تونل‌هایش را از اینجا مدیریت کنید.')}</div>`);
+}
+function openSavedAuto(id){
+  go('auto');fillAuto();
+  const peer=$('#atPeer'), f=(window._fleet||[]).find(s=>s.id===id);
+  if(!f||peer.disabled)return;
+  const reason=autoReason(f);
+  peer.value=reason?'':id;peer.onchange();
+  if(reason)$('#atHint').textContent=f.name+' · '+reason;
 }
 function srvToggle(id){ _srvOpen.has(id)?_srvOpen.delete(id):_srvOpen.add(id); srvRender(); }
 async function srvDel(id){ if(!confirm(L('Remove this server from the panel? Its tunnels keep running.','این سرور از پنل حذف شود؟ تونل‌هایش به کار خود ادامه می‌دهند.'))) return; await apiX('/api/servers/delete',{id}); _srvOpen.delete(id); await refreshFleet(); _dsig=''; }
@@ -3207,55 +3261,64 @@ async function act(n, a){ try { const r = await api(`/api/slot/${n}/${a}`, {}); 
 async function del(n){ if(!confirm('Delete tunnel '+n+'?')) return; try { await api(`/api/slot/${n}/delete`, {}); refresh(); } catch(e){ msg(e.message,false);} }
 async function logs(n){ try { const r = await api(`/api/slot/${n}/logs`); logSlot = n; go('spoof'); sub('logs'); $('#logbox').textContent = r.logs || '(no logs)'; } catch(e){ msg(e.message,false);} }
 /* ===== v7 frontend: pairs, limits, auto-repair, activity, encrypted backups ===== */
-function setupAuto(){
-  const peer=$('#atPeer'), mode=$('#atMode'), engine=$('#atEngine');
-  peer.onchange=()=>{ $('#atDirect').style.display=peer.value?'none':''; };
-  mode.onchange=()=>{
-    const tcp=mode.value==='tcp';
-    engine.disabled=!tcp;
-    engine.value=tcp?'python':'rust';
-    const [bridge,port]={tcp:[7000,8443],udp:[7001,19132],both:[7002,27015]}[mode.value];
-    $('#atBridge').value=String(bridge); $('#atPort').value=String(port);
-  };
-  async function submit(check){
-    const result=$('#atResult'), secret=$('#atSecret'), val=id=>$('#at'+id).value.trim();
-    const body={server_id:peer.value,url:peer.value?'':val('URL'),key:peer.value?'':val('Key'),ip:val('IP'),mode:mode.value,engine:engine.value,bridge:val('Bridge'),port:val('Port'),token:val('Token')};
-    if(!check&&!confirm(L('Expose the local port and start both services?','پورت ورودی عمومی شود و هر دو سرویس اجرا شوند؟')+' '+body.mode.toUpperCase()+' / '+body.port))return;
-    const controls=[...document.querySelectorAll('#t-auto input,#t-auto select,#t-auto button')];
-    controls.forEach(x=>x.disabled=true);
-    secret.hidden=true; secret.open=false; secret.querySelector('code').textContent='';
-    result.textContent=L('Checking both servers…','در حال بررسی دو سرور…');
-    try{
-      const r=await api('/api/auto/'+(check?'preview':'create'),body);
-      result.textContent=[check?L('Checks passed · nothing created','بررسی موفق بود · چیزی ساخته نشد'):L('Services started · verify traffic separately','سرویس‌ها اجرا شدند · عبور ترافیک را جداگانه بررسی کنید'),
-        (r.mode==='both'?'TCP + UDP':r.mode.toUpperCase())+' · '+r.ip+':'+r.port+' → '+r.host+' / 127.0.0.1:'+r.port,
-        'Bridge TCP '+r.bridge+' · '+r.engine,
-        L('Local','محلی')+' · '+(r.local.unit||'')+' '+r.local.core,
-        L('Remote','مقابل')+' · '+(r.remote.unit||'')+' '+r.remote.core].join('\n');
-      if(!check){
-        secret.querySelector('code').textContent=r.token; secret.hidden=false;
-        $('#atKey').value=$('#atToken').value=''; refresh();
-      }
-    }catch(e){result.textContent=L('Error · ','خطا · ')+e.message;}
-    finally{controls.forEach(x=>x.disabled=false);engine.disabled=mode.value!=='tcp';}
+function autoReason(f){
+  if(!/^https:\/\//i.test(f.url||''))return 'HTTPS '+L('required','لازم است');
+  if(f.perm!=='full')return L('No create permission','بدون مجوز ساخت');
+  if(f.checked&&!f.ok)return L('Offline','آفلاین');
+  return '';
+}
+function fillAuto(){
+  const el=$('#atPeer');
+  if(!el||el.disabled)return;
+  const list=window._fleet||[];
+  const choices=list.map(f=>[f.id,f.name,autoReason(f)]);
+  const sig=JSON.stringify(choices);
+  if(sig===el.dataset.signature)return;
+  const old=el.value;
+  el.options.length=1;
+  for(const [id,name,why] of choices){
+    const opt=new Option(name+(why?' · '+why:''),id);
+    opt.disabled=!!why;el.add(opt);
   }
-  $('#atCheck').onclick=()=>submit(true); $('#atCreate').onclick=()=>submit(false);
+  el.dataset.signature=sig;
+  el.value=choices.some(([id,,why])=>id===old&&!why)?old:'';
+  $('#atHint').textContent=!list.length?L('Add your other panel in Servers first.','اول پنل دوم را در بخش سرورها اضافه کنید.'):
+    choices.some(x=>!x[2])?'':L('Use an online HTTPS panel with permission to create tunnels.','سرور باید آنلاین و دارای HTTPS و مجوز ساخت تانل باشد.');
+  el.onchange();
+}
+function setupAuto(){
+  const peer=$('#atPeer'), create=$('#atCreate'), out=$('#atResult');
+  const modes=[...document.querySelectorAll('#atModes button')];
+  let mode='tcp',busy=false;
+  function sync(){
+    const port={tcp:8443,udp:19132,both:27015}[mode];
+    $('#atRoute').textContent=L('Public port '+port+' forwards to the same service port on the destination.','پورت عمومی '+port+' به همین پورت روی سرور مقصد وصل می‌شود.');
+    create.disabled=busy||!peer.value;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.mode)));
+  }
+  peer.onchange=sync;
+  modes.forEach(b=>b.onclick=()=>{mode=b.dataset.mode;sync();});
+  $('#atAdd').onclick=()=>{go('srv');$('#srvform').classList.remove('hide');$('#srvname').focus();};
+  create.onclick=async()=>{
+    if(busy||!peer.value)return;
+    const name=peer.selectedOptions[0].textContent;
+    busy=true;peer.disabled=true;modes.forEach(b=>b.disabled=true);sync();
+    out.textContent=L('Checking both servers and starting services…','در حال بررسی دو سرور و اجرای سرویس‌ها…');
+    try{
+      const r=await api('/api/auto/create',{server_id:peer.value,mode});
+      out.textContent=[L('Services started','سرویس‌ها اجرا شدند')+' · '+name,
+        (r.mode==='both'?'TCP + UDP':r.mode.toUpperCase())+' · '+r.ip+':'+r.port+' → '+r.host+' / 127.0.0.1:'+r.port,
+        'Bridge TCP '+r.bridge+' · '+r.engine+' · #'+r.local.slot+' ↔ #'+r.remote.slot,
+        L('Check the destination service and firewall.','سرویس مقصد و فایروال را بررسی کنید.')].join('\n');
+      refresh();
+    }catch(e){out.textContent=L('Error · ','خطا · ')+e.message;}
+    finally{busy=false;peer.disabled=false;modes.forEach(b=>b.disabled=false);fillAuto();sync();}
+  };
+  sync();fillAuto();
 }
 function pairFill(){
   const fl=(window._fleet||[]).filter(f=>f.ok&&f.perm==='full');
-  const peer=$('#atPeer');
-  if(peer&&!peer.disabled){
-    const items=fl.filter(f=>f.url.startsWith('https://'));
-    const opts=JSON.stringify(items.map(f=>[f.id,f.name]));
-    if(peer.dataset.opts!==opts){
-      const old=peer.value;
-      peer.options.length=1;
-      items.forEach(f=>peer.add(new Option(f.name,f.id)));
-      peer.value=items.some(f=>f.id===old)?old:'';
-      peer.dataset.opts=opts; peer.onchange();
-    }
-    if(!$('#atIP').dataset.init&&window._st?.ip){ $('#atIP').dataset.init='1'; if(!$('#atIP').value)$('#atIP').value=window._st.ip; }
-  }
+  fillAuto();
   const opts='<option value="">'+L('This server only','فقط این سرور')+'</option>'+fl.map(f=>`<option value="${f.id}">${L('This server + ','این سرور + ')}${esc(f.name)}</option>`).join('');
   ['rpair','spair','gpair'].forEach(id=>{ const e=$('#'+id); if(e&&e.dataset.o!==opts){ const v=e.value; e.innerHTML=opts; e.dataset.o=opts; e.value=[...e.options].some(o=>o.value===v)?v:''; } });
   pairLayout();
@@ -4878,39 +4941,47 @@ def auto_client(d, check_only):
     return auto_start(kind, clean, check_only)
 
 
+AUTO_PORTS = {"tcp": (7000, 8443), "udp": (7001, 19132), "both": (7002, 27015)}
+
+
+def auto_bridge(start):
+    for port in range(start, start + 32):
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+                sock.bind(("0.0.0.0", port))
+            return port
+        except OSError:
+            continue
+    raise ValueError("No free bridge port in %d–%d" % (start, start + 31))
+
+
 def auto_pair(d, check_only):
-    if d.get("server_id"):
-        srv = find_server(str(d["server_id"]))
-        if not srv:
-            raise ValueError("Unknown server")
-    else:
-        url = str(d.get("url", "")).strip()
-        key = str(d.get("key", "")).strip()
-        if not re.fullmatch(r"nt_[A-Za-z0-9_-]{20,90}", key):
-            raise ValueError("Enter a full-access NiceTunnel API key")
-        srv = {"url": url if "://" in url else "https://" + url, "key": key}
+    srv = find_server(str(d.get("server_id", "")))
+    if not srv:
+        raise ValueError("Select a server registered in Servers")
     parsed = parse_srv_url(srv["url"])
     if not parsed or parsed[0] != "https":
-        raise ValueError("Use the HTTPS address of the second panel, including port and path")
+        raise ValueError("HTTPS is required for Auto Tunnel")
     mode = d.get("mode")
-    if mode not in ("tcp", "udp", "both"):
+    if not isinstance(mode, str) or mode not in AUTO_PORTS:
         raise ValueError("Invalid protocol")
     kind = "reverse" if mode == "tcp" else "gaming"
-    engine = d.get("engine", "python") if mode == "tcp" else "rust"
-    if engine not in ("rust", "python"):
-        raise ValueError("Invalid core")
-    bridge, port = str(d.get("bridge", "")), str(d.get("port", ""))
-    for value in (bridge, port):
-        if not re.fullmatch("[1-9][0-9]{0,4}", value) or int(value) > 65535:
-            raise ValueError("Ports must be 1–65535")
-    if port == bridge:
-        raise ValueError("Use distinct bridge and service ports")
-    ip = str(d.get("ip", "")).strip() or public_ip_guess()
+    start, port = AUTO_PORTS[mode]
+    bridge = auto_bridge(start)
+    port = str(port)
+    ip = str(load_panel_conf().get("host") or "").strip()
+    if not valid_ipv4(ip) or not ipaddress.ip_address(ip).is_global:
+        ip = public_ip_guess()
+        if not valid_ipv4(ip) or not ipaddress.ip_address(ip).is_global:
+            ip = public_ip_detect()
     if not valid_ipv4(ip) or ipaddress.ip_address(ip).is_loopback or ip in (parsed[1], "0.0.0.0"):
-        raise ValueError("Enter this server's reachable IPv4 address")
+        raise ValueError("Check the local panel's reachable IPv4 address")
+    engine = "python" if mode == "tcp" else "rust"
+    if engine == "python" and not (os.path.isfile(ENGINE) and os.access(ENGINE, os.R_OK)):
+        engine = "rust"
     validate = validate_reverse if kind == "reverse" else validate_gaming
     clean, err = validate(dict(role="server", bridge=bridge, engine=engine,
-                               token=str(d.get("token", "")).strip() or secrets.token_hex(24),
+                               token=secrets.token_hex(24),
                                ports=port if mode != "udp" else "",
                                udp_ports=port if mode != "tcp" else ""))
     if err:
@@ -4922,7 +4993,14 @@ def auto_pair(d, check_only):
         if not isinstance(r, dict) or not r.get("ok") or not r.get("core"):
             raise ValueError("Update both panels and verify the API key")
         return r
-    there = peer("check")
+    try:
+        there = peer("check")
+    except RemoteError as exc:
+        if engine != "python" or "Missing or inaccessible core" not in str(exc) or not rust_available():
+            raise
+        engine = clean["engine"] = client["engine"] = "rust"
+        here = auto_start(kind, clean, True)
+        there = peer("check")
     if not check_only:
         here = auto_start(kind, clean)
         try:
@@ -4934,7 +5012,7 @@ def auto_pair(d, check_only):
                 auto_remove(here["slot"], clean["token"])
             raise ValueError("Local slot removed. Check remote slots before retrying: " + str(exc))
     return dict(ok=True, local=here, remote=there, ip=ip, host=parsed[1], mode=mode,
-                engine=engine, bridge=bridge, port=port, token="" if check_only else clean["token"])
+                engine=engine, bridge=bridge, port=port)
 
 
 def pair_create(d):
