@@ -565,7 +565,7 @@ PAGE = r"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NiceTunnel Panel</title>
 <style>
-@layer acrylic,depth,controls;
+@layer studio,acrylic,depth,controls;
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:system-ui,Segoe UI,sans-serif;color:#e8ecff;background:#070b1a;overflow-x:hidden}
@@ -594,7 +594,7 @@ body{font-family:system-ui,Segoe UI,sans-serif;color:#e8ecff;background:#070b1a;
 #top{padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 #top h1{margin:0;font-size:19px}
 .page{display:none;flex-direction:column;gap:16px}.page.on{display:flex}
- .seg-bar{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);align-self:flex-start}
+ .seg-bar{flex-wrap:wrap;max-width:100%;display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);align-self:flex-start}
  .seg{padding:8px 18px;border-radius:9px;border:0;background:none;color:#c9d2ff;cursor:pointer;font-size:13px;font-family:inherit}
  .seg.on{background:linear-gradient(135deg,#4f46e5,#0891b2);color:#fff}
  .tsec{display:none;flex-direction:column;gap:16px}.tsec.on{display:flex}
@@ -2190,49 +2190,67 @@ html[dir=rtl] #app #top>div,html[dir=rtl] #app .nl-top>div{direction:rtl}
  html:not(.lowmo) #bg .dust{animation:ntFloat 14s ease-in-out -6s infinite alternate}
 }
 @media(max-width:640px){#bg .dust{display:none}#bg .silk{height:78%;top:9%}}
+@layer studio {
+ :root{--ink:#e4edf7;--dim:#97adc5;--aqua:#51e4d2;--edge:#24384b;--deck:rgba(11,24,38,calc(.82 + var(--mist,.36)*.25));--base:#060e19;--soft:#102336}
+ :root[data-theme=light]{--ink:#0c253d;--dim:#486079;--aqua:#007a78;--edge:#c7d6e3;--deck:#ffffffef;--base:#eaf1f7;--soft:#e3eff8}
+ body{isolation:isolate;background:var(--base)!important;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+ #bg{background:radial-gradient(ellipse at 75% 34%,#13878c26,transparent 54%),var(--base)!important;opacity:1!important;overflow:hidden;pointer-events:none;z-index:-1!important}
+ #bg::before,#bg::after,#grid,.nl::before,.nl::after,#app :is(.dc,.nl-card,.sec,.dpanel,.glass,.social-icon)::before,#app :is(.dc,.nl-card,.sec,.dpanel,.glass,.social-icon)::after{display:none!important;content:none!important}
+ #bg svg{position:absolute;inset:0;width:100%;height:100%;color:var(--aqua);opacity:.48}
+ #app .nl{background:transparent!important}
+ #app .nl-main{padding:85px 16px 44px!important}
+ #app :is(#side,#top,#foot,.dc,.dpanel,.sec,.card,.nl-card,.dmb,#fly),.dmb{
+ background:var(--deck)!important;border:1px solid var(--edge)!important;border-radius:13px!important;box-shadow:0 5px 14px #02091910!important;color:var(--ink)!important;transform:none!important;filter:none!important}
+ #app :is(#side,#top,#foot,.dc,.dpanel,.sec,.card,.nl-card,.glass,.nl-top,.nav,.profile,button,input,select,.tr,.seg-bar,.nl-seg,.tab),#splash{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ #app :is(#fly,.dmb),.dmb,#aero{backdrop-filter:blur(var(--frost))!important;background:var(--deck)!important}
+ #app :is(.nl-card,.dc,.profile,.social-icon,.gem,.nl-title,.brand,.nav,.live,.social-icon svg,.glint,button,.nm,.dk,.dv,.dv small,.dk svg){filter:none!important;text-shadow:none!important;transform:none!important;animation:none!important}
+ #app :is(.nav,.seg,.tab,button,.social-icon,input,select,.nl-chip,.profile,.tr){border-radius:8px!important;box-shadow:none!important;transition:background-color .15s,border-color .15s,color .15s!important}
+ #app :is(.nav.on,.seg.on,.tab.on,.nl-seg button.on){background:var(--soft)!important;color:var(--aqua)!important;-webkit-text-fill-color:var(--aqua)!important;border-color:var(--edge)!important}
+ #side .nav.on::after{background:var(--aqua)!important}
+ #app .nav.on{box-shadow:inset 0 -2px var(--aqua)!important}
+ #app :is(.nl-go,button.primary){background:#53e2ce!important;color:#072124!important;-webkit-text-fill-color:#072124!important;font-weight:700!important;border:0!important}
+ #app :is(.nl-go,button.primary):enabled:hover{background:#85f5df!important}
+ #app :is(.nl-title,.dv,.dk,.nm,.brand div,#ttl,h2,h3){background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}
+ #app :is(.nl-sub,.dk,.ds,.dv small,#host,.nl-f label){color:var(--dim)!important;-webkit-text-fill-color:var(--dim)!important}
+ #app .nl-card{max-width:396px;padding:28px!important}
+ #app .nl-card>.ntmark{display:block;margin:0 auto 12px}
+ #app .nl-title{font-size:26px!important;letter-spacing:0!important}
+ #app .nl-in input{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--edge)!important}
+ #app :is(input,select,button):focus-visible{outline:2px solid var(--aqua)!important;outline-offset:2px}
+ #app .dgrid,#app #p-dash,#app .dtwo{gap:14px!important}
+ #app #dstats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #app #dstats .dc{padding:17px!important;min-height:144px!important;text-align:start!important;display:block!important;grid-column:auto!important;overflow:hidden}
+ #app #dstats .dc :is(.dk,.dv,.ds,.dm){padding-inline:0!important;margin-inline:0!important;text-align:start!important}
+ #app #dstats .dk{font-size:13px!important;font-weight:500!important;min-height:27px!important;padding-inline-end:28px!important}
+ #app #dstats .dv{font-size:29px!important;font-weight:600!important;line-height:1.22!important}
+ #app #dstats .dv small{font-size:13px!important}
+ #app #dstats .dc:hover{border-color:var(--aqua)!important}
+ .ntMetric{position:absolute;inset-inline-end:16px;top:16px;width:21px;height:21px;color:var(--aqua)}
+ #map{background:#081725!important;border-radius:9px!important}
+ #map .dn{fill:#ddecf9!important}#map .dn2{fill:#9cb7cd!important}
+ #splash{background:#061222!important;pointer-events:none!important;transition:opacity .22s!important}
+ #splash b{background:none!important;-webkit-text-fill-color:#e4edf7!important}
+ #splash .sl{filter:none!important}
+ .ntFlow{position:absolute;width:45%;height:1px;transform-origin:left center;overflow:hidden}
+ .ntFlow i{display:block;width:22%;height:100%;background:linear-gradient(90deg,transparent,#48efd9 88%,#fff);animation:transit 5s infinite linear}
+ .ntHead{display:flex;align-items:center;justify-content:space-between;gap:14px;overflow:hidden;position:relative;isolation:isolate;padding:18px 22px;border:1px solid #224762;border-radius:13px;background:linear-gradient(100deg,#0b2339,#0a192b);color:#eef7ff;direction:ltr}
+ .ntHead b{font-size:19px;font-weight:600;display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .ntHead>div{min-width:0;max-width:60%}
+ .ntHead small{font:11px ui-monospace,monospace;letter-spacing:1.4px;color:#62e5d5}
+ .ntHead svg{position:absolute;right:0;height:100%;width:52%;z-index:-1;color:#55efdf}
+ .ntHead .ntFlow{left:57%;top:50%;background:#51ebd544}
+ @keyframes transit{0%{transform:translateX(-110%)}100%{transform:translateX(490%)}}
+ @keyframes ntEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+ html:not(.lowmo) #app :is(.nl-card,.page.on,.tsec.on){animation:ntEnter .28s ease-out!important}
+ .lowmo .ntFlow,.lowmo #splash{display:none!important}
+ @media(prefers-reduced-motion:reduce){.ntFlow,#splash{display:none!important}html:not(.lowmo) #app :is(.nl-card,.page.on,.tsec.on),.mdash{animation:none!important}}
+ @media(max-width:880px){#app #dstats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @media(max-width:560px){#app #dstats .dc{padding:12px!important;min-height:130px!important}#app #dstats .dv{font-size:23px!important}#app #dstats .dk{font-size:12px!important;padding-inline-end:0!important}.ntMetric{display:none}#app .dgrid{gap:8px!important}.ntHead{padding:14px}.ntHead b{font-size:16px}.ntHead small{font-size:9px}.ntHead>div{max-width:72%}#app .nl-card{padding:22px!important}}
+ @media(max-width:350px){#app #dstats{grid-template-columns:1fr!important}}
+}
 </style>
 <body>
-<div id="bg" aria-hidden="true">
-<svg class="silk dawn" viewBox="0 0 1500 900" preserveAspectRatio="none" focusable="false">
- <defs><linearGradient id="sky-dawn"><stop stop-color="#3686ff" stop-opacity=".18"/><stop offset=".32" stop-color="#75ffeb"/><stop offset=".57" stop-color="#3686ff" stop-opacity=".28"/><stop offset=".79" stop-color="#20baff"/><stop offset="1" stop-color="#75ffeb" stop-opacity=".15"/></linearGradient>
- <path id="sky-dawn-arc" d="M-150 250 C310 840 530 245 900 355 S1330 435 1650 35"/></defs>
- <g fill="none" stroke="url(#sky-dawn)">
-  <use href="#sky-dawn-arc" stroke-width="240" opacity=".026"/>
-  <use href="#sky-dawn-arc" stroke-width="160" opacity=".04"/>
-  <use href="#sky-dawn-arc" stroke-width="100" opacity=".055"/>
-  <use href="#sky-dawn-arc" stroke-width="65" opacity=".07"/>
-  <use href="#sky-dawn-arc" stroke-width="36" opacity=".09"/>
-  <use href="#sky-dawn-arc" stroke-width="17" opacity=".11"/>
-  <use href="#sky-dawn-arc" stroke-width="6" opacity=".15"/>
-  <use href="#sky-dawn-arc" stroke-width="1.6" opacity=".61"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 828 530 254 900 358 S1330 424 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 816 530 263 900 361 S1330 413 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 792 530 281 900 367 S1330 391 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 756 530 308 900 376 S1330 358 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 708 530 344 900 388 S1330 314 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 648 530 389 900 403 S1330 259 1650 35"/>
- </g>
-</svg>
-<svg class="silk dusk" viewBox="0 0 1500 900" preserveAspectRatio="none" focusable="false">
- <defs><linearGradient id="sky-dusk"><stop stop-color="#555fff" stop-opacity=".18"/><stop offset=".32" stop-color="#c5aaff"/><stop offset=".57" stop-color="#555fff" stop-opacity=".28"/><stop offset=".79" stop-color="#8851ff"/><stop offset="1" stop-color="#c5aaff" stop-opacity=".15"/></linearGradient>
- <path id="sky-dusk-arc" d="M-150 250 C310 840 530 245 900 355 S1330 435 1650 35"/></defs>
- <g fill="none" stroke="url(#sky-dusk)">
-  <use href="#sky-dusk-arc" stroke-width="240" opacity=".026"/>
-  <use href="#sky-dusk-arc" stroke-width="160" opacity=".04"/>
-  <use href="#sky-dusk-arc" stroke-width="100" opacity=".055"/>
-  <use href="#sky-dusk-arc" stroke-width="65" opacity=".07"/>
-  <use href="#sky-dusk-arc" stroke-width="36" opacity=".09"/>
-  <use href="#sky-dusk-arc" stroke-width="17" opacity=".11"/>
-  <use href="#sky-dusk-arc" stroke-width="6" opacity=".15"/>
-  <use href="#sky-dusk-arc" stroke-width="1.6" opacity=".61"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 828 530 254 900 358 S1330 424 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 816 530 263 900 361 S1330 413 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 792 530 281 900 367 S1330 391 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 756 530 308 900 376 S1330 358 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 708 530 344 900 388 S1330 314 1650 35"/>
-  <path opacity=".19" stroke-width=".9" d="M-150 250 C310 648 530 389 900 403 S1330 259 1650 35"/>
- </g>
-</svg><div class="dust"></div></div><div id="grid"></div>
+<div id="bg" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".8"><g opacity=".57"><ellipse cx="1110" cy="404" rx="30.0" ry="24.3" opacity="0.70"/><ellipse cx="1110" cy="404" rx="35.7" ry="28.9" opacity="0.68"/><ellipse cx="1110" cy="404" rx="42.5" ry="34.4" opacity="0.66"/><ellipse cx="1110" cy="404" rx="50.6" ry="40.9" opacity="0.65"/><ellipse cx="1110" cy="404" rx="60.2" ry="48.7" opacity="0.63"/><ellipse cx="1110" cy="404" rx="71.6" ry="58.0" opacity="0.61"/><ellipse cx="1110" cy="404" rx="85.2" ry="69.0" opacity="0.59"/><ellipse cx="1110" cy="404" rx="101.4" ry="82.1" opacity="0.57"/><ellipse cx="1110" cy="404" rx="120.6" ry="97.7" opacity="0.56"/><ellipse cx="1110" cy="404" rx="143.6" ry="116.3" opacity="0.54"/><ellipse cx="1110" cy="404" rx="170.8" ry="138.4" opacity="0.52"/><ellipse cx="1110" cy="404" rx="203.3" ry="164.7" opacity="0.50"/><ellipse cx="1110" cy="404" rx="241.9" ry="196.0" opacity="0.48"/><ellipse cx="1110" cy="404" rx="287.9" ry="233.2" opacity="0.47"/><ellipse cx="1110" cy="404" rx="342.6" ry="277.5" opacity="0.45"/><ellipse cx="1110" cy="404" rx="407.7" ry="330.2" opacity="0.43"/><ellipse cx="1110" cy="404" rx="485.1" ry="393.0" opacity="0.41"/><ellipse cx="1110" cy="404" rx="577.3" ry="467.6" opacity="0.39"/><ellipse cx="1110" cy="404" rx="687.0" ry="556.5" opacity="0.38"/><ellipse cx="1110" cy="404" rx="817.5" ry="662.2" opacity="0.36"/><ellipse cx="1110" cy="404" rx="972.9" ry="788.0" opacity="0.34"/><ellipse cx="1110" cy="404" rx="1157.7" ry="937.8" opacity="0.32"/><ellipse cx="1110" cy="404" rx="1377.7" ry="1115.9" opacity="0.30"/></g><path opacity=".22" d="M1140.0 404.0l1500.0 0.0"/><path opacity=".22" d="M1139.4 408.7l1471.2 237.0"/><path opacity=".22" d="M1137.7 413.2l1385.8 465.0"/><path opacity=".22" d="M1134.9 417.3l1247.2 675.0"/><path opacity=".22" d="M1131.2 421.0l1060.7 859.1"/><path opacity=".22" d="M1126.7 424.0l833.4 1010.2"/><path opacity=".22" d="M1121.5 426.2l574.0 1122.5"/><path opacity=".22" d="M1115.9 427.5l292.6 1191.7"/><path opacity=".22" d="M1110.0 428.0l0.0 1215.0"/><path opacity=".22" d="M1104.1 427.5l-292.6 1191.7"/><path opacity=".22" d="M1098.5 426.2l-574.0 1122.5"/><path opacity=".22" d="M1093.3 424.0l-833.4 1010.2"/><path opacity=".22" d="M1088.8 421.0l-1060.7 859.1"/><path opacity=".22" d="M1085.1 417.3l-1247.2 675.0"/><path opacity=".22" d="M1082.3 413.2l-1385.8 465.0"/><path opacity=".22" d="M1080.6 408.7l-1471.2 237.0"/><path opacity=".22" d="M1080.0 404.0l-1500.0 0.0"/><path opacity=".22" d="M1080.6 399.3l-1471.2 -237.0"/><path opacity=".22" d="M1082.3 394.8l-1385.8 -465.0"/><path opacity=".22" d="M1085.1 390.7l-1247.2 -675.0"/><path opacity=".22" d="M1088.8 387.0l-1060.7 -859.1"/><path opacity=".22" d="M1093.3 384.0l-833.4 -1010.2"/><path opacity=".22" d="M1098.5 381.8l-574.0 -1122.5"/><path opacity=".22" d="M1104.1 380.5l-292.6 -1191.7"/><path opacity=".22" d="M1110.0 380.0l-0.0 -1215.0"/><path opacity=".22" d="M1115.9 380.5l292.6 -1191.7"/><path opacity=".22" d="M1121.5 381.8l574.0 -1122.5"/><path opacity=".22" d="M1126.7 384.0l833.4 -1010.2"/><path opacity=".22" d="M1131.2 387.0l1060.7 -859.1"/><path opacity=".22" d="M1134.9 390.7l1247.2 -675.0"/><path opacity=".22" d="M1137.7 394.8l1385.8 -465.0"/><path opacity=".22" d="M1139.4 399.3l1471.2 -237.0"/></svg><span class="ntFlow" style="left:77%;top:45%;transform:rotate(0deg)"><i style="animation-delay:-0.0s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(180deg)"><i style="animation-delay:-1.23s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(153deg)"><i style="animation-delay:-2.46s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(202deg)"><i style="animation-delay:-3.69s"></i></span><span class="ntFlow" style="left:77%;top:45%;transform:rotate(48deg)"><i style="animation-delay:-4.92s"></i></span></div>
 <div id="app">Loading...</div>
 <script>
 window.onerror=(m,u,l)=>{document.getElementById("app").textContent="JS error: "+m+" line "+l;};
@@ -2263,7 +2281,16 @@ function toggleTheme(){ localStorage.setItem('nt_theme', document.documentElemen
 function themeIcon(){ return document.documentElement.dataset.theme==='light' ? IC.moon : IC.sun; }
 function themeBtn(){ return `<button class="ibtn" id="thbtn" title="${L('Switch theme','تغییر پوسته')}" onclick="toggleTheme()">${themeIcon()}</button>`; }
 applyTheme();
-setInterval(() => tr(document.body), 700);
+if(lang==='fa'){
+ const translateText=n=>{const t=n.nodeValue.trim(); if(t&&Object.prototype.hasOwnProperty.call(FA,t)&&FA[t]!==t)n.nodeValue=n.nodeValue.replace(t,FA[t]);};
+ new MutationObserver(records=>{
+   for(const r of records) for(const n of r.addedNodes){
+     if(!n.isConnected)continue;
+     if(n.nodeType===3)translateText(n);
+     else if(n.nodeType===1 && !n.closest('svg,code,pre'))tr(n);
+   }
+ }).observe(document.body,{subtree:true,childList:true});
+}
 let state = {logged: false, needSetup: false}, page = 'dash', hist = {cpu:[],rx:[],tx:[]}, timer = null, tTimer = null, cur = 'list', logSlot = 0;
 function msg(t, ok){ const m=$('#msg'); if(m){ m.className='msg '+(ok?'good':'bad'); m.textContent=t; } else alert(t); }
 const BASE = location.pathname.replace(/\/+$/,'');
@@ -2416,47 +2443,17 @@ function rememberGlass(prefs){
 }
 try{setGlass(JSON.parse(localStorage.getItem('nt_acrylic')))}catch(_){}
 function loginView(){ window._sp=true;
-  const lg=s=>'<svg viewBox="0 0 64 64" width="'+s+'" height="'+s+'"><defs><linearGradient id="ntl'+s+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1226" stroke="url(#ntl'+s+')" stroke-width="2.5"/><path d="M12 52V32a20 20 0 0 1 40 0v20" fill="none" stroke="url(#ntl'+s+')" stroke-width="4" stroke-linecap="round"/><path d="M20 52V33a12 12 0 0 1 24 0v19" fill="none" stroke="url(#ntl'+s+')" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M27 52V34a5 5 0 0 1 10 0v18z" fill="url(#ntl'+s+')" opacity=".9"/><path d="M6 52h52" stroke="url(#ntl'+s+')" stroke-width="3" stroke-linecap="round"/></svg>';
+  const lg=ntLogo;
   const ICK='<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg>';
   const ICU='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
   const ICL='<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
   const ICE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const TUN='M1250 194 C700 206 300 198 -50 208';
-  const node=x=>'<g transform="translate('+x+',100)"><line class="k" x1="0" y1="0" x2="0" y2="102" stroke="#8a7340" opacity=".8"/><path class="k" d="M-22 0V-16a22 22 0 0 1 44 0V0" stroke="url(#ntGold)"/><path class="k" d="M-14 0V-15a14 14 0 0 1 28 0V0" stroke="url(#ntGold)" opacity=".7"/><path d="M-6 0V-14a6 6 0 0 1 12 0V0z" fill="url(#ntGold)" opacity=".9"/><circle class="nl-pulse" cx="0" cy="102" r="7" fill="#34d0c3" style="animation-delay:'+(x%3)*0.6+'s"/><circle cx="0" cy="102" r="5" fill="#34d0c3"/></g>';
-  const scene='<svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ntGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c33"/><stop offset="1" stop-color="#050d18"/></linearGradient><linearGradient id="ntGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d58a"/><stop offset="1" stop-color="#d9a441"/></linearGradient><linearGradient id="ntTun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d0c3"/><stop offset="1" stop-color="#1b9aa8"/></linearGradient><filter id="ntGlow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-    +'<path d="M0 98 C150 66 260 74 380 88 C520 104 640 60 800 74 C960 88 1080 64 1200 84 L1200 101 L0 101Z" fill="#0b1a30"/>'
-    +'<rect y="100" width="1200" height="220" fill="url(#ntGround)"/>'
-    +'<line x1="0" y1="100" x2="1200" y2="100" stroke="#e9c46a" stroke-width="2.2" opacity=".9" filter="url(#ntGlow)"/>'
-    +'<g stroke="#ffffff" stroke-opacity=".05"><line x1="0" y1="140" x2="1200" y2="140"/><line x1="0" y1="255" x2="1200" y2="255"/><line x1="0" y1="298" x2="1200" y2="298"/></g>'
-    +node(150)+node(450)+node(600)+node(750)+node(1050)
-    +'<path d="M-50 208 C300 198 700 206 1250 194" fill="none" stroke="#34d0c3" stroke-opacity=".10" stroke-width="30" stroke-linecap="round"/>'
-    +'<path d="M-50 208 C300 198 700 206 1250 194" fill="none" stroke="#34d0c3" stroke-opacity=".30" stroke-width="14" stroke-linecap="round"/>'
-    +'<path d="M-50 208 C300 198 700 206 1250 194" fill="none" stroke="url(#ntTun)" stroke-width="6" stroke-linecap="round" filter="url(#ntGlow)"/>'
-    +'<path class="nl-dash" d="M-50 208 C300 198 700 206 1250 194" fill="none" stroke="#e8fffd" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>'
-    +[0,2,4].map(d=>'<g class="nl-pk" filter="url(#ntGlow)"><polygon points="16,0 -8,-9 -8,9" fill="#bffaf4"/><animateMotion dur="6s" begin="'+d+'s" repeatCount="indefinite" rotate="auto" path="'+TUN+'"/></g>').join('')
-    +'</svg>';
   const ok = state.needSetup;
-  $('#app').innerHTML = `<div class="nl"><div class="nl-stars"></div><div class="nl-stars b"></div>
+  $('#app').innerHTML = `<div class="nl">
   <div class="nl-top">${socialLinks()}<div class="nl-brand">${lg(34)}<span>NiceTunnel</span></div>
    <div class="nl-chips"><a class="nl-chip" href="#" id="ltheme" title="${L('Switch theme','تغییر پوسته')}">${themeIcon()}</a><a class="nl-chip" href="#" id="llang">${lang==='fa'?'English':'فارسی'}</a></div></div>
   <div class="nl-main"><div class="nl-card">
-   <svg class="portal" aria-hidden="true" viewBox="0 0 112 86">
-    <defs>
-     <linearGradient id="pRim" x2=".32" y2="1"><stop stop-color="#fff5c3"/><stop offset=".46" stop-color="#ffcb62"/><stop offset="1" stop-color="#e88e29"/></linearGradient>
-     <linearGradient id="pWall" x2="0" y2="1"><stop stop-color="#34587b"/><stop offset=".6" stop-color="#102440"/><stop offset="1" stop-color="#08152e"/></linearGradient>
-     <linearGradient id="pRoad" x2="0" y2="1"><stop stop-color="#57ffef"/><stop offset="1" stop-color="#1b7597" stop-opacity="0"/></linearGradient>
-    </defs>
-    <path fill="#08172e" d="M6 65h100v6l-16 9H22L6 71Z"/>
-    <path fill="#365575" d="M6 65l20-11h60l20 11-16 9H22Z"/>
-    <path fill="url(#pWall)" d="M16 67V43a40 40 0 0 1 80 0v24Z"/>
-    <path fill="none" stroke="#805323" stroke-width="7" d="M20 69V46a36 36 0 0 1 72 0v23"/>
-    <path fill="none" stroke="url(#pRim)" stroke-width="6" d="M19 65V43a37 37 0 0 1 74 0v22"/>
-    <path fill="#071126" stroke="#6489a4" stroke-width="2" d="M29 65V44a27 27 0 0 1 54 0v21"/>
-    <path fill="none" stroke="#46dfdb" stroke-width="3" d="M36 64V46a20 20 0 0 1 40 0v18"/>
-    <path fill="#10758a" stroke="#88ffed" stroke-width="2" d="M45 63V50a11 11 0 0 1 22 0v13"/>
-    <path fill="url(#pRoad)" d="M46 55h20l32 30H14Z"/>
-    <path stroke="#b2fffb" stroke-width="1.5" d="M46 55 24 79m42-24 22 24M56 57v4m0 5v7"/>
-   </svg>
+   ${ntLogo(56)}
    <h1 class="nl-title">${L('NiceTunnel','نایس‌تانل')}</h1>
    <div class="nl-sub">${ok?L('Create your admin password','تعیین رمز عبور مدیر'):L('Sign in to your control panel','برای دسترسی به پنل وارد شوید.')}</div>
    ${ok?'':`<div class="nl-seg" id="lsw"><button type="button" data-m="pw">${ICK}${L('Password','رمز عبور')}</button><button type="button" data-m="link">${ICL}${L('One-time link','لینک یک‌بارمصرف')}</button></div>`}
@@ -2469,7 +2466,7 @@ function loginView(){ window._sp=true;
    <button class="nl-go" id="go" type="button">${ok?L('Save password','ذخیره رمز عبور'):L('Login','ورود')}</button>
    <div class="nl-foot">© NiceTunnel · <span class="profiles plain"><a class="channel-name profile plane" href="${channelURL}" target="_blank" rel="noopener noreferrer">${channelURL}</a></span></div>
   </div></div>
-  <div class="nl-scene">${scene}</div></div>`;
+  </div>`;
   $('#ltheme').onclick=e=>{e.preventDefault();toggleTheme();$('#ltheme').innerHTML=themeIcon();};
   $('#llang').onclick=e=>{e.preventDefault();toggleLang();};
   if(!state.needSetup){ lmode(new URLSearchParams(location.search).get('otl')?'link':'pw'); }
@@ -2496,41 +2493,7 @@ IC.srv='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/
 IC.logs='<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
 const PAGES = [['dash',IC.dash,'Dashboard'],['srv',IC.srv,'Servers'],['tun',IC.rev,'Tunnels'],['logs',IC.logs,'Logs'],['set',IC.set,'Settings']];
   let tsel = 'rev';
-const LOGO = '<svg viewBox="0 0 64 64" width="34" height="34"><defs><linearGradient id="ntg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1226" stroke="url(#ntg)" stroke-width="2.5"/><path d="M12 52V32a20 20 0 0 1 40 0v20" fill="none" stroke="url(#ntg)" stroke-width="4" stroke-linecap="round"/><path d="M20 52V33a12 12 0 0 1 24 0v19" fill="none" stroke="url(#ntg)" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M27 52V34a5 5 0 0 1 10 0v18z" fill="url(#ntg)" opacity=".9"/><path d="M6 52h52" stroke="url(#ntg)" stroke-width="3" stroke-linecap="round"/></svg>';
-// Track the reflection on desktop. Dashboard refreshes replace the cards, so
-// delegate once and discard any pending update for a detached card.
-function enableGlassMotion(grid){
- if(!grid || !window.matchMedia || !grid.addEventListener) return;
- const enabled=window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
- let card=null,frame=0,x=0,y=0;
- function clear(){
-  if(frame) cancelAnimationFrame(frame);
-  frame=0;
-  if(card) for(const k of ['--rx','--ry','--px','--py']) card.style.removeProperty(k);
-  card=null;
- }
- function paint(){
-  frame=0;
-  if(!card || !card.isConnected) return;
-  const r=card.getBoundingClientRect();
-  if(!r.width || !r.height) return;
-  const u=Math.max(0,Math.min(1,(x-r.left)/r.width)),v=Math.max(0,Math.min(1,(y-r.top)/r.height));
-  card.style.setProperty('--rx',((.5-v)*7).toFixed(2)+'deg');
-  card.style.setProperty('--ry',((u-.5)*7).toFixed(2)+'deg');
-  card.style.setProperty('--px',Math.round(100*u)+'%');
-  card.style.setProperty('--py',Math.round(100*v)+'%');
- }
- grid.addEventListener('pointermove',event=>{
-  if(!enabled.matches || document.documentElement.classList.contains('lowmo') || event.pointerType==='touch'){clear();return}
-  const node=event.target.closest('.dc');
-  if(node!==card){clear();card=node}
-  if(!card) return;
-  x=event.clientX;y=event.clientY;
-  if(!frame) frame=requestAnimationFrame(paint);
- },{passive:true});
- grid.addEventListener('pointerleave',clear);
- grid.addEventListener('pointercancel',clear);
-}
+const LOGO = ntLogo(34);
 function shell(){
   const nm = state.username || 'admin';
   $('#app').innerHTML = `<div id="shell"><div id="side" class="glass">
@@ -2540,6 +2503,7 @@ function shell(){
   ${glassDialog()}<div id="fly" class="fly"></div><div id="main"><div id="top" class="glass">${socialLinks()}<div class="hdr"><span class="nm">NiceTunnel</span><span class="vv">v1.8.0</span><h1 id="ttl" style="margin:0 0 0 6px"></h1></div>
     <div style="display:flex;align-items:center;gap:10px">${glassButton()}<span id="live" class="live"><i></i><b>${L("Online","آنلاین")}</b></span><span id="host" style="color:#9aa6d6;font-size:12px"></span>${themeBtn()}${langBtn()}</div></div><div id="msg"></div>
   <div class="page" id="p-dash">
+    <div class="ntHead"><div><small>NICETUNNEL / ${L('LOCAL NODE','گره محلی')}</small><b id="ntNode">—</b></div><svg aria-hidden="true" viewBox="0 0 500 90" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width=".8"><ellipse cx="350" cy="45" rx="15.0" ry="12.2" opacity="0.70"/><ellipse cx="350" cy="45" rx="17.8" ry="14.5" opacity="0.68"/><ellipse cx="350" cy="45" rx="21.2" ry="17.2" opacity="0.66"/><ellipse cx="350" cy="45" rx="25.3" ry="20.5" opacity="0.65"/><ellipse cx="350" cy="45" rx="30.1" ry="24.4" opacity="0.63"/><ellipse cx="350" cy="45" rx="35.8" ry="29.0" opacity="0.61"/><ellipse cx="350" cy="45" rx="42.6" ry="34.5" opacity="0.59"/><ellipse cx="350" cy="45" rx="50.7" ry="41.1" opacity="0.57"/><ellipse cx="350" cy="45" rx="60.3" ry="48.9" opacity="0.56"/><ellipse cx="350" cy="45" rx="71.8" ry="58.1" opacity="0.54"/><ellipse cx="350" cy="45" rx="85.4" ry="69.2" opacity="0.52"/><ellipse cx="350" cy="45" rx="101.7" ry="82.3" opacity="0.50"/><ellipse cx="350" cy="45" rx="121.0" ry="98.0" opacity="0.48"/><ellipse cx="350" cy="45" rx="143.9" ry="116.6" opacity="0.47"/><ellipse cx="350" cy="45" rx="171.3" ry="138.8" opacity="0.45"/><ellipse cx="350" cy="45" rx="203.8" ry="165.1" opacity="0.43"/><ellipse cx="350" cy="45" rx="242.6" ry="196.5" opacity="0.41"/></svg><span aria-hidden="true" class="ntFlow"><i></i></span></div>
     <div class="dgrid" id="dstats"></div>
     <div class="dpanel"><div class="dph"><div><h3>${L("Network map","نقشهٔ شبکه")}</h3><p>${L("Select a tunnel to view its details.","برای دیدن جزئیات، یک تونل را روی نقشه انتخاب کنید.")}</p></div><div class="dleg"><span><i style="background:#34d0c3"></i>${L("Active","فعال")}</span><span><i style="background:#f0707a"></i>${L("Failed","قطع")}</span><span><i style="background:#6b7a93"></i>${L("Stopped","متوقف")}</span></div></div><div id="map"></div></div>
     <div class="dtwo">
@@ -2548,7 +2512,32 @@ function shell(){
     </div>
   </div>
   <div class="page" id="p-tun">
-  <div class="seg-bar"><button class="seg" data-s="rev">Reverse</button><button class="seg" data-s="spoof">Spoof</button><button class="seg" data-s="gaming">${L("Gaming","گیمینگ")}</button></div>
+  <div class="seg-bar"><button class="seg" data-s="rev">Reverse</button><button class="seg" data-s="auto">${L('Auto Tunnel','اوتو تانل')}</button><button class="seg" data-s="spoof">Spoof</button><button class="seg" data-s="gaming">${L("Gaming","گیمینگ")}</button></div>
+  <div class="tsec" id="t-auto">
+    <div class="sec glass">
+      <h2>${L('Auto Tunnel · Reverse','اوتو تانل · اتصال معکوس')}</h2>
+      <p>${L('Public entry here → same port on 127.0.0.1 at the second server. Update both panels first.','ورودی عمومی روی این سرور به همان پورت روی 127.0.0.1 سرور دوم وصل می‌شود. ابتدا هر دو پنل را به‌روز کنید.')}</p>
+      <div class="row">
+        <div><label for="atPeer">${L('Second server','سرور دوم')}</label><select id="atPeer"><option value="">${L('Enter address','ورود آدرس')}</option></select></div>
+        <div><label for="atIP">${L('This server · reachable IPv4','آی‌پی قابل دسترس این سرور')}</label><input id="atIP" dir="ltr" placeholder="IPv4"></div>
+      </div>
+      <div id="atDirect" class="row">
+        <div><label for="atURL">${L('Second panel · HTTPS','آدرس پنل دوم · HTTPS')}</label><input id="atURL" dir="ltr" placeholder="203.0.113.8:8787/path"></div>
+        <div><label for="atKey">${L('Full API key · used once','کلید API با دسترسی کامل · بدون ذخیره')}</label><input id="atKey" type="password" autocomplete="off" dir="ltr" placeholder="nt_…"></div>
+      </div>
+      <div class="row">
+        <div><label for="atMode">${L('Forwarded traffic','پروتکل سرویس')}</label><select id="atMode"><option value="tcp">TCP</option><option value="udp">UDP</option><option value="both">TCP + UDP</option></select></div>
+        <div><label for="atEngine">${L('Core','هسته')}</label><select id="atEngine"><option value="python">Python</option><option value="rust">Rust</option></select></div>
+        <div><label for="atBridge">${L('Bridge · TCP','پورت ارتباط · TCP')}</label><input type="number" min="1" max="65535" id="atBridge" value="7000"></div>
+        <div><label for="atPort">${L('Service port','پورت سرویس')}</label><input type="number" min="1" max="65535" id="atPort" value="8443"></div>
+      </div>
+      <div class="row"><div><label for="atToken">${L('Shared secret · blank to generate','رمز مشترک · برای تولید خودکار خالی بگذارید')}</label><input id="atToken" type="password" dir="ltr" autocomplete="new-password" placeholder="${L('Optional · 16+ characters','اختیاری · حداقل ۱۶ کاراکتر')}"></div></div>
+      <p>${L('Suggested ports are editable. Check the destination service and firewall.','پورت‌های پیشنهادی قابل تغییرند. سرویس مقصد و فایروال را بررسی کنید.')}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button id="atCheck">${L('Check setup','بررسی قبل از ساخت')}</button><button class="primary" id="atCreate">${L('Create on both servers','ساخت روی هر دو سرور')}</button></div>
+      <div id="atResult" role="status" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px"></div>
+      <details id="atSecret" hidden><summary>${L('Reveal shared secret','نمایش رمز مشترک')}</summary><code dir="ltr" style="overflow-wrap:anywhere"></code></details>
+    </div>
+  </div>
   <div class="tsec" id="t-rev">
     <div class="sec glass"><h2>Reverse TCP tunnels on this server</h2><div id="revtbl"></div></div>
     <div class="sec glass"><h2>Create reverse tunnel</h2><div class="row">
@@ -2735,9 +2724,10 @@ function shell(){
   <div id="foot" class="glass"><span>NiceTunnel</span>${socialLinks(true,true)}</div>
   </div></div>`;
   document.querySelectorAll('.nav[data-p]').forEach(e=>e.onclick=()=>navClick(e));
+  setupAuto();
   document.querySelectorAll('.seg').forEach(e=>e.onclick=()=>go(e.dataset.s));
   document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>sub(e.dataset.t));
-  enableGlassMotion($('#dstats'));
+  _dsig='';
   bindGlass(go,rememberGlass);
   $('#glassSettings').onclick=()=>$('#aeroOpen').click();
   $('#lo').onclick = logout;
@@ -2817,7 +2807,7 @@ function sub(t){
   if(t==='logs' && logSlot) logs(logSlot);
 }
 function go(p){
-  if(p==='rev'||p==='spoof'||p==='gaming'){ tsel = p; p = 'tun'; }
+  if(p==='auto'||p==='rev'||p==='spoof'||p==='gaming'){ tsel = p; p = 'tun'; }
   page = p; if(p!=='tun'&&p!=='set') closeFly(); if(p==='set') tfaExtras(); if(p==='srv') srvInit();
   document.querySelectorAll('.tsec').forEach(e=>e.classList.toggle('on', e.id==='t-'+tsel));
   document.querySelectorAll('.seg').forEach(e=>e.classList.toggle('on', e.dataset.s===tsel));
@@ -2826,11 +2816,11 @@ function go(p){
     e.classList.toggle('on', e.dataset.p===p);
     if(e.dataset.p===p) e.setAttribute('aria-current','page'); else e.removeAttribute('aria-current');
   });
-  $('#ttl').textContent = (p==='tun' ? L('Tunnels','تونل‌ها')+' · '+(tsel==='rev'?L('Reverse','معکوس'):tsel==='gaming'?L('Gaming','گیمینگ'):L('Spoof','اسپوف')) : PAGES.filter(x=>x[0]===p)[0][2]);
+  $('#ttl').textContent = (p==='tun' ? L('Tunnels','تونل‌ها')+' · '+(tsel==='auto'?L('Auto Tunnel','اوتو تانل'):tsel==='rev'?L('Reverse','معکوس'):tsel==='gaming'?L('Gaming','گیمینگ'):L('Spoof','اسپوف')) : PAGES.filter(x=>x[0]===p)[0][2]);
   refresh();
 }
 function spark(id, arr, color){
-  const c=$(id); if(!c) return; const w=c.width=c.clientWidth*2, h=c.height=180, x=c.getContext('2d');
+  const c=$(id); if(!c) return; const w=c.clientWidth*2,h=180,x=c.getContext('2d'); if(c.width!==w)c.width=w; if(c.height!==h)c.height=h;
   x.clearRect(0,0,w,h); if(arr.length<2) return;
   const mx=Math.max(...arr,1), st=w/(arr.length-1);
   x.beginPath(); arr.forEach((v,i)=>{ const y=h-8-(v/mx)*(h-20); i?x.lineTo(i*st,y):x.moveTo(0,y); });
@@ -2861,14 +2851,7 @@ function renderMap(st, slots){
 async function apiX(path, body){ const r=await fetch(BASE+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)}); let j={}; try{ j=await r.json(); }catch(e){} return {s:r.status,j}; }
 const rateTxt=b=>b==null?'—':fmtR(b).join(' ');
 const ago=t=>{ if(!t) return '—'; const d=Math.max(0,Math.floor(Date.now()/1000-t)); if(d<60) return L('just now','هم‌اکنون'); if(d<3600) return Math.floor(d/60)+' '+L('min ago','دقیقه پیش'); if(d<86400) return Math.floor(d/3600)+' '+L('h ago','ساعت پیش'); return Math.floor(d/86400)+' '+L('d ago','روز پیش'); };
-const dashboardArt=[
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem0top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#86fff4"/><stop offset="1" stop-color="#23dcca"/></linearGradient> <linearGradient id="gem0mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#23dcca"/><stop offset="1" stop-color="#067793"/></linearGradient> <linearGradient id="gem0edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#067793"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem0ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#86fff4"/><stop offset=".69" stop-color="#23dcca"/><stop offset="1" stop-color="#067793"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem0top)" stroke="#86fff4"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><g transform="translate(28 54)" stroke-linejoin="round" stroke-width=".9"><path d="M-10 0v15l10 5v-15Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 5v15l10 -5v-15Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-10 0 0 -5 10 0 0 5Z" fill="url(#gem0top)" stroke="#86fff4"/></g><g transform="translate(51 37)" stroke-linejoin="round" stroke-width=".9"><path d="M-10 0v32l10 5v-32Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 5v32l10 -5v-32Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-10 0 0 -5 10 0 0 5Z" fill="url(#gem0top)" stroke="#86fff4"/></g><g transform="translate(74 18)" stroke-linejoin="round" stroke-width=".9"><path d="M-10 0v51l10 5v-51Z" fill="url(#gem0mid)" stroke="#23dcca"/><path d="M0 5v51l10 -5v-51Z" fill="url(#gem0edge)" stroke="#067793"/><path d="M-10 0 0 -5 10 0 0 5Z" fill="url(#gem0top)" stroke="#86fff4"/></g><path d="M14 46 42 19 54 22 71 7m-12 1 12-1-1 12" fill="none" stroke="#86fff4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem1top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#a0dfff"/><stop offset="1" stop-color="#538fff"/></linearGradient> <linearGradient id="gem1mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#538fff"/><stop offset="1" stop-color="#3045b4"/></linearGradient> <linearGradient id="gem1edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3045b4"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem1ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#a0dfff"/><stop offset=".69" stop-color="#538fff"/><stop offset="1" stop-color="#3045b4"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem1mid)" stroke="#538fff"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem1edge)" stroke="#3045b4"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem1top)" stroke="#a0dfff"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><path d="M40 64.5v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#3045b4" stroke-width="9" stroke-linecap="round"/><path d="M35 67.0v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#538fff" stroke-width="9" stroke-linecap="round"/><path d="M29 70.0v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#3045b4" stroke-width="9" stroke-linecap="round"/><path d="M23 73.0v-22a24 24 0 1 1 48 0v22" fill="none" stroke="#a0dfff" stroke-width="9" stroke-linecap="round"/><path d="M35 74V52a12 12 0 0 1 24 0v22" fill="#081734" stroke="#538fff" stroke-width="3"/><path d="M36 70 24 82h46L58 70Z" fill="url(#gem1top)"/><path d="M47 65v5m0 4v6" stroke="#fff" stroke-width="3"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem2top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#ecd1ff"/><stop offset="1" stop-color="#ba87ff"/></linearGradient> <linearGradient id="gem2mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ba87ff"/><stop offset="1" stop-color="#653ac5"/></linearGradient> <linearGradient id="gem2edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#653ac5"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem2ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#ecd1ff"/><stop offset=".69" stop-color="#ba87ff"/><stop offset="1" stop-color="#653ac5"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem2mid)" stroke="#ba87ff"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem2edge)" stroke="#653ac5"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem2top)" stroke="#ecd1ff"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><path d="M23 63 55 19 87 63 55 78Z M23 63l64 0M55 19v59" fill="none" stroke="url(#gem2top)" stroke-width="4"/><circle cx="55" cy="19" r="14" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/><circle cx="23" cy="63" r="11" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/><circle cx="87" cy="63" r="11" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/><circle cx="55" cy="78" r="9" fill="url(#gem2ball)" stroke="#ecd1ff" stroke-width=".7"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem3top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fff2b5"/><stop offset="1" stop-color="#ffb84c"/></linearGradient> <linearGradient id="gem3mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ffb84c"/><stop offset="1" stop-color="#c85616"/></linearGradient> <linearGradient id="gem3edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c85616"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem3ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#fff2b5"/><stop offset=".69" stop-color="#ffb84c"/><stop offset="1" stop-color="#c85616"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem3mid)" stroke="#ffb84c"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem3edge)" stroke="#c85616"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem3top)" stroke="#fff2b5"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><g transform="rotate(-17 55 47)"><ellipse cx="60" cy="49" rx="31" ry="37" fill="url(#gem3mid)" stroke="#c85616" stroke-width="2"/><ellipse cx="51" cy="46" rx="31" ry="37" fill="url(#gem3top)" stroke="#fff2b5" stroke-width="2"/><ellipse cx="51" cy="46" rx="25" ry="31" fill="#1d2541" stroke="#c85616" stroke-width="2"/><path d="M51 21v5M51 67v5M31 46h4m32 0h4M51 32v15l11 10" stroke="#fff2b5" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="51" cy="47" r="4" fill="url(#gem3ball)" stroke="#fff2b5" stroke-width=".7"/></g></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem4top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b7ffde"/><stop offset="1" stop-color="#31e8ac"/></linearGradient> <linearGradient id="gem4mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#31e8ac"/><stop offset="1" stop-color="#047680"/></linearGradient> <linearGradient id="gem4edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#047680"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem4ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#b7ffde"/><stop offset=".69" stop-color="#31e8ac"/><stop offset="1" stop-color="#047680"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem4top)" stroke="#b7ffde"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><g transform="translate(55 58)" stroke-linejoin="round" stroke-width=".9"><path d="M-35 0v10l35 15v-10Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 15v10l35 -15v-10Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-35 0 0 -15 35 0 0 15Z" fill="url(#gem4top)" stroke="#b7ffde"/></g><path d="M27 66l12 5" stroke="#152647" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="69" r="2" fill="#c1fff4"/><circle cx="83" cy="66" r="1.5" fill="#fff"/><g transform="translate(55 42)" stroke-linejoin="round" stroke-width=".9"><path d="M-35 0v10l35 15v-10Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 15v10l35 -15v-10Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-35 0 0 -15 35 0 0 15Z" fill="url(#gem4top)" stroke="#b7ffde"/></g><path d="M27 50l12 5" stroke="#152647" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="53" r="2" fill="#c1fff4"/><circle cx="83" cy="50" r="1.5" fill="#fff"/><g transform="translate(55 26)" stroke-linejoin="round" stroke-width=".9"><path d="M-35 0v10l35 15v-10Z" fill="url(#gem4mid)" stroke="#31e8ac"/><path d="M0 15v10l35 -15v-10Z" fill="url(#gem4edge)" stroke="#047680"/><path d="M-35 0 0 -15 35 0 0 15Z" fill="url(#gem4top)" stroke="#b7ffde"/></g><path d="M27 34l12 5" stroke="#152647" stroke-width="3" stroke-linecap="round"/><circle cx="77" cy="37" r="2" fill="#c1fff4"/><circle cx="83" cy="34" r="1.5" fill="#fff"/></svg>`,
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 108" aria-hidden="true" class="gem"> <defs><linearGradient id="gem5top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#c9eeff"/><stop offset="1" stop-color="#4bc9ff"/></linearGradient> <linearGradient id="gem5mid" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#4bc9ff"/><stop offset="1" stop-color="#1556a1"/></linearGradient> <linearGradient id="gem5edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1556a1"/><stop offset="1" stop-color="#102041"/></linearGradient> <radialGradient id="gem5ball" cx=".3" cy=".23" r=".77"><stop stop-color="#fff"/><stop offset=".28" stop-color="#c9eeff"/><stop offset=".69" stop-color="#4bc9ff"/><stop offset="1" stop-color="#1556a1"/></radialGradient></defs> <g opacity=".76"><g transform="translate(55 78)" stroke-linejoin="round" stroke-width=".9"><path d="M-46 0v6l46 20v-6Z" fill="url(#gem5mid)" stroke="#4bc9ff"/><path d="M0 20v6l46 -20v-6Z" fill="url(#gem5edge)" stroke="#1556a1"/><path d="M-46 0 0 -20 46 0 0 20Z" fill="url(#gem5top)" stroke="#c9eeff"/></g></g><path d="M9 78l46 20 46-20" fill="none" stroke="#ffffff" stroke-width="1.4"/><ellipse cx="55" cy="77" rx="33" ry="10" fill="#07132d" opacity=".38"/><path d="M21 53l-13 7M89 53l13 7M21 34l-13 -7M89 34l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><path d="M30 58l-13 7M80 58l13 7M30 39l-13 -7M80 39l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><path d="M39 63l-13 7M71 63l13 7M39 44l-13 -7M71 44l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><path d="M48 68l-13 7M62 68l13 7M48 49l-13 -7M62 49l13 -7" stroke="#c9eeff" stroke-width="3" stroke-linecap="round"/><g transform="translate(55 42)" stroke-linejoin="round" stroke-width=".9"><path d="M-40 0v13l40 21v-13Z" fill="url(#gem5mid)" stroke="#4bc9ff"/><path d="M0 21v13l40 -21v-13Z" fill="url(#gem5edge)" stroke="#1556a1"/><path d="M-40 0 0 -21 40 0 0 21Z" fill="url(#gem5top)" stroke="#c9eeff"/></g><g transform="translate(55 31)" stroke-linejoin="round" stroke-width=".9"><path d="M-24 0v10l24 13v-10Z" fill="url(#gem5mid)" stroke="#4bc9ff"/><path d="M0 13v10l24 -13v-10Z" fill="url(#gem5edge)" stroke="#1556a1"/><path d="M-24 0 0 -13 24 0 0 13Z" fill="url(#gem5top)" stroke="#c9eeff"/></g><path d="M40 31l15-8 15 8-15 8Z" fill="#123a6c" stroke="#fff"/><path d="M47 31l8-4 8 4-8 4Z" fill="#aefbff"/></svg>`
-];
+const dashboardArt=['M3 13h4l3-9 4 16 3-9h4','M3 8h17l-4-4M21 16H4l4 4','M3 4h7v6H3zM14 14h7v6h-7zM10 7h7v7','M12 4a9 9 0 1 0 .1 0M12 8v5l4 2','M3 4h18v6H3zM3 14h18v6H3zM6 7h2M6 17h2','M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3'].map(d=>`<svg class="ntMetric" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`);
 function fmtR(b){ const x=(+b||0)*8; if(x>=1e9) return [(x/1e9).toFixed(2),'Gbps']; if(x>=1e6) return [(x/1e6).toFixed(x>=1e8?0:1),'Mbps']; if(x>=1e3) return [(x/1e3).toFixed(0),'Kbps']; return [Math.round(x),'bps']; }
 function peerOf(s){ return s.peer_ip || ((s.kind==='reverse'||s.kind==='gaming') ? (s.server_ip||s.target_host) : s.peer) || 'remote'; }
 function stCls(s){ return s==='active'?'active':s==='failed'?'failed':'off'; }
@@ -2897,6 +2880,8 @@ function fleetNodes(st, slots){
   return {nodes,tuns};
 }
 let _dsig='';
+const lastHTML=new WeakMap();
+function patchHTML(el,html){if(el&&lastHTML.get(el)!==html){el.innerHTML=html;lastHTML.set(el,html);}}
 function dashRender(st, slots){
   if(!$('#dstats')) return;
   const fl=window._fleet||[], act=slots.filter(s=>s.state==='active'), bad=slots.filter(s=>s.state==='failed').length, off=slots.length-act.length-bad;
@@ -2905,13 +2890,17 @@ function dashRender(st, slots){
   const online=1+fl.filter(f=>f.ok).length, total=1+fl.length;
   const R=fmtR((st.rx_rate||0)+(st.tx_rate||0)), seg=(n,c)=>n?`<i style="flex:${n};background:${c}"></i>`:'';
   const mini=(k,p)=>`<div class="dm"><span>${k}</span><em><b style="width:${Math.max(0,Math.min(100,p||0))}%"></b></em><span>${(p||0).toFixed(0)}%</span></div>`;
-  $('#dstats').innerHTML=`
-   <div class="dc">${dashboardArt[0]}<div class="dk">${L('Network speed','سرعت لحظه‌ای شبکه')}</div><div class="dv">${R[0]}<small>${R[1]}</small></div><canvas id="cth"></canvas><div class="ds"><bdi dir="ltr">↓ ${fmtB(st.rx_rate)}/s · ↑ ${fmtB(st.tx_rate)}/s</bdi></div></div>
-   <div class="dc">${dashboardArt[1]}<div class="dk">${L('Active tunnels','تونل‌های فعال')}</div><div class="dv">${rAct}<small>${L('of','از')} ${rAll.length}</small></div><div class="dseg">${seg(rAct,'#34d0c3')}${seg(rBad,'#f0707a')}${seg(rOff,'#6b7a93')}${rAll.length?'':'<i style="flex:1;background:#1d2e4a"></i>'}</div><div class="ds">${rBad?`<span class="bd">${rBad} ${L('failed','قطع')}</span>`:(rOff?rOff+' '+L('stopped','متوقف'):rAll.length?L('All active','همه فعال‌اند'):L('No tunnel yet','هنوز تونلی ثبت نشده'))}</div></div>
-   <div class="dc">${dashboardArt[2]}<div class="dk">${L('Open connections','اتصال‌های باز')}</div><div class="dv">${conns}</div><div class="ds">${L('across','در')} ${rAct} ${L('active tunnels','تونل فعال')}</div></div>
-   <div class="dc">${dashboardArt[3]}<div class="dk">${L('Average latency','میانگین تأخیر')}</div><div class="dv">${avg==null?'—':avg.toFixed(0)}<small>ms</small></div><div class="ds">${worst==null?L('no ping data yet','هنوز اندازه‌گیری نشده'):L('worst','بیشترین تأخیر')+' '+worst.toFixed(0)+' ms'}</div></div>
-   <div class="dc">${dashboardArt[4]}<div class="dk">${L('Servers online','سرورهای آنلاین')}</div><div class="dv">${online}<small>${L('of','از')} ${total}</small></div><div class="dseg">${seg(online,'#34d0c3')}${seg(total-online,'#f0707a')}</div><div class="ds">${fl.filter(f=>!f.ok).map(f=>esc(f.name)).join(', ')||L('all reachable','همه در دسترس‌اند')}</div></div>
-   <div class="dc">${dashboardArt[5]}<div class="dk">${L('This server','سرور فعلی')}</div>${mini('CPU',st.cpu)}${mini('RAM',st.mem_pct)}${mini('Disk',st.disk_pct)}<div class="ds">${L('Uptime','مدت فعالیت')} <bdi dir="ltr">${fmtUp(st.uptime)}</bdi></div></div>`;
+  const metrics=[
+    `${dashboardArt[0]}<div class="dk">${L('Network speed','سرعت لحظه‌ای شبکه')}</div><div class="dv">${R[0]}<small>${R[1]}</small></div><canvas id="cth"></canvas><div class="ds"><bdi dir="ltr">↓ ${fmtB(st.rx_rate)}/s · ↑ ${fmtB(st.tx_rate)}/s</bdi></div>`,
+    `${dashboardArt[1]}<div class="dk">${L('Active tunnels','تونل‌های فعال')}</div><div class="dv">${rAct}<small>${L('of','از')} ${rAll.length}</small></div><div class="dseg">${seg(rAct,'#34d0c3')}${seg(rBad,'#f0707a')}${seg(rOff,'#6b7a93')}${rAll.length?'':'<i style="flex:1;background:#1d2e4a"></i>'}</div><div class="ds">${rBad?`<span class="bd">${rBad} ${L('failed','قطع')}</span>`:(rOff?rOff+' '+L('stopped','متوقف'):rAll.length?L('All active','همه فعال‌اند'):L('No tunnel yet','هنوز تونلی ثبت نشده'))}</div>`,
+    `${dashboardArt[2]}<div class="dk">${L('Open connections','اتصال‌های باز')}</div><div class="dv">${conns}</div><div class="ds">${L('across','در')} ${rAct} ${L('active tunnels','تونل فعال')}</div>`,
+    `${dashboardArt[3]}<div class="dk">${L('Average latency','میانگین تأخیر')}</div><div class="dv">${avg==null?'—':avg.toFixed(0)}<small>ms</small></div><div class="ds">${worst==null?L('no ping data yet','هنوز اندازه‌گیری نشده'):L('worst','بیشترین تأخیر')+' '+worst.toFixed(0)+' ms'}</div>`,
+    `${dashboardArt[4]}<div class="dk">${L('Servers online','سرورهای آنلاین')}</div><div class="dv">${online}<small>${L('of','از')} ${total}</small></div><div class="dseg">${seg(online,'#34d0c3')}${seg(total-online,'#f0707a')}</div><div class="ds">${fl.filter(f=>!f.ok).map(f=>esc(f.name)).join(', ')||L('all reachable','همه در دسترس‌اند')}</div>`,
+    `${dashboardArt[5]}<div class="dk">${L('This server','سرور فعلی')}</div>${mini('CPU',st.cpu)}${mini('RAM',st.mem_pct)}${mini('Disk',st.disk_pct)}<div class="ds">${L('Uptime','مدت فعالیت')} <bdi dir="ltr">${fmtUp(st.uptime)}</bdi></div>`
+  ];
+  const grid=$('#dstats');
+  if(grid.children.length!==metrics.length)grid.innerHTML='<div class="dc"></div>'.repeat(metrics.length);
+  metrics.forEach((html,i)=>patchHTML(grid.children[i],html));
   spark('#cth', hist.rx.map((v,i)=>v+(hist.tx[i]||0)), '#34d0c3');
   const W=[], go2=s=>s.kind==='reverse'?'rev':s.kind==='gaming'?'gaming':'spoof', nm=(o)=>o?esc(o)+' · ':'';
   const addW=(cls,ico,txt,btn)=>W.push(`<div class="wr"><i class="${cls}">${ico}</i><span>${txt}</span>${btn||''}</div>`);
@@ -2925,11 +2914,10 @@ function dashRender(st, slots){
   if((st.mem_pct||0)>90) addW('y','%',`${L('High memory','مصرف حافظه بالاست')} ${st.mem_pct.toFixed(0)}%`);
   if((st.disk_pct||0)>90) addW('y','%',`${L('Disk almost full','دیسک تقریباً پر است')} ${st.disk_pct.toFixed(0)}%`);
   if(!W.length) addW('g','✓',rAll.length?L('All tunnels are active.','همهٔ تونل‌ها فعال‌اند.'):L('Create your first tunnel to get started.','اولین تونل خود را بسازید.'), rAll.length?'':`<button class="dlink" onclick="go('rev')">${L('Create','ساخت')}</button>`);
-  $('#dwarn').innerHTML=W.join('');
-  const cw=($('#map')||{}).clientWidth||0, sig=lang+'|'+cw+'|'+(st.hostname||'')+'|'+JSON.stringify(rAll.map(s=>[s.slot,s.state,peerOf(s),s.port,s.bridge,s.rx_rate==null?0:Math.round(s.rx_rate/1e5)]))+JSON.stringify(fl.map(f=>[f.id,f.ok]));
-  if(sig===_dsig) return; _dsig=sig;
-  dashMap(st, slots);
-  $('#dtun').innerHTML = rAll.length ? slotRows(slots) + fl.map(f=>(f.slots||[]).map(s=>slotRow(Object.assign({_o:f.name},s))).join('')).join('') : `<div class="dempty">${L('No tunnels yet. Create one from the Tunnels page.','هنوز تونلی نساخته‌اید.')}<br><br><button class="dlink" onclick="go('rev')">${L('Create tunnel','ساخت تونل')}</button></div>`;
+  patchHTML($('#dwarn'),W.join(''));
+  const cw=($('#map')||{}).clientWidth||0, sig=lang+'|'+cw+'|'+st.ip+'|'+(st.hostname||'')+'|'+JSON.stringify(rAll.map(s=>[s.slot,s.state,peerOf(s),s.port,s.bridge,s.rx_rate==null?'':rateTxt((s.rx_rate||0)+(s.tx_rate||0))]))+JSON.stringify(fl.map(f=>[f.id,f.name,f.ok,f.stats?.ip,Math.round(f.stats?.cpu||0)]));
+  if(sig!==_dsig){_dsig=sig;dashMap(st,slots);}
+  patchHTML($('#dtun'),rAll.length ? slotRows(slots) + fl.map(f=>(f.slots||[]).map(s=>slotRow(Object.assign({_o:f.name},s))).join('')).join('') : `<div class="dempty">${L('No tunnels yet. Create one from the Tunnels page.','هنوز تونلی نساخته‌اید.')}<br><br><button class="dlink" onclick="go('rev')">${L('Create tunnel','ساخت تونل')}</button></div>`);
 }
 function slotRow(s){ return `<div class="tr" onclick="${s._o?"go('srv')":'openDetail('+s.slot+')'}"><i class="tb ${stCls(s.state)}"></i><div class="tm"><b>${s._o?esc(s._o)+' · ':''}#${s.slot} · ${esc(peerOf(s))}<em class="tg">${esc(s.side)}</em></b><span>${esc(slotDetail(s))}</span>${mxChips(s)?`<div class="mxs">${mxChips(s)}</div>`:''}</div><div class="tp ${stCls(s.state)}">${stTxt(s.state)}</div></div>`; }
 function slotRows(slots){ return slots.map(slotRow).join(''); }
@@ -2938,12 +2926,9 @@ function dashMap(st, slots){
   const {nodes,tuns}=fleetNodes(st,slots), n=nodes.length-1, cw=Math.max(el.clientWidth||320,184), W=Math.max(cw,n*186+184), H0=121, X0=n?92:W/2, XR=W-92;
   nodes.forEach((nd,i)=>{ nd.x=i===0?X0:X0+i*((XR-X0)/Math.max(n,1)); });
   const yy=j=>H0+48+j*40, H=H0+48+Math.max(tuns.length,1)*40+16, cut=(t,m)=>{ t=String(t); return t.length>m?t.slice(0,m-1)+'…':t; };
-  let g=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="rackGlass" x2=".85" y2="1"><stop stop-color="#f3ffff"/><stop offset=".5" stop-color="#81d5ff"/><stop offset="1" stop-color="#587cec"/></linearGradient><linearGradient id="dgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1c33"/><stop offset="1" stop-color="#050d18"/></linearGradient><linearGradient id="dsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b17"/><stop offset="1" stop-color="#112340"/></linearGradient></defs>`;
-  g+=`<rect width="${W}" height="${H0}" fill="url(#dsk)"/><rect y="${H0}" width="${W}" height="${H-H0}" fill="url(#dgd)"/>`;
-  for(let k=0;k<46;k++) g+=`<circle cx="${((k*137.5)%W).toFixed(0)}" cy="${((k*61.8)%(H0-10)+4).toFixed(0)}" r="${k%5?0.8:1.3}" fill="#fff" opacity="${(0.25+(k%4)*0.18).toFixed(2)}"/>`;
-  g+=`<line x1="0" y1="${H0}" x2="${W}" y2="${H0}" stroke="#e9c46a" stroke-width="1.6" opacity=".9"/>`;
+  let g=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><pattern id="ntMatrix" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#24465b"/></pattern></defs><rect width="100%" height="100%" fill="url(#ntMatrix)"/>`;
   const depth=nodes.map(()=>H0+22); tuns.forEach((t,j)=>{ [t.a,t.b].forEach(nd=>{ const i=nodes.indexOf(nd); depth[i]=Math.max(depth[i],yy(j)); }); });
-  nodes.forEach((nd,i)=>{ g+=`<line x1="${nd.x}" y1="${H0}" x2="${nd.x}" y2="${depth[i]}" stroke="#8a7340" stroke-width="2.5" stroke-linecap="round"/>`; });
+  nodes.forEach((nd,i)=>{ g+=`<line x1="${nd.x}" y1="${H0}" x2="${nd.x}" y2="${depth[i]}" stroke="#395e77" stroke-width="1.5" stroke-linecap="round"/>`; });
   tuns.forEach((t,j)=>{
     const s=t.s, y=yy(j), x1=t.a.x, x2=t.b.x, dx=(x2-x1)*.4, col=s.state==='active'?'#34d0c3':s.state==='failed'?'#f0707a':'#6b7a93';
     const d=`M${x1} ${y} C${x1+dx} ${y+12} ${x2-dx} ${y+12} ${x2} ${y}`, r=s.state==='active'&&s.rx_rate!=null?' · '+rateTxt((s.rx_rate||0)+(s.tx_rate||0)):'', tx=(t.remote?cut(t.own,7)+' ':'')+'#'+s.slot+' · '+slotProto(s)+r, pw=tx.length*6.1+30, xm=(x1+x2)/2, ym=y+9;
@@ -2954,14 +2939,7 @@ function dashMap(st, slots){
     const mine=tuns.filter(t=>t.a===nd||t.b===nd), col=nd.kind==='local'?'#34d0c3':nd.kind==='remote'?(nd.ok?'#34d0c3':'#f0707a'):(mine.some(t=>t.s.state==='active')?'#34d0c3':mine.some(t=>t.s.state==='failed')?'#f0707a':'#6b7a93');
     const sub=nd.kind==='local'?(nd.ip||''):nd.kind==='remote'?(nd.ok?'CPU '+((nd.f.stats||{}).cpu||0).toFixed(0)+'% · '+(nd.f.slots||[]).length+' '+L('tunnel','تونل'):L('offline','آفلاین')):((mine[0]&&mine[0].s.role==='server'?L('Foreign','خارج'):L('Iran','ایران'))+' · '+mine.length+' '+L('tunnel','تونل'));
     const anc='middle', x=nd.x;
-    g+=`<g transform="translate(${x},${H0-86}) scale(1.47)" aria-hidden="true">
-      <path d="M-17 -6 0 -13 17 -6 0 1Z" fill="url(#rackGlass)" stroke="#bef2ff" stroke-width=".7"/>
-      <path d="M-17 -6 0 1V17L-17 10Z" fill="#244b7a" stroke="#7fbcfa" stroke-width=".7"/>
-      <path d="M17 -6 0 1V17L17 10Z" fill="#091729" stroke="#496580" stroke-width=".7"/>
-      <path d="M-17 2 0 9 17 2" stroke="#091424" stroke-width="2" fill="none"/>
-      <path d="M-13 0l6 2.5m-6 5.5 6 2.5" stroke="#b2d1ee" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="11" cy="1" r="1.8" fill="${col}"/><circle cx="11" cy="9" r="1.8" fill="${col}"/>
-    </g><path d="M${x-9} ${H0} a9 9 0 0 1 18 0z" fill="#e9c46a"/><circle cx="${x-Math.min(76,cut(nd.name,19).length*3.7+9)}" cy="${H0-34}" r="3" fill="${col}"/><text class="dn" x="${x+4}" y="${H0-30}" text-anchor="${anc}"><title>${esc(nd.name)}</title>${esc(cut(nd.name,19))}</text><text class="dn2" x="${x}" y="${H0-16}" text-anchor="${anc}"><title>${esc(sub)}</title>${esc(cut(sub,25))}</text>`;
+    g+=`<g transform="translate(${x},${H0-86})" aria-hidden="true"><rect x="-21" y="-18" width="42" height="36" rx="7" stroke="${col}" fill="#0d263c"/><path d="M-12 -6H5M-12 6H5" stroke="#92c5d9" stroke-width="2"/><circle cx="12" cy="-6" r="2" fill="${col}"/><circle cx="12" cy="6" r="2" fill="${col}"/></g><circle cx="${x}" cy="${H0}" r="4" fill="${col}"/><circle cx="${x-Math.min(76,cut(nd.name,19).length*3.7+9)}" cy="${H0-34}" r="3" fill="${col}"/><text class="dn" x="${x+4}" y="${H0-30}" text-anchor="${anc}"><title>${esc(nd.name)}</title>${esc(cut(nd.name,19))}</text><text class="dn2" x="${x}" y="${H0-16}" text-anchor="${anc}"><title>${esc(sub)}</title>${esc(cut(sub,25))}</text>`;
   });
   el.innerHTML=g+'</svg>';
 }
@@ -2974,7 +2952,7 @@ const IClock='<svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11"
  ICusers='<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></svg>';
 const SETSECS=[['sec-sec',ICSH,'Security','امنیت'],['sec-2fa',IClock,'Two-factor login','ورود دو مرحله‌ای'],['sec-up',ICIN,'About & update','درباره و به‌روزرسانی'],['sec-net',ICNT,'Network & speed','شبکه و سرعت'],['sec-dom',ICDM,'Domain & SSL','دامنه و SSL'],['sec-tg',ICTG,'Telegram','تلگرام'],['sec-alerts',ICbell,'Alerts','هشدارها'],['sec-access',ICusers,'Access','دسترسی'],['sec-adv',IC.set,'Advanced','پیشرفته'],['sec-time',ICUS,'Date & time','تاریخ و ساعت'],['sec-backup',ICBK,'Backup','پشتیبان'],['sec-app',ICAP,'Appearance','ظاهر']];
 function flyItems(p){
-  if(p==='tun') return [['rev',ICRV,L('Reverse tunnel','تونل معکوس'),tsel==='rev'],['spoof',ICSF,L('Spoof tunnel','تونل اسپوف'),tsel==='spoof']];
+  if(p==='tun') return [['rev',ICRV,L('Reverse tunnel','تونل معکوس'),tsel==='rev'],['auto',ICRV,L('Auto Tunnel','اوتو تانل'),tsel==='auto'],['spoof',ICSF,L('Spoof tunnel','تونل اسپوف'),tsel==='spoof']];
   const a=((document.querySelector('#setnav .nav.on')||{}).dataset||{}).anchor||'sec-sec';
   return SETSECS.map(x=>[x[0],x[1],L(x[2],x[3]),x[0]===a]);
 }
@@ -2998,11 +2976,11 @@ document.addEventListener('click',e=>{
   if(f.classList.contains('on') && !e.target.closest('#fly') && !e.target.closest('.nav[data-p="tun"]') && !e.target.closest('.nav[data-p="set"]')) closeFly();
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#aero[open]')){ closeFly(); dmClose(); } });
-function ntLogo(s){ return '<svg viewBox="0 0 64 64" width="'+s+'" height="'+s+'"><defs><linearGradient id="ntsp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="#0b1226" stroke="url(#ntsp)" stroke-width="2.5"/><path d="M12 52V32a20 20 0 0 1 40 0v20" fill="none" stroke="url(#ntsp)" stroke-width="4" stroke-linecap="round"/><path d="M20 52V33a12 12 0 0 1 24 0v19" fill="none" stroke="url(#ntsp)" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M27 52V34a5 5 0 0 1 10 0v18z" fill="url(#ntsp)" opacity=".9"/><path d="M6 52h52" stroke="url(#ntsp)" stroke-width="3" stroke-linecap="round"/></svg>'; }
+function ntLogo(s){return `<svg class="ntmark" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-width="3.5"><path stroke="#29c7bb" d="M32 3 57 17V47L32 61 7 47V17Z"/><path stroke="#499be8" d="M32 14 47 23V41L32 50 17 41V23Z"/><path stroke="#54e1d1" d="M32 25 38 29V35L32 39 26 35V29Z M7 17 26 29M38 35 57 47"/></svg>`;}
 function splash(){
   if(document.getElementById('splash')) return;
-  const d=document.createElement('div'); d.id='splash'; d.innerHTML='<div class="sl">'+ntLogo(96)+'</div><b>NiceTunnel</b><i></i>';
-  document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),1000); setTimeout(()=>d.remove(),1550);
+  const d=document.createElement('div'); d.id='splash'; d.innerHTML='<div class="sl">'+ntLogo(72)+'</div><b>NiceTunnel</b><i></i>';
+  document.body.appendChild(d); setTimeout(()=>d.classList.add('out'),520); setTimeout(()=>d.remove(),780);
 }
 function goLogs(n){ dmClose(); _lgsel=String(n); _lgsig=''; const s=$('#lgsel'); if(s) s.dataset.o=''; go('logs'); }
 function slotBtns(n){ return `<button class="sm" onclick="openDetail(${n})">${L('Details','جزئیات')}</button><button class="sm ok" onclick="act(${n},'start')">${L('Connect','اتصال')}</button><button class="sm" onclick="act(${n},'restart')">${L('Restart','راه‌اندازی مجدد')}</button><button class="sm" onclick="act(${n},'stop')">${L('Stop','توقف')}</button><button class="sm" onclick="goLogs(${n})">${L('Logs','لاگ')}</button><button class="sm danger" onclick="del(${n})">${L('Delete','حذف')}</button>`; }
@@ -3052,7 +3030,7 @@ async function openDetail(n){
   const o=document.createElement('div'); o.id='dm'; o.className='dmo'; o.onclick=e=>{ if(e.target===o) dmClose(); };
   o.innerHTML=`<div class="dmb"><div class="dmh"><div><b id="dmt">#${n}</b><span id="dms"></span></div><button class="dmx" onclick="dmClose()" aria-label="Close">✕</button></div><div id="dmbody"><div class="dempty">…</div></div></div>`;
   document.body.appendChild(o); _dm={n,built:false};
-  await dmLoad(); _dmTimer=setInterval(dmLoad,3000);
+  await dmLoad(); _dmTimer=setInterval(()=>{if(!document.hidden)dmLoad()},3000);
 }
 async function dmLoad(){
   if(!_dm) return; const r=await apiX('/api/slot/'+_dm.n+'/detail'); if(!_dm) return;
@@ -3163,16 +3141,28 @@ document.addEventListener('change',e=>{ if(e.target.id==='lgsel'){ _lgsel=e.targ
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#lgl button'); if(b){ _lgl=b.dataset.l; document.querySelectorAll('#lgl button').forEach(x=>x.classList.toggle('on',x===b)); _lgsig=''; logsPage(); return; }
   if(e.target.id==='lgcopy'){ const t=$('#lgbox').innerText; try{ navigator.clipboard.writeText(t).then(()=>msg(L('Copied','کپی شد'),true)); }catch(_){} } });
 function rowBtns(n){ return `<td><button class="sm ok" onclick="act(${n},'start')">Connect</button><button class="sm" onclick="act(${n},'restart')">Restart</button><button class="sm" onclick="act(${n},'stop')">Stop</button><button class="sm" onclick="logs(${n})">Logs</button><button class="sm danger" onclick="del(${n})">Delete</button></td>`; }
+let refreshing=false,refreshAgain=false;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.logged&&$('#shell'))refresh();});
 async function refresh(){
+  if(document.hidden)return;
+  if(refreshing){refreshAgain=true;return;}
+  refreshing=true;
+  try{await refreshVisible();}finally{
+    refreshing=false;
+    if(refreshAgain){refreshAgain=false;if(state.logged&&$('#shell'))refresh();}
+  }
+}
+async function refreshVisible(){
   try {
-    const [st, sl, fl] = await Promise.all([api('/api/stats'), api('/api/slots'), api('/api/fleet').catch(()=>({servers:[]}))]); window._fleet=fl.servers||[]; window._st=st; pairFill(); engineHints();
+    const [st, sl, fl] = await Promise.all([api('/api/stats'), api('/api/slots'), api('/api/fleet').catch(()=>({servers:[]}))]); if(!$('#shell')||document.hidden)return; window._fleet=fl.servers||[]; window._st=st; if(page==='tun'){pairFill();engineHints();}
     push(hist.cpu, st.cpu); push(hist.rx, st.rx_rate); push(hist.tx, st.tx_rate);
     const lv=$('#live'); if(lv){lv.classList.remove('off'); lv.querySelector('b').textContent=L('Online','آنلاین');}
     $('#host').textContent = st.hostname + ' · ' + st.ip;
-    dashRender(st, sl.slots); window._slots=sl.slots; if(page==='logs') logsPage(); if(page==='srv') srvRender();
-    $('#revtbl').innerHTML = slotTable(sl.slots.filter(s=>s.kind==='reverse'), true);
-    $('#gamingtbl').innerHTML = slotTable(sl.slots.filter(s=>s.kind==='gaming'), true);
-    $('#tbl').innerHTML = slotTable(sl.slots.filter(s=>s.kind==='spoof'), true);
+    if(page==='dash'){ $('#ntNode').textContent=st.hostname||st.ip||'—'; dashRender(st, sl.slots); } window._slots=sl.slots; if(page==='logs') logsPage(); if(page==='srv') srvRender();
+    if(page==='tun'&&tsel!=='auto'){
+      const [target,kind]={rev:['#revtbl','reverse'],gaming:['#gamingtbl','gaming'],spoof:['#tbl','spoof']}[tsel];
+      patchHTML($(target),slotTable(sl.slots.filter(s=>s.kind===kind),true));
+    }
   } catch(e){ const lv=$('#live'); if(lv){lv.classList.add('off'); lv.querySelector('b').textContent=L('Offline','آفلاین');} if(/login|auth|401/i.test(e.message)) load(); else msg(e.message,false); }
 }
 async function monitor(){
@@ -3210,15 +3200,62 @@ async function load(){
   clearInterval(timer);
   try { state = await api('/api/state');
     if(!state.logged){ loginView(); return; }
-    document.body.classList.toggle('viewer',state.role==='viewer'); shell(); go(page); if(window._sp){ window._sp=false; splash(); } timer = setInterval(()=>{ refresh(); if(page==='tun' && tsel==='spoof' && cur==='mon') monitor(); }, 3000);
+    document.body.classList.toggle('viewer',state.role==='viewer'); shell(); go(page); if(window._sp){ window._sp=false; splash(); } timer = setInterval(()=>{ if(document.hidden||refreshing)return; refresh(); if(page==='tun' && tsel==='spoof' && cur==='mon') monitor(); }, 3000);
   } catch(e){ loginView(); msg(e.message,false); }
 }
 async function act(n, a){ try { const r = await api(`/api/slot/${n}/${a}`, {}); msg(`Tunnel ${n}: ${r.state}`, true); refresh(); } catch(e){ msg(e.message,false);} }
 async function del(n){ if(!confirm('Delete tunnel '+n+'?')) return; try { await api(`/api/slot/${n}/delete`, {}); refresh(); } catch(e){ msg(e.message,false);} }
 async function logs(n){ try { const r = await api(`/api/slot/${n}/logs`); logSlot = n; go('spoof'); sub('logs'); $('#logbox').textContent = r.logs || '(no logs)'; } catch(e){ msg(e.message,false);} }
 /* ===== v7 frontend: pairs, limits, auto-repair, activity, encrypted backups ===== */
+function setupAuto(){
+  const peer=$('#atPeer'), mode=$('#atMode'), engine=$('#atEngine');
+  peer.onchange=()=>{ $('#atDirect').style.display=peer.value?'none':''; };
+  mode.onchange=()=>{
+    const tcp=mode.value==='tcp';
+    engine.disabled=!tcp;
+    engine.value=tcp?'python':'rust';
+    const [bridge,port]={tcp:[7000,8443],udp:[7001,19132],both:[7002,27015]}[mode.value];
+    $('#atBridge').value=String(bridge); $('#atPort').value=String(port);
+  };
+  async function submit(check){
+    const result=$('#atResult'), secret=$('#atSecret'), val=id=>$('#at'+id).value.trim();
+    const body={server_id:peer.value,url:peer.value?'':val('URL'),key:peer.value?'':val('Key'),ip:val('IP'),mode:mode.value,engine:engine.value,bridge:val('Bridge'),port:val('Port'),token:val('Token')};
+    if(!check&&!confirm(L('Expose the local port and start both services?','پورت ورودی عمومی شود و هر دو سرویس اجرا شوند؟')+' '+body.mode.toUpperCase()+' / '+body.port))return;
+    const controls=[...document.querySelectorAll('#t-auto input,#t-auto select,#t-auto button')];
+    controls.forEach(x=>x.disabled=true);
+    secret.hidden=true; secret.open=false; secret.querySelector('code').textContent='';
+    result.textContent=L('Checking both servers…','در حال بررسی دو سرور…');
+    try{
+      const r=await api('/api/auto/'+(check?'preview':'create'),body);
+      result.textContent=[check?L('Checks passed · nothing created','بررسی موفق بود · چیزی ساخته نشد'):L('Services started · verify traffic separately','سرویس‌ها اجرا شدند · عبور ترافیک را جداگانه بررسی کنید'),
+        (r.mode==='both'?'TCP + UDP':r.mode.toUpperCase())+' · '+r.ip+':'+r.port+' → '+r.host+' / 127.0.0.1:'+r.port,
+        'Bridge TCP '+r.bridge+' · '+r.engine,
+        L('Local','محلی')+' · '+(r.local.unit||'')+' '+r.local.core,
+        L('Remote','مقابل')+' · '+(r.remote.unit||'')+' '+r.remote.core].join('\n');
+      if(!check){
+        secret.querySelector('code').textContent=r.token; secret.hidden=false;
+        $('#atKey').value=$('#atToken').value=''; refresh();
+      }
+    }catch(e){result.textContent=L('Error · ','خطا · ')+e.message;}
+    finally{controls.forEach(x=>x.disabled=false);engine.disabled=mode.value!=='tcp';}
+  }
+  $('#atCheck').onclick=()=>submit(true); $('#atCreate').onclick=()=>submit(false);
+}
 function pairFill(){
   const fl=(window._fleet||[]).filter(f=>f.ok&&f.perm==='full');
+  const peer=$('#atPeer');
+  if(peer&&!peer.disabled){
+    const items=fl.filter(f=>f.url.startsWith('https://'));
+    const opts=JSON.stringify(items.map(f=>[f.id,f.name]));
+    if(peer.dataset.opts!==opts){
+      const old=peer.value;
+      peer.options.length=1;
+      items.forEach(f=>peer.add(new Option(f.name,f.id)));
+      peer.value=items.some(f=>f.id===old)?old:'';
+      peer.dataset.opts=opts; peer.onchange();
+    }
+    if(!$('#atIP').dataset.init&&window._st?.ip){ $('#atIP').dataset.init='1'; if(!$('#atIP').value)$('#atIP').value=window._st.ip; }
+  }
   const opts='<option value="">'+L('This server only','فقط این سرور')+'</option>'+fl.map(f=>`<option value="${f.id}">${L('This server + ','این سرور + ')}${esc(f.name)}</option>`).join('');
   ['rpair','spair','gpair'].forEach(id=>{ const e=$('#'+id); if(e&&e.dataset.o!==opts){ const v=e.value; e.innerHTML=opts; e.dataset.o=opts; e.value=[...e.options].some(o=>o.value===v)?v:''; } });
   pairLayout();
@@ -3349,7 +3386,7 @@ function wireShare(n){
 }
 async function tfaExtras(){
   const sv=(k,d)=>localStorage.getItem(k)||d;
-  const clk=()=>{ const c=$('#clock'); if(c) c.textContent=nowStr(); }; clk(); if(window._ck) clearInterval(window._ck); window._ck=setInterval(clk,1000);
+  const clk=()=>{ if(document.hidden)return; const c=$('#clock'); if(c) c.textContent=nowStr(); }; clk(); if(window._ck) clearInterval(window._ck); window._ck=setInterval(clk,1000);
   $('#stz').value=sv('nt_tz','Asia/Tehran'); $('#stz').onchange=()=>{localStorage.setItem('nt_tz',$('#stz').value);clk();loadDevs();loadBk();};
   const g=$('#sgcal'), cc=sv('nt_cal',lang==='fa'?'persian':'gregory');
   g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===cc);b.onclick=()=>{localStorage.setItem('nt_cal',b.dataset.v);g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));clk();loadDevs();loadBk();};});
@@ -4516,7 +4553,7 @@ def tfa_disable():
 # -- API keys (let another panel manage this server) --------------------------------
 KEY_GET = re.compile(r"/(api/(ping|stats|slots|slot/\d+/(logs|detail))|metrics)")
 KEY_POST = re.compile(r"/api/slot/\d+/(start|stop|restart|probe)")
-KEY_FULL_POST = re.compile(r"/api/(reverse|spoof|slot/\d+/(edit|delete))")
+KEY_FULL_POST = re.compile(r"/api/(auto/(check|client)|reverse|spoof|slot/\d+/(edit|delete))")
 
 
 def apikey_create(name, full=False, ips=""):
@@ -4760,6 +4797,144 @@ def create_local(kind, clean):
     if code != 0:
         return n, "saved but could not start: " + out.strip()[-300:]
     return n, None
+
+
+# Auto Tunnel uses the installed slot template and the ordinary slot format.
+auto_lock = threading.Lock()
+
+
+def auto_check(clean):
+    rust = clean["engine"] == "rust"
+    core = RUST_BIN if rust else ENGINE
+    if not (os.path.isabs(core) and os.path.isfile(core) and
+            os.access(core, os.X_OK if rust else os.R_OK)):
+        raise ValueError("Missing or inaccessible core: " + core)
+    n = first_free_slot()
+    if n is None:
+        raise ValueError("No free tunnel slot")
+    unit = "nicetunnel@%d.service" % n
+    code, state = run(["systemctl", "show", unit, "-p", "LoadState", "--value"])
+    if code or state.strip() != "loaded":
+        raise ValueError("Check systemd template nicetunnel@.service")
+    if clean["role"] == "server":
+        for proto, ports in ((socket.SOCK_STREAM, [clean["bridge"], clean["ports"]]),
+                             (socket.SOCK_DGRAM, [clean.get("udp_ports")])):
+            for port in filter(None, ports):
+                try:
+                    with socket.socket(socket.AF_INET, proto) as sock:
+                        sock.bind(("0.0.0.0", int(port)))
+                except OSError as exc:
+                    raise ValueError("Port %s unavailable: %s" % (port, exc))
+    return n, core
+
+
+def auto_remove(n, token):
+    path = slot_file(n)
+    if not os.path.exists(path):
+        return
+    if read_env(path).get("NICETUNNEL_TOKEN") != token:
+        raise ValueError("Slot changed; inspect slot %d" % n)
+    unit = "nicetunnel@%d.service" % n
+    if run(["systemctl", "disable", "--now", unit])[0]:
+        raise ValueError("Cleanup failed; inspect slot %d" % n)
+    os.unlink(path)
+
+
+def auto_start(kind, clean, check_only=False):
+    with auto_lock:
+        n, core = auto_check(clean)
+        if check_only:
+            return {"ok": True, "core": core}
+        unit = "nicetunnel@%d.service" % n
+        # Reserve exclusively before invoking the standard writer.
+        os.makedirs(CONF_DIR, mode=0o700, exist_ok=True)
+        fd = os.open(slot_file(n), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        os.close(fd)
+        try:
+            (write_reverse_slot if kind == "reverse" else write_gaming_slot)(n, clean)
+        except Exception:
+            os.unlink(slot_file(n))
+            raise
+        try:
+            for args in (["enable", "--now", unit], ["is-active", "--quiet", unit]):
+                if args[0] == "is-active":
+                    time.sleep(0.5)
+                if run(["systemctl"] + args, timeout=12)[0]:
+                    raise ValueError("Service failed: " + unit + " / " + core)
+        except Exception:
+            auto_remove(n, clean["token"])
+            raise
+        return {"ok": True, "slot": n, "core": core, "unit": unit}
+
+
+def auto_client(d, check_only):
+    kind = d.get("kind")
+    if kind not in ("reverse", "gaming") or not d.get("token"):
+        raise ValueError("Invalid client request")
+    validate = validate_reverse if kind == "reverse" else validate_gaming
+    clean, err = validate(dict(d, role="client", target_host="127.0.0.1"))
+    if err:
+        raise ValueError(err)
+    return auto_start(kind, clean, check_only)
+
+
+def auto_pair(d, check_only):
+    if d.get("server_id"):
+        srv = find_server(str(d["server_id"]))
+        if not srv:
+            raise ValueError("Unknown server")
+    else:
+        url = str(d.get("url", "")).strip()
+        key = str(d.get("key", "")).strip()
+        if not re.fullmatch(r"nt_[A-Za-z0-9_-]{20,90}", key):
+            raise ValueError("Enter a full-access NiceTunnel API key")
+        srv = {"url": url if "://" in url else "https://" + url, "key": key}
+    parsed = parse_srv_url(srv["url"])
+    if not parsed or parsed[0] != "https":
+        raise ValueError("Use the HTTPS address of the second panel, including port and path")
+    mode = d.get("mode")
+    if mode not in ("tcp", "udp", "both"):
+        raise ValueError("Invalid protocol")
+    kind = "reverse" if mode == "tcp" else "gaming"
+    engine = d.get("engine", "python") if mode == "tcp" else "rust"
+    if engine not in ("rust", "python"):
+        raise ValueError("Invalid core")
+    bridge, port = str(d.get("bridge", "")), str(d.get("port", ""))
+    for value in (bridge, port):
+        if not re.fullmatch("[1-9][0-9]{0,4}", value) or int(value) > 65535:
+            raise ValueError("Ports must be 1–65535")
+    if port == bridge:
+        raise ValueError("Use distinct bridge and service ports")
+    ip = str(d.get("ip", "")).strip() or public_ip_guess()
+    if not valid_ipv4(ip) or ipaddress.ip_address(ip).is_loopback or ip in (parsed[1], "0.0.0.0"):
+        raise ValueError("Enter this server's reachable IPv4 address")
+    validate = validate_reverse if kind == "reverse" else validate_gaming
+    clean, err = validate(dict(role="server", bridge=bridge, engine=engine,
+                               token=str(d.get("token", "")).strip() or secrets.token_hex(24),
+                               ports=port if mode != "udp" else "",
+                               udp_ports=port if mode != "tcp" else ""))
+    if err:
+        raise ValueError(err)
+    client = dict(kind=kind, server_ip=ip, engine=engine, bridge=bridge, token=clean["token"])
+    here = auto_start(kind, clean, True)
+    def peer(action):
+        r = remote_call(srv, "POST", "/api/auto/" + action, client, timeout=40)
+        if not isinstance(r, dict) or not r.get("ok") or not r.get("core"):
+            raise ValueError("Update both panels and verify the API key")
+        return r
+    there = peer("check")
+    if not check_only:
+        here = auto_start(kind, clean)
+        try:
+            there = peer("client")
+            if type(there.get("slot")) is not int:
+                raise ValueError("Missing remote slot")
+        except (RemoteError, ValueError) as exc:
+            with auto_lock:
+                auto_remove(here["slot"], clean["token"])
+            raise ValueError("Local slot removed. Check remote slots before retrying: " + str(exc))
+    return dict(ok=True, local=here, remote=there, ip=ip, host=parsed[1], mode=mode,
+                engine=engine, bridge=bridge, port=port, token="" if check_only else clean["token"])
 
 
 def pair_create(d):
@@ -6232,6 +6407,21 @@ class Handler(http.server.BaseHTTPRequestHandler):
             except ValueError as exc:
                 return self.send_json({"error": str(exc)}, 400)
             return self.send_json({"ok": True, "limits": st})
+        if path in ("/api/auto/check", "/api/auto/client", "/api/auto/preview", "/api/auto/create"):
+            peer = path in ("/api/auto/check", "/api/auto/client")
+            if peer:
+                if not self._apikey or self._perm != "full":
+                    return self.send_json({"error": "full API key required"}, 403)
+            elif not self.require_admin():
+                return
+            try:
+                if not isinstance(body, dict):
+                    raise ValueError("Invalid request")
+                result = (auto_client(body, path.endswith("/check")) if peer else
+                          auto_pair(body, path.endswith("/preview")))
+                return self.send_json(result)
+            except (ValueError, OSError, RemoteError) as exc:
+                return self.send_json({"error": str(exc)}, 400)
         if path == "/api/pair/create":
             if not self.require_admin():
                 return
