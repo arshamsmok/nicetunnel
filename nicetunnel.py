@@ -59,7 +59,7 @@ import subprocess
 import sys
 import time
 
-VERSION = "1.3.2"
+VERSION = "1.5.0"
 log = logging.getLogger("nicetunnel")
 
 HANDSHAKE_TIMEOUT = 30   # seconds to finish an auth handshake
@@ -81,6 +81,19 @@ DEAD_AFTER = 180         # control channel silent for this long = dead
 CONNECT_WAIT = 30        # how long a user waits for the client's data link
 TARGET_TIMEOUT = 5       # client -> local target connect timeout
 HALF_CLOSE_WAIT = 120    # after one side finishes, wait this long for the other
+# Per-endpoint attempt budget for the client's control handshake. A blocked
+# endpoint (SYN black-holed, the usual failure during a disruption) otherwise
+# costs the OS's ~2-minute connect timeout during which no other endpoint is
+# tried. Keeping this short lets the client fail over to the next endpoint
+# quickly while still giving a merely slow path plenty of time.
+CONNECT_TIMEOUT = 8
+# Client-side stall detector on the control channel. The server pings every
+# PING_INTERVAL (~6s, jittered), so ~20s of complete silence means this channel
+# is gone; reconnecting then (possibly to another endpoint) is much faster than
+# waiting out the server's DEAD_AFTER=180s. A blacked-out path is recovered in
+# ~20-30s instead of minutes, and if the old connection was merely slow the
+# fresh one is at least as good.
+STALL_AFTER = 20
 BUF = 262144             # relay read size; bigger = fewer syscalls per byte moved
 SOCK_BUF = 4 * 1024 * 1024  # OS send/receive buffer size on the hot-path sockets
 # Matches DEAD_AFTER: tells the kernel itself not to give up on unacked data
@@ -97,6 +110,68 @@ TCP_USER_TIMEOUT_MS = DEAD_AFTER * 1000
 def sign(token, *parts):
     msg = ":".join(parts).encode()
     return hmac.new(token.encode(), msg, hashlib.sha256).hexdigest()
+
+
+# ---- obfuscated bridge wire (identical to nicetunnel-rs/src/relay.rs) -----
+# The control channel used to be plain ASCII lines ("CTRL <sig>\n", "PING\n",
+# ...) with the server speaking first (it sent a nonce the moment anything
+# connected). Both are textbook DPI/active-probing tells, so a censor could
+# flag the bridge IP:port without a valid token - exactly what happens during
+# a network disruption, and the IP:port stays blocked afterwards. Now the
+# client speaks first with its own nonce, the server answers nothing until it
+# has verified a valid signed request, and every frame is length-prefixed and
+# XORed with an HMAC(token, nonce, direction, block) keystream. Bulk relayed
+# user traffic is untouched.
+REPLAY_WINDOW_SECS = 30
+MAX_FRAME = 4096
+NONCE_HEX_LEN = 32  # secrets.token_hex(16)
+
+
+def keystream_range(token, nonce, tag, start, length):
+    """HMAC-SHA256 keystream blocks: block i = HMAC(token, "nonce:tag:i")."""
+    if length <= 0:
+        return b""
+    skip = start % 32
+    block = start // 32
+    out = bytearray()
+    key = token.encode()
+    while len(out) < skip + length:
+        out += hmac.new(key, ("%s:%s:%d" % (nonce, tag, block)).encode(), hashlib.sha256).digest()
+        block += 1
+    return bytes(out[skip:skip + length])
+
+
+class ObfChannel:
+    """One direction of one connection's obfuscated stream."""
+
+    def __init__(self, token, nonce, tag):
+        self.token = token
+        self.nonce = nonce
+        self.tag = tag
+        self.offset = 0
+
+    def apply(self, data):
+        ks = keystream_range(self.token, self.nonce, self.tag, self.offset, len(data))
+        self.offset += len(data)
+        return bytes(a ^ b for a, b in zip(data, ks))
+
+
+async def write_obf(writer, ch, data):
+    if len(data) > 0xFFFF:
+        raise ValueError("frame too large")
+    cipher = ch.apply(data)
+    writer.write(len(cipher).to_bytes(2, "big") + cipher)
+    await writer.drain()
+
+
+async def read_obf(reader, ch, timeout):
+    """Read one obfuscated frame and return its plaintext as text."""
+    head = await asyncio.wait_for(reader.readexactly(2), timeout)
+    length = int.from_bytes(head, "big")
+    if length > MAX_FRAME:
+        raise ConnectionError("frame too large")
+    cipher = await asyncio.wait_for(reader.readexactly(length), timeout) if length else b""
+    return ch.apply(cipher).decode(errors="replace")
 
 
 def close(writer):
@@ -215,6 +290,24 @@ def start_stats(args, snapshot_fn):
     return asyncio.ensure_future(write_stats(path, snapshot_fn)) if path else None
 
 
+def parse_bridge_ports(text):
+    """'7000' or '7000,443' -> [7000] / [7000, 443]: every port the server
+    listens on for tunnel clients, so a client can fail over to another port
+    on the same server if one gets blocked."""
+    ports = []
+    for item in str(text).split(","):
+        item = item.strip()
+        if not item:
+            continue
+        if not item.isdigit() or not 1 <= int(item) <= 65535:
+            raise argparse.ArgumentTypeError("bad bridge port: %s" % item)
+        if int(item) not in ports:
+            ports.append(int(item))
+    if not ports:
+        raise argparse.ArgumentTypeError("no bridge ports given")
+    return ports
+
+
 def parse_ports(text):
     """'443,8443:8080' -> [(443, 443), (8443, 8080)]  (public:target)"""
     out = []
@@ -239,13 +332,14 @@ def parse_ports(text):
 class Server:
     def __init__(self, token):
         self.token = token
-        self.control = None            # StreamWriter of the active tunnel client
+        self.control = None            # (writer, s2c ObfChannel) of the active tunnel client
         self.ctrl_lock = asyncio.Lock()
         self.pending = {}              # conn id -> Future[(reader, writer)]
         self.ids = itertools.count(1)
         self.active = 0
         self.bytes_tx = self.bytes_rx = 0
         self.started_at = time.time()
+        self.recent_nonces = {}        # handshake nonce -> when it was seen (replay guard)
 
     def add_tx(self, n):
         self.bytes_tx += n
@@ -253,62 +347,94 @@ class Server:
     def add_rx(self, n):
         self.bytes_rx += n
 
-    async def send_ctrl(self, writer, data):
+    async def send_ctrl(self, ctrl, data):
+        writer, ch = ctrl
         async with self.ctrl_lock:
-            writer.write(data)
-            await writer.drain()
+            await write_obf(writer, ch, data)
+
+    def fresh_ts(self, ts):
+        try:
+            return abs(time.time() - int(ts)) <= REPLAY_WINDOW_SECS
+        except (TypeError, ValueError):
+            return False
+
+    def commit_nonce(self, nonce):
+        now = time.time()
+        self.recent_nonces = {k: v for k, v in self.recent_nonces.items()
+                              if v >= now - REPLAY_WINDOW_SECS * 2}
+        if nonce in self.recent_nonces:
+            return False
+        self.recent_nonces[nonce] = now
+        return True
 
     async def on_bridge(self, reader, writer):
         peer = writer.get_extra_info("peername")
         try:
             tune(writer)
-            nonce = secrets.token_hex(16)
-            writer.write((nonce + "\n").encode())
-            await writer.drain()
-            line = await asyncio.wait_for(reader.readline(), HANDSHAKE_TIMEOUT)
-            parts = line.decode(errors="replace").split()
+            # Client speaks first (see the obfuscated wire comment above):
+            # 32 raw nonce hex bytes, then one obfuscated frame with the
+            # signed request. Nothing is written back unless it verifies, so
+            # a bare connect or probe just gets silence.
+            raw_nonce = await asyncio.wait_for(reader.readexactly(NONCE_HEX_LEN), HANDSHAKE_TIMEOUT)
+            nonce = raw_nonce.decode(errors="replace")
+            if len(nonce) != NONCE_HEX_LEN or any(c not in "0123456789abcdefABCDEF" for c in nonce):
+                raise ConnectionError("bad nonce")
+            c2s = ObfChannel(self.token, nonce, "c2s")
+            parts = (await read_obf(reader, c2s, HANDSHAKE_TIMEOUT)).split()
 
-            if (len(parts) == 2 and parts[0] == "CTRL"
-                    and hmac.compare_digest(parts[1], sign(self.token, nonce, "ctrl"))):
-                await self.run_control(reader, writer)
+            if len(parts) == 3 and parts[0] == "CTRL":
+                ts, sig = parts[1], parts[2]
+                if not self.fresh_ts(ts):
+                    raise ConnectionError("stale handshake timestamp (check both clocks)")
+                if not hmac.compare_digest(sig, sign(self.token, nonce, ts, "ctrl")):
+                    raise ConnectionError("bad control signature")
+                if not self.commit_nonce(nonce):
+                    raise ConnectionError("replayed handshake nonce")
+                s2c = ObfChannel(self.token, nonce, "s2c")
+                await self.run_control(reader, writer, c2s, s2c)
                 return
 
-            if (len(parts) == 3 and parts[0] == "DATA"
-                    and hmac.compare_digest(parts[2], sign(self.token, nonce, "data", parts[1]))):
-                fut = self.pending.pop(parts[1], None)
+            if len(parts) == 4 and parts[0] == "DATA":
+                cid, ts, sig = parts[1], parts[2], parts[3]
+                if not self.fresh_ts(ts):
+                    raise ConnectionError("stale handshake timestamp (check both clocks)")
+                if not hmac.compare_digest(sig, sign(self.token, nonce, ts, "data", cid)):
+                    raise ConnectionError("bad data signature")
+                if not self.commit_nonce(nonce):
+                    raise ConnectionError("replayed handshake nonce")
+                fut = self.pending.pop(cid, None)
                 if fut is not None and not fut.done():
                     fut.set_result((reader, writer))
                     return  # the waiting user handler now owns this connection
 
             log.warning("rejected bridge connection from %s", peer)
         except Exception as exc:
-            log.debug("bridge connection from %s failed: %r", peer, exc)
+            log.warning("bridge connection from %s rejected: %r", peer, exc)
         close(writer)
 
-    async def run_control(self, reader, writer):
+    async def run_control(self, reader, writer, c2s, s2c):
         if self.control is not None:
-            close(self.control)  # a new client replaces a stale one
-        self.control = writer
-        await self.send_ctrl(writer, b"OK\n")
+            close(self.control[0])  # a new client replaces a stale one
+        ctrl = (writer, s2c)
+        self.control = ctrl
+        await self.send_ctrl(ctrl, b"OK\n")
         log.info("tunnel client connected")
 
         async def pinger():
             try:
                 while True:
                     await asyncio.sleep(PING_INTERVAL)
-                    await self.send_ctrl(writer, b"PING\n")
+                    await self.send_ctrl(ctrl, b"PING\n")
             except Exception:
                 pass
 
         ping_task = asyncio.ensure_future(pinger())
         try:
             while True:
-                line = await asyncio.wait_for(reader.readline(), DEAD_AFTER)
-                if not line:
-                    break
+                line = await read_obf(reader, c2s, DEAD_AFTER)
                 msg = line.split()
-                if len(msg) == 2 and msg[0] == b"FAIL":
-                    fut = self.pending.pop(msg[1].decode(errors="replace"), None)
+                if len(msg) == 2 and msg[0] == "FAIL":
+                    fut = self.pending.pop(msg[1], None)
                     if fut is not None and not fut.done():
                         fut.set_exception(ConnectionError("target unreachable on client side"))
                 # PONG and anything else just prove the client is alive
@@ -316,7 +442,7 @@ class Server:
             pass
         finally:
             ping_task.cancel()
-            if self.control is writer:
+            if self.control is ctrl:
                 self.control = None
             close(writer)
             log.info("tunnel client disconnected")
@@ -347,15 +473,19 @@ class Server:
 
 async def run_server(args):
     srv = Server(args.token)
+    bridge_ports = args.bridge if isinstance(args.bridge, list) else [args.bridge]
     start_stats(args, lambda: {
         "role": "server", "type": "tcp",
         "state": "active" if srv.control is not None else "down",
         "active_connections": srv.active, "bytes_tx": srv.bytes_tx, "bytes_rx": srv.bytes_rx,
-        "bridge": args.bridge, "ports": ["%d:%d" % pt for pt in args.ports],
+        "bridge": bridge_ports[0] if len(bridge_ports) == 1 else bridge_ports,
+        "ports": ["%d:%d" % pt for pt in args.ports],
         "started_at": srv.started_at,
     })
-    servers = [await asyncio.start_server(srv.on_bridge, args.bind, args.bridge, backlog=512)]
-    log.info("bridge listening on %s:%d", args.bind, args.bridge)
+    servers = []
+    for bp in bridge_ports:
+        servers.append(await asyncio.start_server(srv.on_bridge, args.bind, bp, backlog=512))
+        log.info("bridge listening on %s:%d", args.bind, bp)
     for pub, tgt in args.ports:
         handler = functools.partial(srv.on_user, tgt)
         servers.append(await asyncio.start_server(handler, args.public_bind, pub, backlog=512))
@@ -376,21 +506,55 @@ def spawn(coro):
     return task
 
 
-async def open_bridge(args, role, *extra):
+def parse_endpoints(server, default_port):
+    """'a.example,1.2.3.4:443,[2001:db8::1]:7000' -> [(host, port), ...].
+
+    Every entry is one candidate bridge endpoint for the tunnel client; bare
+    hosts use default_port. The client tries them in order (starting with the
+    one that worked last) and moves on as soon as one is unreachable, so a
+    blocked port or IP only costs CONNECT_TIMEOUT instead of the whole tunnel.
+    """
+    out = []
+    for item in server.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        host, port = item, default_port
+        if item.startswith("["):
+            end = item.find("]")
+            if end > 0:
+                host = item[1:end]
+                rest = item[end + 1:]
+                if rest.startswith(":") and rest[1:].isdigit():
+                    port = int(rest[1:])
+        elif item.count(":") == 1:
+            h, _, pstr = item.partition(":")
+            if pstr.isdigit():
+                host, port = h, int(pstr)
+        if not 1 <= port <= 65535:
+            raise argparse.ArgumentTypeError("bad endpoint: %s" % item)
+        out.append((host, port))
+    if not out:
+        raise argparse.ArgumentTypeError("no server endpoints given")
+    return out
+
+
+async def open_bridge(args, host, port, role, *extra, timeout=CONNECT_TIMEOUT):
     reader, writer = await asyncio.wait_for(
-        asyncio.open_connection(args.server, args.bridge), HANDSHAKE_TIMEOUT)
+        asyncio.open_connection(host, port), timeout)
     try:
         tune(writer)
-        nonce = (await asyncio.wait_for(reader.readline(), HANDSHAKE_TIMEOUT)).decode().strip()
-        if not nonce:
-            raise ConnectionError("server closed the connection")
-        sig = sign(args.token, nonce, role.lower(), *extra)
-        writer.write((" ".join([role] + list(extra) + [sig]) + "\n").encode())
-        await writer.drain()
+        nonce = secrets.token_hex(16)
+        ts = str(int(time.time()))
+        sig = sign(args.token, nonce, ts, role.lower(), *extra)
+        c2s = ObfChannel(args.token, nonce, "c2s")
+        writer.write(nonce.encode())
+        await write_obf(writer, c2s, (" ".join([role] + list(extra) + [ts, sig])).encode())
+        s2c = ObfChannel(args.token, nonce, "s2c")
     except Exception:
         close(writer)
         raise
-    return reader, writer
+    return reader, writer, c2s, s2c
 
 
 class ClientStats:
@@ -399,6 +563,7 @@ class ClientStats:
         self.active = 0
         self.bytes_tx = self.bytes_rx = 0
         self.started_at = time.time()
+        self.endpoint = None           # (host, port) of the active control channel
 
     def add_tx(self, n):
         self.bytes_tx += n
@@ -407,22 +572,24 @@ class ClientStats:
         self.bytes_rx += n
 
 
-async def client_session(args, stats):
-    """One control-channel lifetime. Returns True if authentication succeeded."""
-    reader, writer = await open_bridge(args, "CTRL")
+async def client_session(args, stats, endpoint):
+    """One control-channel lifetime against one endpoint. Returns True if
+    authentication succeeded. Raises on a failure to establish it (so the
+    caller can fail over to the next endpoint)."""
+    host, port = endpoint
+    reader, writer, c2s, s2c = await open_bridge(args, host, port, "CTRL")
     lock = asyncio.Lock()
 
     async def send(data):
         async with lock:
-            writer.write(data)
-            await writer.drain()
+            await write_obf(writer, c2s, data)
 
-    async def handle_new(cid, port):
+    async def handle_new(cid, target_port):
         try:
             t_reader, t_writer = await asyncio.wait_for(
-                asyncio.open_connection(args.target_host, port), TARGET_TIMEOUT)
+                asyncio.open_connection(args.target_host, target_port), TARGET_TIMEOUT)
         except Exception as exc:
-            log.warning("target %s:%d unreachable: %s", args.target_host, port, exc)
+            log.warning("target %s:%d unreachable: %s", args.target_host, target_port, exc)
             try:
                 await send(("FAIL %s\n" % cid).encode())
             except Exception:
@@ -430,9 +597,11 @@ async def client_session(args, stats):
             return
         tune(t_writer)
         try:
-            b_reader, b_writer = await open_bridge(args, "DATA", cid)
+            # The data link goes to the same bridge endpoint as the live
+            # control channel: that path is known to work right now.
+            b_reader, b_writer, _, _ = await open_bridge(args, host, port, "DATA", cid)
         except Exception as exc:
-            log.warning("could not open data link: %s", exc)
+            log.warning("could not open data link to %s:%d: %s", host, port, exc)
             close(t_writer)
             return
         stats.active += 1
@@ -443,28 +612,27 @@ async def client_session(args, stats):
 
     authed = False
     try:
-        ok = await asyncio.wait_for(reader.readline(), HANDSHAKE_TIMEOUT)
-        if ok.strip() != b"OK":
+        ok = await read_obf(reader, s2c, CONNECT_TIMEOUT)
+        if ok.strip() != "OK":
             raise ConnectionError("server rejected authentication (check the token)")
         authed = True
         stats.connected = True
-        log.info("connected to %s:%d", args.server, args.bridge)
+        stats.endpoint = endpoint
+        log.info("connected to %s:%d", host, port)
         while True:
-            line = await asyncio.wait_for(reader.readline(), DEAD_AFTER)
-            if not line:
-                break
+            line = await read_obf(reader, s2c, STALL_AFTER)
             msg = line.split()
             if not msg:
                 continue
-            if msg[0] == b"PING":
+            if msg[0] == "PING":
                 await send(b"PONG\n")
-            elif msg[0] == b"NEW" and len(msg) == 3:
+            elif msg[0] == "NEW" and len(msg) == 3:
                 try:
-                    port = int(msg[2])
+                    target_port = int(msg[2])
                 except ValueError:
                     continue
-                if 1 <= port <= 65535:
-                    spawn(handle_new(msg[1].decode(errors="replace"), port))
+                if 1 <= target_port <= 65535:
+                    spawn(handle_new(msg[1], target_port))
     finally:
         stats.connected = False
         close(writer)
@@ -472,30 +640,38 @@ async def client_session(args, stats):
 
 
 async def run_client(args):
+    endpoints = parse_endpoints(args.server, args.bridge)
     stats = ClientStats()
     start_stats(args, lambda: {
         "role": "client", "type": "tcp",
         "state": "active" if stats.connected else "down",
         "active_connections": stats.active, "bytes_tx": stats.bytes_tx, "bytes_rx": stats.bytes_rx,
+        "endpoint": ("%s:%d" % stats.endpoint) if stats.endpoint else None,
         "server": args.server, "bridge": args.bridge, "started_at": stats.started_at,
     })
+    idx = 0
     delay = 1
     while True:
-        try:
-            authed = await client_session(args, stats)
-            if authed:
-                delay = 1
-            log.warning("control connection lost, retrying in %ds", delay)
-        except asyncio.TimeoutError:
-            log.warning("timed out talking to %s:%d, retrying in %ds", args.server, args.bridge, delay)
-        except Exception as exc:
-            log.warning("%s, retrying in %ds", exc, delay)
-        # Jitter the actual wait by +/-25% of the backoff value, matching
-        # nicetunnel-rs. Without this, retries land on an exact, perfectly
-        # periodic clock tick (flat every 15.000s once backed off) - a
-        # needless "thundering herd" if several tunnels drop together, and a
-        # recognizable fixed-interval signature on the wire. The backoff
-        # schedule itself (and its 15s cap) is unchanged.
+        authed = False
+        for step in range(len(endpoints)):
+            i = (idx + step) % len(endpoints)
+            host, port = endpoints[i]
+            try:
+                authed = await client_session(args, stats, endpoints[i])
+                idx = i
+                if authed:
+                    log.warning("control connection to %s:%d lost, retrying", host, port)
+                else:
+                    log.warning("control connection to %s:%d closed, retrying", host, port)
+                break  # this endpoint worked: stay on it, back off before the next attempt
+            except Exception as exc:
+                log.warning("endpoint %s:%d failed: %r", host, port, exc)
+                # try the next endpoint right away, no backoff between them
+        if authed:
+            delay = 1
+        # Jitter the wait by +/-25% of the backoff value, matching nicetunnel-rs:
+        # without it every retry lands on a fixed tick (a needless thundering
+        # herd when several tunnels drop together, and a recognizable pattern).
         await asyncio.sleep(delay * random.uniform(0.75, 1.25))
         delay = min(delay * 2, 15)
 
@@ -1505,7 +1681,8 @@ def build_parser():
     sub = p.add_subparsers(dest="role", required=True)
 
     s = sub.add_parser("server", help="run on the machine users connect to")
-    s.add_argument("--bridge", type=int, default=7000, help="tunnel port the client dials (default 7000)")
+    s.add_argument("--bridge", type=parse_bridge_ports, default=parse_bridge_ports("7000"),
+                   help="tunnel port(s) the client dials; comma-separate to listen on several (default 7000)")
     s.add_argument("--ports", type=parse_ports, required=True,
                    help="public ports, e.g. 443,8443:8080 (public[:target-port-on-client-side])")
     s.add_argument("--bind", default="0.0.0.0", help="address for the bridge port")
@@ -1513,7 +1690,9 @@ def build_parser():
     add_stats_args(s)
 
     c = sub.add_parser("client", help="run on the other machine")
-    c.add_argument("--server", required=True, help="IP or hostname of the tunnel server")
+    c.add_argument("--server", required=True,
+                   help="IP or hostname of the tunnel server; comma-separate failover endpoints "
+                        "as host or host:port (e.g. 1.2.3.4:443,1.2.3.4:7000)")
     c.add_argument("--bridge", type=int, default=7000, help="server bridge port (default 7000)")
     c.add_argument("--target-host", default="127.0.0.1",
                    help="where forwarded connections go on this machine (default 127.0.0.1)")
