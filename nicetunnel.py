@@ -54,12 +54,13 @@ import select
 import shutil
 import signal
 import socket
+import ssl
 import struct
 import subprocess
 import sys
 import time
 
-VERSION = "1.5.0"
+VERSION = "1.7.0"
 log = logging.getLogger("nicetunnel")
 
 HANDSHAKE_TIMEOUT = 30   # seconds to finish an auth handshake
@@ -94,6 +95,12 @@ CONNECT_TIMEOUT = 8
 # ~20-30s instead of minutes, and if the old connection was merely slow the
 # fresh one is at least as good.
 STALL_AFTER = 20
+# Bridge ports the server also listens on (and the client tries automatically
+# after the configured endpoints) so a tunnel still comes up when the
+# configured bridge port is filtered: during an ISP disruption usually only
+# 443 and a handful of CDN-looking high ports pass. Occupied ports are simply
+# skipped on the server; the client just tries them in order.
+FALLBACK_BRIDGE_PORTS = (443, 8443, 2053, 2083, 2087, 2096)
 BUF = 262144             # relay read size; bigger = fewer syscalls per byte moved
 SOCK_BUF = 4 * 1024 * 1024  # OS send/receive buffer size on the hot-path sockets
 # Matches DEAD_AFTER: tells the kernel itself not to give up on unacked data
@@ -172,6 +179,100 @@ async def read_obf(reader, ch, timeout):
         raise ConnectionError("frame too large")
     cipher = await asyncio.wait_for(reader.readexactly(length), timeout) if length else b""
     return ch.apply(cipher).decode(errors="replace")
+
+
+# ---- optional TLS camouflage (--tls) ---------------------------------------
+# Wraps the whole bridge in an ordinary TLS 1.3 session (self-signed cert,
+# SNI default www.bing.com) so the traffic is indistinguishable from HTTPS on
+# the wire. Nothing in the bridge protocol changes - the TLS layer just sits
+# under it. Useful when an ISP disruption filters non-TLS traffic on the
+# bridge port. The two ends must agree: both server and client need --tls.
+DEFAULT_CERT = """-----BEGIN CERTIFICATE-----
+MIIDMjCCAhqgAwIBAgIUPEM+T3hkFj4Q9KGaugbEJkeaJFgwDQYJKoZIhvcNAQEL
+BQAwFzEVMBMGA1UEAwwMd3d3LmJpbmcuY29tMB4XDTI3MDEwMTExMDEwM1oXDTM2
+MTIyOTExMDEwM1owFzEVMBMGA1UEAwwMd3d3LmJpbmcuY29tMIIBIjANBgkqhkiG
+9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwEeVR+YlNDK0UPA0SNaMHMvY/TRfE7KLlpQD
+wcS6Y9lLWwPP8SjHxf2ZW2itBOLt9Ah7MqVCY6SUOWmGXO0ixayBxVpiEkBqvjpA
+iBdBrO8TS1sEMATJxs5DKFiaZN31TYCrDjAM4fZTVTgTF/KM2eWtmS1/NFh9phRv
+/ftG02zuCl0BOEF2CR1C7C2IzRPJBiT141dtBRLTdS7FRr9saE0B12ymvg9Lk29L
+9JmRqtJjqu4fiT7mG2k0ChmH2crBU/gOvwNdzfIc1I6fV885wVCcQwxcyrMqyYvZ
+5goI4RPTW7sXdCLjJQZBZrD0GvUHqACdcwgPzKjy0lClELodLQIDAQABo3YwdDAd
+BgNVHQ4EFgQUwqBzHTFgBSpBYnY0E3DBHFGfIrUwHwYDVR0jBBgwFoAUwqBzHTFg
+BSpBYnY0E3DBHFGfIrUwDwYDVR0TAQH/BAUwAwEB/zAhBgNVHREEGjAYggx3d3cu
+YmluZy5jb22CCGJpbmcuY29tMA0GCSqGSIb3DQEBCwUAA4IBAQAbxoNbbLYIqQ4u
+ZwWWop/0wb69E4k1SO0RSPgWz3n9WLkj1Xd7HJZJM7zmVKVjuYI3AE8YH+3+u3xp
++l7lQc3WQtXe8ArM2MobnmYglEctdseD8/Ut5MUx/iCM6H9FpYdEHU+eeb52nt9L
+8KZAiw0TkooEpxPfDp6Lwid/8MjpaBtD56bM4GKGsI1o4ilLc7HT4xd8VYi5RhdO
+nuZ+WYidP4KqPRTtASneP2V6soyraPs6c8sq/tqQdI5icl/6zJlbOuM6/yDoe+sr
+XC96JjjEWvOhTjU1ebBYjaGdvPmqzpBWxVfPNH7LN8Bo3GkLbd28SzlW8dA4t5wL
+xitGDZIT
+-----END CERTIFICATE-----
+"""
+
+DEFAULT_KEY = """-----BEGIN PRIVATE KEY-----
+MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQDAR5VH5iU0MrRQ
+8DRI1owcy9j9NF8TsouWlAPBxLpj2UtbA8/xKMfF/ZlbaK0E4u30CHsypUJjpJQ5
+aYZc7SLFrIHFWmISQGq+OkCIF0Gs7xNLWwQwBMnGzkMoWJpk3fVNgKsOMAzh9lNV
+OBMX8ozZ5a2ZLX80WH2mFG/9+0bTbO4KXQE4QXYJHULsLYjNE8kGJPXjV20FEtN1
+LsVGv2xoTQHXbKa+D0uTb0v0mZGq0mOq7h+JPuYbaTQKGYfZysFT+A6/A13N8hzU
+jp9XzznBUJxDDFzKsyrJi9nmCgjhE9Nbuxd0IuMlBkFmsPQa9QeoAJ1zCA/MqPLS
+UKUQuh0tAgMBAAECggEAVW34l49brEty7hsrP8mDSzAO4sEoFRpZBrgQy0DbB439
++xxAgYd66y73ujNR3D/vNWOnSSM/0gHHkZKfDh6WOnmg1syHklBonMhI765Vkb5P
+NkXkIGmgNOJj2EM1pecwHBU06wLSVnsZH13grd0oU4/Gh649PEas3ONrts6z8y9H
+BaN97EiJ+o10XLSfdg6d4lK8XFn5SHZbeJiQYs3Qd69nCdQJ0KvW24k+yDXVp1zC
+gQuiGwigmOCzLb21MDJDgz02dzQ6sAWB2ECN7bVG4pdjM1XDnmtPk0DIbBckzv54
+FIMaciNecd3gcT258/2f+HCq3O7nPN+4RPgAadq/SQKBgQDvQOZ7CO2kcNWcEOlO
+rb5lR29+me/O9vLpO7po89/6bgNm5jzksOGlcZFRaeE45BTLgSYnN4YBSmjna6Ju
+RcE2bUneozTtvOdmp8sT7Q2pKqwZikhtuerwGzvbAY5TJegLg+UUaC8UumAIewHo
+us1BbfQa4eAgebKhkglEAW5ScwKBgQDNvPleJiCK5imp5aZXmqoXKPYUbAqjbpLy
+lfqw3xC4kBDkRcocNs1CeUq/iThW1ORMECAbSYWWidiu0dY4GrKPFyJvlPOTSMw8
++RmCZPFjFUuKELpOpgYWpah/NcsyktutgwUOqJbEJ4wgIq8RsMwuesBBh1is16PJ
+kd1NdIzJ3wKBgD5ASLfijtKmeS3uSIYsNsnrWFs8emUDZBjDbbE5IyHp1gDEDzwB
+ufRuJD1mqy8+SRraM68ohzl2vuzX2J+QjsE2lm3TUUY6TIstRW2d1FwbukO68zV5
+lmN68ov9T6bayhGU89nncbiW9b2/I7QGRrmrfkQwWTyZ7ZyUfsyvAqF5AoGAA0CV
+gJOBuDBjQDhNJN1hCvSuzyvWDzdUQ1lzmRAtp30/hxxDUabcH8zjDZwRs+2xnjIz
+D7tdzT9omXrftAtX/0MSXEkygIWKFPyrFpCZ8EMJ6qjRCSU+u2TrAPfMuoPvzRJh
+JhYsK/WkFW327oSo9aMjHuYQ1Mqj4C/aG7tX7mkCgYAvbz0EWDAvwhpba4TZa9Dw
+1jmcSxfBy2sF8KpOIqMu+RjYFpmSwL6WYdRJ+e3IT2nFPkJDNp3Slw50eb3eCsSt
+DNYIVGvaDaU5meSXh2QBC8TvuUpvhe+E78y4NtyYNfXwIxOTDnYS8GZsx8tQ61Ca
+LeDf2q854PDNleltFOgVUA==
+-----END PRIVATE KEY-----
+"""
+
+
+def _tls_files():
+    import tempfile
+    d = os.path.join(tempfile.gettempdir(), "nicetunnel-tls")
+    os.makedirs(d, exist_ok=True)
+    cert = os.path.join(d, "cert.pem")
+    key = os.path.join(d, "key.pem")
+    if not os.path.exists(cert):
+        with open(cert, "w") as fh:
+            fh.write(DEFAULT_CERT)
+    if not os.path.exists(key):
+        with open(key, "w") as fh:
+            fh.write(DEFAULT_KEY)
+        try:
+            os.chmod(key, 0o600)
+        except OSError:
+            pass
+    return cert, key
+
+
+def make_server_tls():
+    cert, key = _tls_files()
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(cert, key)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return ctx
+
+
+def make_client_tls():
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    return ctx
 
 
 def close(writer):
@@ -482,10 +583,19 @@ async def run_server(args):
         "ports": ["%d:%d" % pt for pt in args.ports],
         "started_at": srv.started_at,
     })
+    bridge_ssl = make_server_tls() if getattr(args, "tls", False) else None
     servers = []
     for bp in bridge_ports:
-        servers.append(await asyncio.start_server(srv.on_bridge, args.bind, bp, backlog=512))
-        log.info("bridge listening on %s:%d", args.bind, bp)
+        servers.append(await asyncio.start_server(srv.on_bridge, args.bind, bp, backlog=512, ssl=bridge_ssl))
+        log.info("bridge listening on %s:%d%s", args.bind, bp, " (TLS)" if bridge_ssl else "")
+    for bp in FALLBACK_BRIDGE_PORTS:
+        if bp in bridge_ports:
+            continue
+        try:
+            servers.append(await asyncio.start_server(srv.on_bridge, args.bind, bp, backlog=512, ssl=bridge_ssl))
+            log.info("bridge listening on %s:%d (fallback port)", args.bind, bp)
+        except OSError as exc:
+            log.debug("fallback bridge port %d unavailable: %s", bp, exc)
     for pub, tgt in args.ports:
         handler = functools.partial(srv.on_user, tgt)
         servers.append(await asyncio.start_server(handler, args.public_bind, pub, backlog=512))
@@ -540,8 +650,11 @@ def parse_endpoints(server, default_port):
 
 
 async def open_bridge(args, host, port, role, *extra, timeout=CONNECT_TIMEOUT):
+    tls_ctx = getattr(args, "tls_ctx", None)
     reader, writer = await asyncio.wait_for(
-        asyncio.open_connection(host, port), timeout)
+        asyncio.open_connection(host, port, ssl=tls_ctx,
+                                server_hostname=(getattr(args, "sni", None) or None) if tls_ctx else None),
+        timeout)
     try:
         tune(writer)
         nonce = secrets.token_hex(16)
@@ -639,8 +752,31 @@ async def client_session(args, stats, endpoint):
     return authed
 
 
+def with_fallbacks(endpoints):
+    """Appends FALLBACK_BRIDGE_PORTS on each configured host so a filtered
+    configured port is not the end of the world: the client just moves on to
+    the next candidate port (the server listens on the same list)."""
+    out = list(endpoints)
+    seen = set(endpoints)
+    for host, port in endpoints:
+        for fp in FALLBACK_BRIDGE_PORTS:
+            if (host, fp) not in seen:
+                out.append((host, fp))
+                seen.add((host, fp))
+    return out
+
+
 async def run_client(args):
-    endpoints = parse_endpoints(args.server, args.bridge)
+    args.tls_ctx = make_client_tls() if getattr(args, "tls", False) else None
+    bridge_list = args.bridge if isinstance(args.bridge, list) else [args.bridge]
+    endpoints, seen = [], set()
+    for host, port in parse_endpoints(args.server, bridge_list[0]):
+        ports = bridge_list if port == bridge_list[0] else [port]
+        for bp in ports:
+            if (host, bp) not in seen:
+                endpoints.append((host, bp))
+                seen.add((host, bp))
+    endpoints = with_fallbacks(endpoints)
     stats = ClientStats()
     start_stats(args, lambda: {
         "role": "client", "type": "tcp",
@@ -1686,6 +1822,8 @@ def build_parser():
     s.add_argument("--ports", type=parse_ports, required=True,
                    help="public ports, e.g. 443,8443:8080 (public[:target-port-on-client-side])")
     s.add_argument("--bind", default="0.0.0.0", help="address for the bridge port")
+    s.add_argument("--tls", action="store_true",
+                   help="wrap the bridge in TLS so it looks like HTTPS (both sides need --tls)")
     s.add_argument("--public-bind", default="0.0.0.0", help="address for the public ports")
     add_stats_args(s)
 
@@ -1693,7 +1831,11 @@ def build_parser():
     c.add_argument("--server", required=True,
                    help="IP or hostname of the tunnel server; comma-separate failover endpoints "
                         "as host or host:port (e.g. 1.2.3.4:443,1.2.3.4:7000)")
-    c.add_argument("--bridge", type=int, default=7000, help="server bridge port (default 7000)")
+    c.add_argument("--bridge", type=parse_bridge_ports, default=parse_bridge_ports("7000"),
+                   help="server bridge port(s) (default 7000; comma-separate to try several)")
+    c.add_argument("--tls", action="store_true",
+                   help="connect to the bridge through TLS (the server needs --tls too)")
+    c.add_argument("--sni", default="www.bing.com", help="TLS server name to send (default www.bing.com)")
     c.add_argument("--target-host", default="127.0.0.1",
                    help="where forwarded connections go on this machine (default 127.0.0.1)")
     add_stats_args(c)

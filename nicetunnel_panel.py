@@ -217,6 +217,7 @@ def list_slots(spoof_only=False):
                 "server_ip": env.get("SERVER_IP", ""),
                 "target_host": env.get("TARGET_HOST", ""),
                 "engine": env.get("ENGINE", "python"),
+                "tls": env.get("TLS", "") == "1",
                 "state": state,
             })
     return out
@@ -259,17 +260,18 @@ def write_spoof_slot(n, p):
 
 def write_reverse_slot(n, p):
     """Same file format as nicetunnel.sh write_slot(), so the menu understands it."""
+    tls_flag = " --tls" if p.get("tls") else ""
     if p["role"] == "server":
-        args = "server --bridge %s --ports %s" % (p["bridge"], p["ports"])
+        args = "server --bridge %s --ports %s%s" % (p["bridge"], p["ports"], tls_flag)
     else:
-        args = "client --server %s --bridge %s --target-host %s" % (
-            p["server_ip"], p["bridge"], p["target_host"])
+        args = "client --server %s --bridge %s --target-host %s%s" % (
+            p["server_ip"], p["bridge"], p["target_host"], tls_flag)
     body = (
         "TYPE=tcp\n"
         "ROLE=%(role)s\nBRIDGE=%(bridge)s\nPORTS=%(ports)s\n"
         "SERVER_IP=%(server_ip)s\nTARGET_HOST=%(target_host)s\n"
-        "NICETUNNEL_TOKEN=%(token)s\nENGINE=%(engine)s\nRT_ARGS=\"%(args)s\"\n"
-    ) % dict(p, args=args, engine=p.get("engine") or "python")
+        "NICETUNNEL_TOKEN=%(token)s\nENGINE=%(engine)s\nTLS=%(tls)s\nRT_ARGS=\"%(args)s\"\n"
+    ) % dict(p, args=args, engine=p.get("engine") or "python", tls="1" if p.get("tls") else "")
     os.makedirs(CONF_DIR, mode=0o700, exist_ok=True)
     fd = os.open(slot_file(n), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as fh:
@@ -412,24 +414,39 @@ def valid_rust_ports_list(text):
     return True
 
 
+def parse_bridge_field(text):
+    """'7000' or '7000,443' -> normalized string, or None if invalid.
+    A list lets the client fail over to another port when the first is blocked."""
+    parts = [x.strip() for x in str(text).split(",") if x.strip()]
+    if not parts:
+        return None
+    out = []
+    for x in parts:
+        if not x.isdigit() or not valid_port(int(x)):
+            return None
+        if x not in out:
+            out.append(x)
+    return ",".join(out)
+
+
 def validate_reverse(d):
     """Returns (clean_dict, error) for a reverse TCP tunnel."""
     role = d.get("role")
     if role not in ("server", "client"):
         return None, "role must be Iran (server) or Foreign (client)"
-    try:
-        bridge = int(d.get("bridge", 7000))
-    except (TypeError, ValueError):
-        return None, "bridge port must be a number"
-    if not valid_port(bridge):
-        return None, "bridge port must be 1-65535"
+    bridge = parse_bridge_field(d.get("bridge", 7000))
+    if bridge is None:
+        return None, "bridge port must be 1-65535 (or a comma list like 7000,443)"
+    tls = str(d.get("tls", "")).strip().lower() in ("1", "true", "on", "yes")
     token = str(d.get("token", "")).strip() or secrets.token_hex(16)
     if len(token) < 16 or not re.fullmatch(r"[A-Za-z0-9._~+=-]+", token):
         return None, "token must be at least 16 characters (letters, digits, . _ ~ + = -)"
     engine = str(d.get("engine", "python")).strip().lower()
     if engine not in ("python", "rust"):
         engine = "python"
-    clean = {"role": role, "bridge": bridge, "ports": "", "server_ip": "",
+    if tls and engine == "rust":
+        return None, "TLS camouflage needs the Python engine (the Rust engine has no TLS support yet)"
+    clean = {"role": role, "bridge": bridge, "tls": tls, "ports": "", "server_ip": "",
              "target_host": "", "token": token, "engine": engine}
     if role == "server":
         ports = re.sub(r"\s+", "", str(d.get("ports", "")))
@@ -2590,8 +2607,11 @@ function shell(){
       <div><label>This server is</label><select id="rrole">
         <option value="server">Iran (server: listens, forwards ports)</option>
         <option value="client">Foreign (client: connects to Iran)</option></select></div>
-      <div><label>Bridge port (both sides)</label><input id="rbridge" value="7000"></div>
+      <div><label>Bridge port (both sides)</label><input id="rbridge" value="7000" placeholder="7000 or 7000,443"></div>
       <div id="rports"><label>Ports to forward</label><input id="rport" placeholder="80,443,2000-2010"></div>
+      <div><label>${L("TLS camouflage (looks like HTTPS)","استتار TLS (شبیه HTTPS)")}</label><select id="rtls">
+        <option value="">${L("Off","خاموش")}</option>
+        <option value="1">${L("On (Python engine only)","روشن (فقط موتور پایتون)")}</option></select></div>
       <div id="rsip" class="hide"><label>Iran server real IP</label><input id="rserver" placeholder="203.0.113.5"></div>
       <div id="rth" class="hide"><label>Forward to HOST:PORT</label><input id="rtarget" value="127.0.0.1:80" placeholder="127.0.0.1:80"></div>
       <div><label>${L("Engine","موتور")}</label><select id="rengine">
@@ -3340,7 +3360,7 @@ async function create(){
     else { const r=await api('/api/spoof',body); $('#newtoken').innerHTML=`<div class="msg good">Tunnel ${r.slot} created. Token (copy it to the other server):<br><code>${esc(r.token)}</code></div>`; }
     refresh(); _dsig=''; } catch(e){ msg(e.message,false); } }
 async function createRev(){
-  const body={role:$('#rrole').value, bridge:$('#rbridge').value, ports:$('#rport').value, server_ip:$('#rserver').value.trim(), target_host:$('#rtarget').value.trim(), token:$('#rtoken').value.trim(), engine:$('#rengine').value}, pair=$('#rpair').value;
+  const body={role:$('#rrole').value, bridge:$('#rbridge').value, ports:$('#rport').value, server_ip:$('#rserver').value.trim(), target_host:$('#rtarget').value.trim(), token:$('#rtoken').value.trim(), engine:$('#rengine').value, tls:($('#rtls')||{value:''}).value}, pair:$('#rpair').value;
   try{
     if(pair){ const r=await api('/api/pair/create',Object.assign({kind:'reverse',server_id:pair},body)); $('#rnew').innerHTML=`<div class="msg good">${L('Created on both servers','روی هر دو سرور ساخته شد')}: #${r.local_slot} ⇄ ${esc(r.server)} #${r.remote_slot}</div>`; }
     else { const r=await api('/api/reverse',body); $('#rnew').innerHTML=`<div class="msg good">Tunnel ${r.slot} created. Token (copy it to the other server):<br><code>${esc(r.token)}</code></div>`; }
@@ -3569,7 +3589,7 @@ def collect_stats():
 OTL_TTL = 40 * 60
 BACKUP_DIR = os.path.join(CONF_DIR, "backups")
 sess_info = {}   # session id -> {"ip","ua","t","how"}
-APP_VERSION = "1.8.0"
+APP_VERSION = "1.9.0"
 
 
 def hash_tok(t):
@@ -4147,15 +4167,17 @@ def sample_slots():
 
 def reverse_server_peer(bridge):
     """On the Iran side of a reverse tunnel the peer is whoever holds the bridge connection."""
-    if not str(bridge).isdigit():
-        return ""
-    _, o = run(["ss", "-H", "-t", "-n", "state", "established", "sport", "=", ":%s" % bridge], timeout=6)
-    for line in o.splitlines():
-        parts = line.split()
-        if len(parts) >= 4:
-            ip = parts[-1].rsplit(":", 1)[0].strip("[]")
-            if valid_ipv4(ip):
-                return ip
+    for bp in str(bridge).split(","):
+        bp = bp.strip()
+        if not bp.isdigit():
+            continue
+        _, o = run(["ss", "-H", "-t", "-n", "state", "established", "sport", "=", ":%s" % bp], timeout=6)
+        for line in o.splitlines():
+            parts = line.split()
+            if len(parts) >= 4:
+                ip = parts[-1].rsplit(":", 1)[0].strip("[]")
+                if valid_ipv4(ip):
+                    return ip
     return ""
 
 
@@ -4422,7 +4444,8 @@ def slot_edit(n, d):
     else:
         base = {"role": role, "bridge": env.get("BRIDGE", "7000"), "ports": env.get("PORTS", ""),
                 "server_ip": env.get("SERVER_IP", ""), "target_host": env.get("TARGET_HOST", ""),
-                "token": env.get("NICETUNNEL_TOKEN", ""), "engine": env.get("ENGINE", "python")}
+                "token": env.get("NICETUNNEL_TOKEN", ""), "engine": env.get("ENGINE", "python"),
+                "tls": "1" if env.get("TLS", "") == "1" else ""}
         check, writer = validate_reverse, write_reverse_slot
     for k, v in d.items():
         if k in base and k != "role" and v is not None and str(v).strip() != "":
@@ -4883,11 +4906,12 @@ def auto_check(clean):
         for proto, ports in ((socket.SOCK_STREAM, [clean["bridge"], clean["ports"]]),
                              (socket.SOCK_DGRAM, [clean.get("udp_ports")])):
             for port in filter(None, ports):
-                try:
-                    with socket.socket(socket.AF_INET, proto) as sock:
-                        sock.bind(("0.0.0.0", int(port)))
-                except OSError as exc:
-                    raise ValueError("Port %s unavailable: %s" % (port, exc))
+                for one in str(port).split(","):
+                    try:
+                        with socket.socket(socket.AF_INET, proto) as sock:
+                            sock.bind(("0.0.0.0", int(one)))
+                    except OSError as exc:
+                        raise ValueError("Port %s unavailable: %s" % (one, exc))
     return n, core
 
 
@@ -5048,7 +5072,8 @@ def pair_create(d):
         check, route = validate_gaming, "/api/gaming"
     else:
         srv_ip = local_ip if role == "server" else remote_ip
-        base = {"bridge": d.get("bridge", 7000), "token": str(d.get("token", "")).strip(), "engine": d.get("engine", "python")}
+        base = {"bridge": d.get("bridge", 7000), "token": str(d.get("token", "")).strip(),
+                "engine": d.get("engine", "python"), "tls": d.get("tls", "")}
         side = {"server": {"role": "server", "ports": d.get("ports", "")},
                 "client": {"role": "client", "server_ip": srv_ip, "target_host": d.get("target_host") or "127.0.0.1"}}
         loc, rem = dict(base, **side[role]), dict(base, **side[other])
