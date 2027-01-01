@@ -62,14 +62,33 @@ import time
 VERSION = "1.3.2"
 log = logging.getLogger("nicetunnel")
 
-HANDSHAKE_TIMEOUT = 10   # seconds to finish an auth handshake
-PING_INTERVAL = 10       # server -> client heartbeat period
-DEAD_AFTER = 35          # control channel silent for this long = dead
-CONNECT_WAIT = 10        # how long a user waits for the client's data link
+HANDSHAKE_TIMEOUT = 30   # seconds to finish an auth handshake
+PING_INTERVAL = 6        # server -> client heartbeat period
+# How long the control channel may stay silent before we give up on it.
+# Deliberately generous: this is the main dial for "stay up through a bad
+# network night". A link under heavy loss/latency (the kind seen during a
+# real disruption on the Iran side, not a clean outage) can take far longer
+# than a few seconds for a single TCP segment to get through after several
+# retransmits - raising this just means we wait out that retransmit instead
+# of tearing down a control channel that is still actually alive underneath.
+# It does NOT slow down noticing a genuinely dead peer: an explicit close,
+# reset or refusal is reported by the OS immediately regardless of this
+# value: this timer only ever fires on pure silence with no such signal, and
+# 180s of total silence (no PING, no PONG, nothing) really is "the link isn't
+# getting anything through at all" in practice. The actual reconnect backoff
+# once a session does end (1/2/4/8/15s, jittered) is unchanged.
+DEAD_AFTER = 180         # control channel silent for this long = dead
+CONNECT_WAIT = 30        # how long a user waits for the client's data link
 TARGET_TIMEOUT = 5       # client -> local target connect timeout
 HALF_CLOSE_WAIT = 120    # after one side finishes, wait this long for the other
 BUF = 262144             # relay read size; bigger = fewer syscalls per byte moved
 SOCK_BUF = 4 * 1024 * 1024  # OS send/receive buffer size on the hot-path sockets
+# Matches DEAD_AFTER: tells the kernel itself not to give up on unacked data
+# any sooner than our own app-level patience does (belt-and-suspenders - by
+# default Linux's own retry ceiling is usually even longer than this, but
+# pinning it explicitly keeps behavior the same regardless of a VPS image's
+# sysctl defaults).
+TCP_USER_TIMEOUT_MS = DEAD_AFTER * 1000
 
 
 # --------------------------------------------------------------------------
@@ -100,7 +119,9 @@ def bump_buffers(sock, size=SOCK_BUF):
 
 def tune(writer):
     """TCP_NODELAY + keepalive so dead peers are noticed, + bigger socket buffers
-    so a fast link isn't throttled by small default OS queues."""
+    so a fast link isn't throttled by small default OS queues, + a generous
+    TCP_USER_TIMEOUT so the kernel itself doesn't give up on a struggling link
+    any sooner than our own app-level patience (DEAD_AFTER) does."""
     sock = writer.get_extra_info("socket")
     if sock is None:
         return
@@ -110,6 +131,8 @@ def tune(writer):
         for name, val in (("TCP_KEEPIDLE", 30), ("TCP_KEEPINTVL", 10), ("TCP_KEEPCNT", 3)):
             if hasattr(socket, name):
                 sock.setsockopt(socket.IPPROTO_TCP, getattr(socket, name), val)
+        if hasattr(socket, "TCP_USER_TIMEOUT"):
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_USER_TIMEOUT, TCP_USER_TIMEOUT_MS)
     except OSError:
         pass
     bump_buffers(sock)
